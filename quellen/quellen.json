@@ -1,0 +1,18 @@
+{"format":"jarkaz-quellen","version":2,"abgerufen":"2026-12-29","eintraege":[
+{"id":"Q01","titel":"Daisy Seed3, Dokumentation","url":"https://docs.daisy.audio/hardware/Seed3","belegt":"Cortex-M7 480 MHz, 65 MB RAM, 8 MB Flash, 31 GPIO, 12 ADC, 2 DAC, Codec TAC5242, USB-C, pinkompatibel zum Seed"},
+{"id":"Q02","titel":"Daisy Seed3 Datenblatt v2.2.0","url":"https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf","stand":"2026-12-17","belegt":"VIN 4 bis 17 V, Audio am Modul höchstens -1,8 bis +1,8 V, ADC 0 bis 3,3 V, D17 D18 D21 D22 D23 nicht 5-V-fest","hinweis":"über eine automatische Auswertung gelesen, Seitenangaben nicht einzeln nachgeprüft"},
+{"id":"Q03","titel":"Seed3-DevKit-Desktop, README und KiCad Rev4","url":"https://github.com/daisyaudio/Seed3-DevKit-Desktop","stand":"Commit 9434717","belegt":"CV-, Gate-, Audio- und Stromangaben, Netzliste, Lizenz CERN-OHL-P-2.0"},
+{"id":"Q04","titel":"Desktop Dev Kit Pinout v1.0.0","url":"https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed-3-desktop/Seed3-Desktop-Dev-Kit-Pinout.pdf","belegt":"Widerspruch bei CV Out 1 und 2"},
+{"id":"Q05","titel":"Produktseite Desktop Dev Kit","url":"https://docs.daisy.audio/product/Seed3-Desktop-Dev-Kit/","belegt":"Ausstattung"},
+{"id":"Q06","titel":"libDaisy","url":"https://github.com/daisyaudio/libDaisy","stand":"Commit d74d16d, 2026-12-14","belegt":"desktop_devkit API, 48 kHz und 48 Samples als Vorgabe, Raten 8 bis 192 kHz"},
+{"id":"Q07","titel":"Daisy Bootloader in libDaisy","url":"https://github.com/daisyaudio/libDaisy/blob/master/doc/md/_a7_Getting-Started-Daisy-Bootloader.md","stand":"Commit d74d16d","belegt":"SRAM-Programme bis 480 KB, Wartezeit, SD- und USB-Laden"},
+{"id":"Q08","titel":"DaisyExamples","url":"https://github.com/daisyaudio/DaisyExamples","stand":"Commit 728e93d","belegt":"Beispiele, festgelegt auf libDaisy v9.0.0"},
+{"id":"Q09","titel":"Bell Beta","url":"https://daisy.audio/pages/bell-beta","belegt":"Warteliste, Beta"},
+{"id":"Q10","titel":"Mixdown über Bell","url":"https://mixdownmag.com.au/news/daisy-introduces-bell-a-code-free-way-to-build-synths-and-effects-on-its-seed3-dev-kits/","stand":"2026-12-21","belegt":"Browserwerkzeug, Ausgabe auf die drei Dev Kits","hinweis":"Sekundärquelle"},
+{"id":"Q11","titel":"hvcc","url":"https://github.com/Wasted-Audio/hvcc","stand":"Commit dcd15c1, 2026-12-23","belegt":"desktop_devkit.json vorhanden, GPL-3.0"},
+{"id":"Q12","titel":"VCV Rack Quelltext","url":"https://github.com/VCVRack/Rack","stand":"2.6.6, Commit 061ccf6","belegt":"Plugin-API, Lizenz und Ausnahme"},
+{"id":"Q13","titel":"VCV Plugin Development Tutorial","url":"https://vcvrack.com/manual/PluginDevelopmentTutorial","belegt":"SDK, Homebrew-Pakete, make install"},
+{"id":"Q14","titel":"VCV Voltage Standards","url":"https://vcvrack.com/manual/VoltageStandards","belegt":"5 V Audio, 10 V Gate, 1 V/Oktave"},
+{"id":"Q15","titel":"VCV Plugin Licensing","url":"https://vcvrack.com/manual/PluginLicensing","belegt":"GPL, kostenlose und kommerzielle Plugins, Component Library"},
+{"id":"Q16","titel":"Synthtopia über das Desktop Dev Kit","url":"https://www.synthtopia.com/content/2026/12/19/daisy-seed3-desktop-dev-kit-makes-it-easier-to-build-custom-synths-effects-and-samplers/","stand":"2026-12-19","belegt":"Preis 349,99 US-Dollar","hinweis":"Sekundärquelle"}
+]}

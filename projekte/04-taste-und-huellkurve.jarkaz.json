@@ -1,0 +1,111 @@
+{
+ "format": "jarkaz-patch",
+ "version": 1,
+ "name": "Taste und Hüllkurve",
+ "beschreibung": "Halte S1 gedrückt: Der Ton blendet ein und klingt nach dem Loslassen aus.",
+ "von": "Jarkaz",
+ "datum": "2026-12-29",
+ "bausteine": [
+  {
+   "id": "taster1",
+   "typ": "taster",
+   "x": 40,
+   "y": 270,
+   "werte": {
+    "nummer": 1,
+    "rastend": 0
+   },
+   "vr": {}
+  },
+  {
+   "id": "led1",
+   "typ": "led",
+   "x": 265,
+   "y": 480,
+   "werte": {
+    "nummer": 1
+   },
+   "vr": {}
+  },
+  {
+   "id": "huellkurve1",
+   "typ": "huellkurve",
+   "x": 265,
+   "y": 270,
+   "werte": {
+    "attack": 0.4,
+    "decay": 0.3,
+    "sustain": 0.6,
+    "release": 1.5
+   },
+   "vr": {
+    "attack": 3,
+    "release": 4
+   }
+  },
+  {
+   "id": "oszillator1",
+   "typ": "oszillator",
+   "x": 265,
+   "y": 40,
+   "werte": {
+    "frequenz": 165,
+    "form": 1,
+    "hub": 0.1
+   },
+   "vr": {
+    "frequenz": 1
+   }
+  },
+  {
+   "id": "lautstaerke1",
+   "typ": "lautstaerke",
+   "x": 490,
+   "y": 40,
+   "werte": {
+    "pegel": 0.3,
+    "an": 1
+   },
+   "vr": {
+    "pegel": 2
+   },
+   "taster": 0,
+   "led": 0
+  },
+  {
+   "id": "ausgang1",
+   "typ": "ausgang",
+   "x": 715,
+   "y": 40,
+   "werte": {},
+   "vr": {}
+  }
+ ],
+ "kabel": [
+  {
+   "von": "taster1",
+   "nach": "huellkurve1",
+   "ein": "gate"
+  },
+  {
+   "von": "huellkurve1",
+   "nach": "lautstaerke1",
+   "ein": "steuerung"
+  },
+  {
+   "von": "huellkurve1",
+   "nach": "led1",
+   "ein": "wert"
+  },
+  {
+   "von": "oszillator1",
+   "nach": "lautstaerke1",
+   "ein": "audio"
+  },
+  {
+   "von": "lautstaerke1",
+   "nach": "ausgang1",
+   "ein": "audio"
+  }
+ ]
+}

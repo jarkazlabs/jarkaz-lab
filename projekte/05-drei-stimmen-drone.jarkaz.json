@@ -1,0 +1,148 @@
+{
+ "format": "jarkaz-patch",
+ "version": 1,
+ "name": "Drei Stimmen Drone",
+ "beschreibung": "Drei fast gleiche Sägezähne, ein Filter und ein sehr langsamer LFO. Zum Zurücklehnen.",
+ "von": "Jarkaz",
+ "datum": "2026-12-29",
+ "bausteine": [
+  {
+   "id": "oszillator1",
+   "typ": "oszillator",
+   "x": 40,
+   "y": 30,
+   "werte": {
+    "frequenz": 110,
+    "form": 2,
+    "hub": 0.1
+   },
+   "vr": {
+    "frequenz": 1
+   }
+  },
+  {
+   "id": "oszillator2",
+   "typ": "oszillator",
+   "x": 40,
+   "y": 275,
+   "werte": {
+    "frequenz": 110.45,
+    "form": 2,
+    "hub": 0.1
+   },
+   "vr": {}
+  },
+  {
+   "id": "oszillator3",
+   "typ": "oszillator",
+   "x": 40,
+   "y": 520,
+   "werte": {
+    "frequenz": 109.55,
+    "form": 2,
+    "hub": 0.1
+   },
+   "vr": {}
+  },
+  {
+   "id": "mixer1",
+   "typ": "mixer",
+   "x": 265,
+   "y": 30,
+   "werte": {
+    "pegel1": 0.5,
+    "pegel2": 0.4,
+    "pegel3": 0.4
+   },
+   "vr": {}
+  },
+  {
+   "id": "lfo1",
+   "typ": "lfo",
+   "x": 265,
+   "y": 350,
+   "werte": {
+    "tempo": 0.07,
+    "tiefe": 0.6
+   },
+   "vr": {
+    "tempo": 6
+   }
+  },
+  {
+   "id": "filter1",
+   "typ": "filter",
+   "x": 490,
+   "y": 30,
+   "werte": {
+    "grenzfrequenz": 700,
+    "resonanz": 0.3,
+    "hub": 1.2
+   },
+   "vr": {
+    "grenzfrequenz": 7,
+    "resonanz": 8
+   }
+  },
+  {
+   "id": "lautstaerke1",
+   "typ": "lautstaerke",
+   "x": 715,
+   "y": 30,
+   "werte": {
+    "pegel": 0.3,
+    "an": 1
+   },
+   "vr": {
+    "pegel": 2
+   },
+   "taster": 1,
+   "led": 1
+  },
+  {
+   "id": "ausgang1",
+   "typ": "ausgang",
+   "x": 940,
+   "y": 250,
+   "werte": {},
+   "vr": {}
+  }
+ ],
+ "kabel": [
+  {
+   "von": "oszillator1",
+   "nach": "mixer1",
+   "ein": "ein1"
+  },
+  {
+   "von": "oszillator2",
+   "nach": "mixer1",
+   "ein": "ein2"
+  },
+  {
+   "von": "oszillator3",
+   "nach": "mixer1",
+   "ein": "ein3"
+  },
+  {
+   "von": "mixer1",
+   "nach": "filter1",
+   "ein": "audio"
+  },
+  {
+   "von": "lfo1",
+   "nach": "filter1",
+   "ein": "steuerung"
+  },
+  {
+   "von": "filter1",
+   "nach": "lautstaerke1",
+   "ein": "audio"
+  },
+  {
+   "von": "lautstaerke1",
+   "nach": "ausgang1",
+   "ein": "audio"
+  }
+ ]
+}

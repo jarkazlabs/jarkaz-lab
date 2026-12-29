@@ -1,0 +1,93 @@
+{
+ "format": "jarkaz-patch",
+ "version": 1,
+ "name": "Schwebung",
+ "beschreibung": "220 und 222 Hertz zusammen. Zweimal pro Sekunde wird es lauter und leiser, obwohl nichts daran dreht.",
+ "von": "Jarkaz",
+ "datum": "2026-12-29",
+ "bausteine": [
+  {
+   "id": "oszillator1",
+   "typ": "oszillator",
+   "x": 40,
+   "y": 30,
+   "werte": {
+    "frequenz": 220,
+    "form": 0,
+    "hub": 0.1
+   },
+   "vr": {}
+  },
+  {
+   "id": "oszillator2",
+   "typ": "oszillator",
+   "x": 40,
+   "y": 230,
+   "werte": {
+    "frequenz": 222,
+    "form": 0,
+    "hub": 0.1
+   },
+   "vr": {
+    "frequenz": 1
+   }
+  },
+  {
+   "id": "mixer1",
+   "typ": "mixer",
+   "x": 265,
+   "y": 30,
+   "werte": {
+    "pegel1": 0.5,
+    "pegel2": 0.5,
+    "pegel3": 0.4
+   },
+   "vr": {}
+  },
+  {
+   "id": "lautstaerke1",
+   "typ": "lautstaerke",
+   "x": 490,
+   "y": 30,
+   "werte": {
+    "pegel": 0.3,
+    "an": 1
+   },
+   "vr": {
+    "pegel": 2
+   },
+   "taster": 1,
+   "led": 1
+  },
+  {
+   "id": "ausgang1",
+   "typ": "ausgang",
+   "x": 715,
+   "y": 30,
+   "werte": {},
+   "vr": {}
+  }
+ ],
+ "kabel": [
+  {
+   "von": "oszillator1",
+   "nach": "mixer1",
+   "ein": "ein1"
+  },
+  {
+   "von": "oszillator2",
+   "nach": "mixer1",
+   "ein": "ein2"
+  },
+  {
+   "von": "mixer1",
+   "nach": "lautstaerke1",
+   "ein": "audio"
+  },
+  {
+   "von": "lautstaerke1",
+   "nach": "ausgang1",
+   "ein": "audio"
+  }
+ ]
+}

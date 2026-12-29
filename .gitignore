@@ -1,0 +1,9 @@
+build/
+dist/
+firmware/libs/
+plugin.so
+plugin.dylib
+__pycache__/
+.DS_Store
+/jarkaz-lab.html
+app/jarkaz-lab.html

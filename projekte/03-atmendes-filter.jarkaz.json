@@ -1,0 +1,97 @@
+{
+ "format": "jarkaz-patch",
+ "version": 1,
+ "name": "Atmendes Filter",
+ "beschreibung": "Ein Sägezahn, dessen Helligkeit langsam auf und zu geht. Der Klang scheint zu atmen.",
+ "von": "Jarkaz",
+ "datum": "2026-12-29",
+ "bausteine": [
+  {
+   "id": "oszillator1",
+   "typ": "oszillator",
+   "x": 40,
+   "y": 40,
+   "werte": {
+    "frequenz": 82.5,
+    "form": 2,
+    "hub": 0.1
+   },
+   "vr": {
+    "frequenz": 1
+   }
+  },
+  {
+   "id": "lfo1",
+   "typ": "lfo",
+   "x": 40,
+   "y": 270,
+   "werte": {
+    "tempo": 0.2,
+    "tiefe": 0.8
+   },
+   "vr": {
+    "tempo": 4,
+    "tiefe": 5
+   }
+  },
+  {
+   "id": "filter1",
+   "typ": "filter",
+   "x": 265,
+   "y": 40,
+   "werte": {
+    "grenzfrequenz": 500,
+    "resonanz": 0.5,
+    "hub": 1.5
+   },
+   "vr": {
+    "grenzfrequenz": 3
+   }
+  },
+  {
+   "id": "lautstaerke1",
+   "typ": "lautstaerke",
+   "x": 490,
+   "y": 40,
+   "werte": {
+    "pegel": 0.25,
+    "an": 1
+   },
+   "vr": {
+    "pegel": 2
+   },
+   "taster": 1,
+   "led": 1
+  },
+  {
+   "id": "ausgang1",
+   "typ": "ausgang",
+   "x": 715,
+   "y": 40,
+   "werte": {},
+   "vr": {}
+  }
+ ],
+ "kabel": [
+  {
+   "von": "oszillator1",
+   "nach": "filter1",
+   "ein": "audio"
+  },
+  {
+   "von": "lfo1",
+   "nach": "filter1",
+   "ein": "steuerung"
+  },
+  {
+   "von": "filter1",
+   "nach": "lautstaerke1",
+   "ein": "audio"
+  },
+  {
+   "von": "lautstaerke1",
+   "nach": "ausgang1",
+   "ein": "audio"
+  }
+ ]
+}

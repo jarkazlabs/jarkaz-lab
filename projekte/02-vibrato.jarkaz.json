@@ -1,0 +1,78 @@
+{
+ "format": "jarkaz-patch",
+ "version": 1,
+ "name": "Vibrato",
+ "beschreibung": "Ein LFO bewegt die Tonhöhe fünfmal pro Sekunde. Dreh am Tempo und hör, wann aus Vibrato eine Sirene wird.",
+ "von": "Jarkaz",
+ "datum": "2026-12-29",
+ "bausteine": [
+  {
+   "id": "oszillator1",
+   "typ": "oszillator",
+   "x": 265,
+   "y": 40,
+   "werte": {
+    "frequenz": 220,
+    "form": 0,
+    "hub": 0.1
+   },
+   "vr": {
+    "frequenz": 1
+   }
+  },
+  {
+   "id": "lfo1",
+   "typ": "lfo",
+   "x": 40,
+   "y": 40,
+   "werte": {
+    "tempo": 5,
+    "tiefe": 0.4
+   },
+   "vr": {
+    "tempo": 3,
+    "tiefe": 4
+   }
+  },
+  {
+   "id": "lautstaerke1",
+   "typ": "lautstaerke",
+   "x": 490,
+   "y": 40,
+   "werte": {
+    "pegel": 0.2,
+    "an": 1
+   },
+   "vr": {
+    "pegel": 2
+   },
+   "taster": 1,
+   "led": 1
+  },
+  {
+   "id": "ausgang1",
+   "typ": "ausgang",
+   "x": 715,
+   "y": 40,
+   "werte": {},
+   "vr": {}
+  }
+ ],
+ "kabel": [
+  {
+   "von": "lfo1",
+   "nach": "oszillator1",
+   "ein": "tonhoehe"
+  },
+  {
+   "von": "oszillator1",
+   "nach": "lautstaerke1",
+   "ein": "audio"
+  },
+  {
+   "von": "lautstaerke1",
+   "nach": "ausgang1",
+   "ein": "audio"
+  }
+ ]
+}

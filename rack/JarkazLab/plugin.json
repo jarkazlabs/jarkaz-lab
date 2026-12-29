@@ -1,0 +1,23 @@
+{
+  "slug": "JarkazLab",
+  "name": "Jarkaz Lab",
+  "version": "2.0.0",
+  "license": "GPL-3.0-or-later",
+  "brand": "Jarkaz Lab",
+  "author": "Jarkaz",
+  "authorEmail": "",
+  "authorUrl": "",
+  "pluginUrl": "",
+  "manualUrl": "",
+  "sourceUrl": "",
+  "donateUrl": "",
+  "changelogUrl": "",
+  "modules": [
+    {
+      "slug": "JarkazDrift01",
+      "name": "DRIFT 01",
+      "description": "Drone voice with three detunable oscillators, slow drift and low-pass filter",
+      "tags": ["Drone", "Oscillator", "Synth voice"]
+    }
+  ]
+}

@@ -1,0 +1,1752 @@
+{
+ "format": "jarkaz-hardware",
+ "version": 1,
+ "stand": "2026-12-29",
+ "board": "Daisy Seed3 Desktop Dev Kit, Platine Rev4",
+ "hinweis": "Kein Schaltplan. Verbindlich sind die KiCad-Dateien des Herstellers für deine Board-Revision.",
+ "quellen": {
+  "README": {
+   "titel": "Seed3-DevKit-Desktop README, Hardware Reference",
+   "url": "https://github.com/daisyaudio/Seed3-DevKit-Desktop",
+   "stand": "Commit 9434717, 2026-11-03"
+  },
+  "KICAD": {
+   "titel": "KiCad-Platine Rev4, Netzliste ausgelesen",
+   "url": "https://github.com/daisyaudio/Seed3-DevKit-Desktop/tree/main/pcb",
+   "stand": "Commit 9434717, Rev4 (2026-06-18)"
+  },
+  "LIBDAISY": {
+   "titel": "libDaisy src/desktop_devkit.cpp und .h",
+   "url": "https://github.com/daisyaudio/libDaisy/blob/master/src/desktop_devkit.cpp",
+   "stand": "Commit d74d16d, 2026-12-14 (nach v9.0.0)"
+  },
+  "PINOUT": {
+   "titel": "Desktop Dev Kit Pinout PDF v1.0.0",
+   "url": "https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed-3-desktop/Seed3-Desktop-Dev-Kit-Pinout.pdf",
+   "stand": "v1.0.0, ohne Datum, abgerufen 2026-12-29"
+  },
+  "SILK": {
+   "titel": "Siebdruck auf Produktfoto und in KiCad",
+   "url": "https://docs.daisy.audio/product/Seed3-Desktop-Dev-Kit/",
+   "stand": "Foto des Auftraggebers"
+  },
+  "DOKU": {
+   "titel": "Daisy-Doku, Produktseite",
+   "url": "https://docs.daisy.audio/product/Seed3-Desktop-Dev-Kit/",
+   "stand": "abgerufen 2026-12-29"
+  },
+  "BOOT": {
+   "titel": "libDaisy Doku: Daisy Bootloader",
+   "url": "https://github.com/daisyaudio/libDaisy/blob/master/doc/md/_a7_Getting-Started-Daisy-Bootloader.md",
+   "stand": "Commit d74d16d"
+  },
+  "DATENBLATT": {
+   "titel": "Daisy Seed3 Datenblatt v2.2.0",
+   "url": "https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf",
+   "stand": "v2.2.0, 2026-12-17"
+  }
+ },
+ "elemente": [
+  {
+   "svgId": "VR1",
+   "bezeichnung": "VR1",
+   "titel": "Drehregler 1",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 0"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert (ADC 16 Bit: 0 bis 65535)",
+   "api": "hw.pot[0].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR2",
+   "bezeichnung": "VR2",
+   "titel": "Drehregler 2",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 1"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert (ADC 16 Bit: 0 bis 65535)",
+   "api": "hw.pot[1].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR3",
+   "bezeichnung": "VR3",
+   "titel": "Drehregler 3",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 2"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert (ADC 16 Bit: 0 bis 65535)",
+   "api": "hw.pot[2].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR4",
+   "bezeichnung": "VR4",
+   "titel": "Drehregler 4",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 3"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert (ADC 16 Bit: 0 bis 65535)",
+   "api": "hw.pot[3].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR5",
+   "bezeichnung": "VR5",
+   "titel": "Drehregler 5",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 4"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert (ADC 16 Bit: 0 bis 65535)",
+   "api": "hw.pot[4].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR6",
+   "bezeichnung": "VR6",
+   "titel": "Drehregler 6",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 5"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert (ADC 16 Bit: 0 bis 65535)",
+   "api": "hw.pot[5].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR7",
+   "bezeichnung": "VR7",
+   "titel": "Drehregler 7",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 6"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert (ADC 16 Bit: 0 bis 65535)",
+   "api": "hw.pot[6].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR8",
+   "bezeichnung": "VR8",
+   "titel": "Drehregler 8",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 7"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert (ADC 16 Bit: 0 bis 65535)",
+   "api": "hw.pot[7].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VOL",
+   "bezeichnung": "RV1",
+   "titel": "Kopfhörerlautstärke",
+   "erklaerung": "Regelt nur den Kopfhörerverstärker. Die Firmware kann diesen Regler nicht lesen, die Line-Ausgänge bleiben unverändert.",
+   "art": "fest verdrahtet",
+   "pins": [],
+   "wertebereich": null,
+   "einheit": "analog",
+   "api": null,
+   "quellen": [
+    "README"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "S1",
+   "bezeichnung": "S1",
+   "titel": "Taster 1",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U5"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[0].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 15 und ordnet es S1 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S2",
+   "bezeichnung": "S2",
+   "titel": "Taster 2",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U5"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[1].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 14 und ordnet es S2 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S3",
+   "bezeichnung": "S3",
+   "titel": "Taster 3",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U5"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[2].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 13 und ordnet es S3 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S4",
+   "bezeichnung": "S4",
+   "titel": "Taster 4",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U5"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[3].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 12 und ordnet es S4 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S5",
+   "bezeichnung": "S5",
+   "titel": "Taster 5",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U5"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[4].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 11 und ordnet es S5 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S6",
+   "bezeichnung": "S6",
+   "titel": "Taster 6",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U5"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[5].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 10 und ordnet es S6 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S7",
+   "bezeichnung": "S7",
+   "titel": "Taster 7",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U5"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[6].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 9 und ordnet es S7 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S8",
+   "bezeichnung": "S8",
+   "titel": "Taster 8",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U5"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[7].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 8 und ordnet es S8 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S9",
+   "bezeichnung": "S9",
+   "titel": "Taster 9",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U4"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[8].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 7 und ordnet es S9 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S10",
+   "bezeichnung": "S10",
+   "titel": "Taster 10",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U4"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[9].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 6 und ordnet es S10 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S11",
+   "bezeichnung": "S11",
+   "titel": "Taster 11",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U4"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[10].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 5 und ordnet es S11 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S12",
+   "bezeichnung": "S12",
+   "titel": "Taster 12",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U4"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[11].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 4 und ordnet es S12 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S13",
+   "bezeichnung": "S13",
+   "titel": "Taster 13",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U4"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[12].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 3 und ordnet es S13 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S14",
+   "bezeichnung": "S14",
+   "titel": "Taster 14",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U4"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[13].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 2 und ordnet es S14 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S15",
+   "bezeichnung": "S15",
+   "titel": "Taster 15",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U4"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[14].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 1 und ordnet es S15 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "S16",
+   "bezeichnung": "S16",
+   "titel": "Taster 16",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen. Einen gespeicherten Zustand und das Licht macht das Programm daraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 Takt",
+    "D9 Latch",
+    "D10 Daten",
+    "Schieberegister U4"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.button[15].RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "libDaisy liest Bit 0 und ordnet es S16 zu.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "LED1",
+   "bezeichnung": "D1",
+   "titel": "Leuchtdiode 1",
+   "erklaerung": "Kleines Licht über S1. Unabhängig vom Taster programmierbar. Der Aufdruck D1 ist der Bauteilname, nicht der Seed3-Pin D1.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 0"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(0, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED2",
+   "bezeichnung": "D2",
+   "titel": "Leuchtdiode 2",
+   "erklaerung": "Kleines Licht über S2. Unabhängig vom Taster programmierbar. Der Aufdruck D2 ist der Bauteilname, nicht der Seed3-Pin D2.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 1"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(1, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED3",
+   "bezeichnung": "D3",
+   "titel": "Leuchtdiode 3",
+   "erklaerung": "Kleines Licht über S3. Unabhängig vom Taster programmierbar. Der Aufdruck D3 ist der Bauteilname, nicht der Seed3-Pin D3.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 2"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(2, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED4",
+   "bezeichnung": "D4",
+   "titel": "Leuchtdiode 4",
+   "erklaerung": "Kleines Licht über S4. Unabhängig vom Taster programmierbar. Der Aufdruck D4 ist der Bauteilname, nicht der Seed3-Pin D4.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 3"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(3, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED5",
+   "bezeichnung": "D5",
+   "titel": "Leuchtdiode 5",
+   "erklaerung": "Kleines Licht über S5. Unabhängig vom Taster programmierbar. Der Aufdruck D5 ist der Bauteilname, nicht der Seed3-Pin D5.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 4"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(4, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED6",
+   "bezeichnung": "D6",
+   "titel": "Leuchtdiode 6",
+   "erklaerung": "Kleines Licht über S6. Unabhängig vom Taster programmierbar. Der Aufdruck D6 ist der Bauteilname, nicht der Seed3-Pin D6.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 5"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(5, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED7",
+   "bezeichnung": "D7",
+   "titel": "Leuchtdiode 7",
+   "erklaerung": "Kleines Licht über S7. Unabhängig vom Taster programmierbar. Der Aufdruck D7 ist der Bauteilname, nicht der Seed3-Pin D7.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 6"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(6, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED8",
+   "bezeichnung": "D8",
+   "titel": "Leuchtdiode 8",
+   "erklaerung": "Kleines Licht über S8. Unabhängig vom Taster programmierbar. Der Aufdruck D8 ist der Bauteilname, nicht der Seed3-Pin D8.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 7"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(7, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED9",
+   "bezeichnung": "D9",
+   "titel": "Leuchtdiode 9",
+   "erklaerung": "Kleines Licht über S9. Unabhängig vom Taster programmierbar. Der Aufdruck D9 ist der Bauteilname, nicht der Seed3-Pin D9.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 8"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(8, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED10",
+   "bezeichnung": "D10",
+   "titel": "Leuchtdiode 10",
+   "erklaerung": "Kleines Licht über S10. Unabhängig vom Taster programmierbar. Der Aufdruck D10 ist der Bauteilname, nicht der Seed3-Pin D10.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 9"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(9, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED11",
+   "bezeichnung": "D11",
+   "titel": "Leuchtdiode 11",
+   "erklaerung": "Kleines Licht über S11. Unabhängig vom Taster programmierbar. Der Aufdruck D11 ist der Bauteilname, nicht der Seed3-Pin D11.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 10"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(10, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED12",
+   "bezeichnung": "D12",
+   "titel": "Leuchtdiode 12",
+   "erklaerung": "Kleines Licht über S12. Unabhängig vom Taster programmierbar. Der Aufdruck D12 ist der Bauteilname, nicht der Seed3-Pin D12.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 11"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(11, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED13",
+   "bezeichnung": "D13",
+   "titel": "Leuchtdiode 13",
+   "erklaerung": "Kleines Licht über S13. Unabhängig vom Taster programmierbar. Der Aufdruck D13 ist der Bauteilname, nicht der Seed3-Pin D13.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 12"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(12, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED14",
+   "bezeichnung": "D14",
+   "titel": "Leuchtdiode 14",
+   "erklaerung": "Kleines Licht über S14. Unabhängig vom Taster programmierbar. Der Aufdruck D14 ist der Bauteilname, nicht der Seed3-Pin D14.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 13"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(13, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED15",
+   "bezeichnung": "D15",
+   "titel": "Leuchtdiode 15",
+   "erklaerung": "Kleines Licht über S15. Unabhängig vom Taster programmierbar. Der Aufdruck D15 ist der Bauteilname, nicht der Seed3-Pin D15.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 14"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(14, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED16",
+   "bezeichnung": "D16",
+   "titel": "Leuchtdiode 16",
+   "erklaerung": "Kleines Licht über S16. Unabhängig vom Taster programmierbar. Der Aufdruck D16 ist der Bauteilname, nicht der Seed3-Pin D16.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11 SCL",
+    "D12 SDA",
+    "PCA9685 U8, Kanal 15"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.SetLed(15, 1.f); hw.UpdateLeds()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "I²C-Adresse 0x00 in libDaisy (alle Adresspins auf Masse). Die Leuchtfarbe ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "SW17",
+   "bezeichnung": "SW17",
+   "titel": "Kippschalter, zwei Stellungen",
+   "erklaerung": "Kennt zwei feste Stellungen (ON-ON).",
+   "art": "frei programmierbar",
+   "pins": [
+    "D19"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.tog_sw17.Pressed()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "Pin bestätigt, Richtung offen",
+   "hinweis": "Welche Stellung Pressed() meldet, ist auf echter Hardware noch zu bestätigen. Das libDaisy-Beispiel nennt die steigende Flanke \"Up\".",
+   "gruppe": "Schalter"
+  },
+  {
+   "svgId": "SW18",
+   "bezeichnung": "SW18",
+   "titel": "Kippschalter, drei Stellungen",
+   "erklaerung": "Oben, Mitte und unten (ON-OFF-ON). In der Mitte ist kein Kontakt geschlossen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D28 (A)",
+    "D27 (B)"
+   ],
+   "wertebereich": [
+    0,
+    2
+   ],
+   "einheit": "0 Mitte, 1 oben, 2 unten",
+   "api": "hw.tog_sw18.Read()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "Pins bestätigt, Richtung laut libDaisy",
+   "hinweis": "Zwei Pins für drei Stellungen: A geschlossen, B geschlossen oder keiner.",
+   "gruppe": "Schalter"
+  },
+  {
+   "svgId": "J1-audio",
+   "bezeichnung": "J1",
+   "titel": "Audioeingang links",
+   "erklaerung": "Nimmt Line-Pegel von einem Instrument auf. Das Board erkennt, ob ein Stecker steckt.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "Codec TAC5242",
+    "D16 Steckererkennung"
+   ],
+   "wertebereich": [
+    -1,
+    1
+   ],
+   "einheit": "Samplewert, Line-Pegel",
+   "api": "in[0][i]",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Eingangsimpedanz 20 kOhm.",
+   "gruppe": "Audio"
+  },
+  {
+   "svgId": "J2-audio",
+   "bezeichnung": "J2",
+   "titel": "Audioeingang rechts",
+   "erklaerung": "Nimmt Line-Pegel von einem Instrument auf. Das Board erkennt, ob ein Stecker steckt.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "Codec TAC5242",
+    "D17 Steckererkennung"
+   ],
+   "wertebereich": [
+    -1,
+    1
+   ],
+   "einheit": "Samplewert, Line-Pegel",
+   "api": "in[1][i]",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Eingangsimpedanz 20 kOhm.",
+   "gruppe": "Audio"
+  },
+  {
+   "svgId": "J3-audio",
+   "bezeichnung": "J3",
+   "titel": "Audioausgang links",
+   "erklaerung": "Gibt den linken Kanal mit Line-Pegel aus, zum Beispiel ans Mischpult.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "Codec TAC5242"
+   ],
+   "wertebereich": [
+    -1,
+    1
+   ],
+   "einheit": "Samplewert, Line-Pegel",
+   "api": "out[0][i]",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Ausgangsimpedanz 100 Ohm. Kein Lautsprecherausgang.",
+   "gruppe": "Audio"
+  },
+  {
+   "svgId": "J4-audio",
+   "bezeichnung": "J4",
+   "titel": "Audioausgang rechts",
+   "erklaerung": "Gibt den rechten Kanal mit Line-Pegel aus, zum Beispiel ans Mischpult.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "Codec TAC5242"
+   ],
+   "wertebereich": [
+    -1,
+    1
+   ],
+   "einheit": "Samplewert, Line-Pegel",
+   "api": "out[1][i]",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Ausgangsimpedanz 100 Ohm. Kein Lautsprecherausgang.",
+   "gruppe": "Audio"
+  },
+  {
+   "svgId": "headphone-jack",
+   "bezeichnung": "J5",
+   "titel": "Kopfhörerausgang",
+   "erklaerung": "3,5-mm-Stereobuchse. Gibt dasselbe Signal aus wie die Hauptausgänge, über einen eigenen Verstärker.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "Codec TAC5242, Verstärker"
+   ],
+   "wertebereich": [
+    -1,
+    1
+   ],
+   "einheit": "Samplewert",
+   "api": "out[0][i], out[1][i]",
+   "quellen": [
+    "README"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Lautstärke nur mit VOL.",
+   "gruppe": "Audio"
+  },
+  {
+   "svgId": "J_CV_IN_1",
+   "bezeichnung": "J_CV_IN_1",
+   "titel": "CV-Eingang 1",
+   "erklaerung": "Eine Steuerspannung aus dem Rack bewegt hier einen Wert im Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D20 (ADC)"
+   ],
+   "wertebereich": [
+    -5,
+    5
+   ],
+   "einheit": "Volt",
+   "api": "hw.cv[0].Value() liefert -1 bis +1",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Die Buchse ist für -5 bis +5 V ausgelegt. Das gilt nicht für nackte Seed3-Pins. Die Schaltung invertiert, libDaisy gleicht das aus.",
+   "gruppe": "CV und Gate"
+  },
+  {
+   "svgId": "J_CV_OUT_1",
+   "bezeichnung": "J_CV_OUT_1",
+   "titel": "CV-Ausgang 1",
+   "erklaerung": "Gibt eine Steuerspannung aus, zum Beispiel für ein Filter im Rack.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D23 (DAC-Kanal 1)"
+   ],
+   "wertebereich": [
+    0,
+    5
+   ],
+   "einheit": "Volt (Code 0 bis 4095)",
+   "api": "hw.SetDacOut(DacHandle::Channel::ONE, code)",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY",
+    "SILK",
+    "PINOUT"
+   ],
+   "sicherheit": "Quellenkonflikt, begründet entschieden",
+   "hinweis": "Das Pinout-PDF v1.0.0 vertauscht D22 und D23. Netzliste Rev4, Siebdruck, README und libDaisy nennen übereinstimmend D23.",
+   "gruppe": "CV und Gate"
+  },
+  {
+   "svgId": "J_GATE_IN1",
+   "bezeichnung": "J_GATE_IN1",
+   "titel": "Gate-Eingang 1",
+   "erklaerung": "Erkennt an oder aus, zum Beispiel einen Takt oder eine gehaltene Taste.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D0"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch, Schwelle +0,4 V",
+   "api": "hw.gate_in[0].State()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Die maximale Eingangsspannung nennt keine der geprüften Quellen.",
+   "gruppe": "CV und Gate"
+  },
+  {
+   "svgId": "J_CV_IN_2",
+   "bezeichnung": "J_CV_IN_2",
+   "titel": "CV-Eingang 2",
+   "erklaerung": "Eine Steuerspannung aus dem Rack bewegt hier einen Wert im Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D21 (ADC)"
+   ],
+   "wertebereich": [
+    -5,
+    5
+   ],
+   "einheit": "Volt",
+   "api": "hw.cv[1].Value() liefert -1 bis +1",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Die Buchse ist für -5 bis +5 V ausgelegt. Das gilt nicht für nackte Seed3-Pins. Die Schaltung invertiert, libDaisy gleicht das aus.",
+   "gruppe": "CV und Gate"
+  },
+  {
+   "svgId": "J_CV_OUT_2",
+   "bezeichnung": "J_CV_OUT_2",
+   "titel": "CV-Ausgang 2",
+   "erklaerung": "Gibt eine Steuerspannung aus, zum Beispiel für ein Filter im Rack.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D22 (DAC-Kanal 2)"
+   ],
+   "wertebereich": [
+    0,
+    5
+   ],
+   "einheit": "Volt (Code 0 bis 4095)",
+   "api": "hw.SetDacOut(DacHandle::Channel::TWO, code)",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY",
+    "SILK",
+    "PINOUT"
+   ],
+   "sicherheit": "Quellenkonflikt, begründet entschieden",
+   "hinweis": "Das Pinout-PDF v1.0.0 vertauscht D22 und D23. Netzliste Rev4, Siebdruck, README und libDaisy nennen übereinstimmend D22.",
+   "gruppe": "CV und Gate"
+  },
+  {
+   "svgId": "J_GATE_IN2",
+   "bezeichnung": "J_GATE_IN2",
+   "titel": "Gate-Eingang 2",
+   "erklaerung": "Erkennt an oder aus, zum Beispiel einen Takt oder eine gehaltene Taste.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D18"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch, Schwelle +0,4 V",
+   "api": "hw.gate_in[1].State()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Die maximale Eingangsspannung nennt keine der geprüften Quellen.",
+   "gruppe": "CV und Gate"
+  },
+  {
+   "svgId": "J11-midi-out",
+   "bezeichnung": "J11",
+   "titel": "MIDI Out",
+   "erklaerung": "Sendet Befehle deines Programms an ein anderes Gerät. Hier kommt kein Klang heraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D13 (USART1 TX)"
+   ],
+   "wertebereich": null,
+   "einheit": "MIDI-Nachrichten",
+   "api": "hw.midi.SendMessage(bytes, 3)",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "MIDI"
+  },
+  {
+   "svgId": "J8-midi-thru",
+   "bezeichnung": "J8",
+   "titel": "MIDI Thru",
+   "erklaerung": "Reicht das Signal von MIDI In unverändert weiter.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "gespiegelt von D14"
+   ],
+   "wertebereich": null,
+   "einheit": "MIDI-Nachrichten",
+   "api": null,
+   "quellen": [
+    "README",
+    "KICAD"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "MIDI"
+  },
+  {
+   "svgId": "J10-midi-in",
+   "bezeichnung": "J10",
+   "titel": "MIDI In",
+   "erklaerung": "Empfängt Spielanweisungen, etwa Noten von einem Keyboard.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D14 (USART1 RX)"
+   ],
+   "wertebereich": null,
+   "einheit": "MIDI-Nachrichten",
+   "api": "hw.midi.PopEvent()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Siebdruck: INPUT.",
+   "gruppe": "MIDI"
+  },
+  {
+   "svgId": "usb-c",
+   "bezeichnung": "J7",
+   "titel": "USB-C der Trägerplatine",
+   "erklaerung": "Versorgt das Board mit Strom. Über den Daisy-Bootloader kommt hier auch neue Firmware an.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D29 (D-)",
+    "D30 (D+)"
+   ],
+   "wertebereich": null,
+   "einheit": "USB",
+   "api": "Logger<LOGGER_EXTERNAL>",
+   "quellen": [
+    "README",
+    "KICAD",
+    "BOOT"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Programmieren über diese Buchse braucht die Bootloader-Variante extdfu.",
+   "gruppe": "USB und Speicher"
+  },
+  {
+   "svgId": "seed3-usb",
+   "bezeichnung": "USB-C am Seed3",
+   "titel": "USB-C am Seed3",
+   "erklaerung": "Über diese Buchse installierst du einmalig den Bootloader.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "interner USB-Anschluss"
+   ],
+   "wertebereich": null,
+   "einheit": "USB",
+   "api": "make program-boot",
+   "quellen": [
+    "README",
+    "BOOT"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "USB und Speicher"
+  },
+  {
+   "svgId": "microsd",
+   "bezeichnung": "MICRO_SD7",
+   "titel": "microSD-Slot",
+   "erklaerung": "Speicher für Samples, Einstellungen oder eine Firmwaredatei.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D6 CK",
+    "D5 CMD",
+    "D4 D0",
+    "D3 D1",
+    "D2 D2",
+    "D1 D3",
+    "D7 Kartenerkennung"
+   ],
+   "wertebereich": null,
+   "einheit": "Dateien",
+   "api": "SdmmcHandler, FatFS",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY",
+    "BOOT"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Der Bootloader sucht beim Start auf der Karte nach einer .bin-Datei.",
+   "gruppe": "USB und Speicher"
+  },
+  {
+   "svgId": "seed3-module",
+   "bezeichnung": "Seed3",
+   "titel": "Der Rechner",
+   "erklaerung": "Hier läuft die Firmware. Sie liest die Bedienelemente und berechnet jedes einzelne Sample.",
+   "art": "frei programmierbar",
+   "pins": [
+    "STM32H750, bis 480 MHz"
+   ],
+   "wertebereich": null,
+   "einheit": "",
+   "api": "DaisySeed",
+   "quellen": [
+    "README",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Rechner"
+  },
+  {
+   "svgId": "seed3-reset",
+   "bezeichnung": "RESET",
+   "titel": "Neustart",
+   "erklaerung": "Startet das Programm neu.",
+   "art": "fest verdrahtet",
+   "pins": [],
+   "wertebereich": null,
+   "einheit": "",
+   "api": null,
+   "quellen": [
+    "README",
+    "BOOT"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Rechner"
+  },
+  {
+   "svgId": "seed3-boot",
+   "bezeichnung": "BOOT",
+   "titel": "Programmiermodus",
+   "erklaerung": "Zusammen mit RESET bringt dieser Taster das Board in den Programmiermodus.",
+   "art": "fest verdrahtet",
+   "pins": [],
+   "wertebereich": null,
+   "einheit": "",
+   "api": null,
+   "quellen": [
+    "README",
+    "BOOT"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Rechner"
+  },
+  {
+   "svgId": "U12",
+   "bezeichnung": "U12 (4051)",
+   "titel": "Multiplexer",
+   "erklaerung": "Elektronischer Umschalter. Führt acht Regler nacheinander zu einem einzigen Messeingang.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "D15",
+    "D24 A",
+    "D25 B",
+    "D26 C"
+   ],
+   "wertebereich": null,
+   "einheit": "",
+   "api": "AdcChannelConfig::InitMux",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Chips"
+  },
+  {
+   "svgId": "U8",
+   "bezeichnung": "U8 (PCA9685)",
+   "titel": "LED-Treiber",
+   "erklaerung": "Steuert 16 LEDs über zwei Leitungen.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "D11",
+    "D12"
+   ],
+   "wertebereich": null,
+   "einheit": "I²C",
+   "api": "LedDriverPca9685",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Chips"
+  },
+  {
+   "svgId": "U5",
+   "bezeichnung": "U5 (CD4021)",
+   "titel": "Schieberegister S1 bis S8",
+   "erklaerung": "Liest acht Taster gleichzeitig und gibt sie nacheinander weiter.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "D8",
+    "D9",
+    "D10"
+   ],
+   "wertebereich": null,
+   "einheit": "",
+   "api": "ShiftRegister4021",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Chips"
+  },
+  {
+   "svgId": "U4",
+   "bezeichnung": "U4 (CD4021)",
+   "titel": "Schieberegister S9 bis S16",
+   "erklaerung": "Hängt an U5 und liefert die zweite Tasterreihe.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "D8",
+    "D9",
+    "über U5"
+   ],
+   "wertebereich": null,
+   "einheit": "",
+   "api": "ShiftRegister4021",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Chips"
+  }
+ ],
+ "konflikte": [
+  {
+   "thema": "CV Out 1 und 2",
+   "angaben": {
+    "PINOUT": "CV Out 1 = D22, CV Out 2 = D23",
+    "README": "CV Out 1 = D23, CV Out 2 = D22",
+    "KICAD": "Pin 30 (D23) > DAC_CV_1 > U6A > R55 > J_CV_OUT_1",
+    "SILK": "D23 neben J_CV_OUT_1",
+    "LIBDAISY": "Channel::ONE liegt auf PA4 = D23"
+   },
+   "entscheidung": "D23 = CV Out 1",
+   "pruefung": "Mit der Testfirmware: CV Out 1 zeigt eine steigende Rampe, CV Out 2 eine fallende."
+  },
+  {
+   "thema": "D-Nummern der LEDs",
+   "angaben": {
+    "PINOUT": "LED_1 bis LED_16 stehen neben D1 bis D16",
+    "README": "D1 bis D16 sind Bauteilnamen, keine Seed3-Pins"
+   },
+   "entscheidung": "LEDs laufen nur über D11 und D12 (I²C)",
+   "pruefung": "Netzliste Rev4"
+  },
+  {
+   "thema": "Lizenz der Hardware",
+   "angaben": {
+    "DOKU": "Produktseite: MIT",
+    "README": "CERN-OHL-P-2.0"
+   },
+   "entscheidung": "Die LICENSE.txt im Repository gilt: CERN-OHL-P-2.0",
+   "pruefung": "LICENSE.txt gelesen"
+  }
+ ],
+ "offen": [
+  "Maximale Spannung an den Gate-Eingängen ist nicht dokumentiert.",
+  "Vollaussteuerung der Line-Ein- und Ausgänge in Volt ist für das fertige Board nicht dokumentiert.",
+  "Gesamtlatenz ist nicht gemessen, das Datenblatt nennt keinen Wert.",
+  "Schaltrichtung von SW17 und SW18 ist nicht an echter Hardware bestätigt.",
+  "Welche Firmware ab Werk aufgespielt ist, nennt keine geprüfte Quelle."
+ ]
+}

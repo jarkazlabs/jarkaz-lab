@@ -1,0 +1,33 @@
+// Spielt einen Patch aus dem JARKAZ-Patch-Editor auf dem Desktop Dev Kit.
+// Ersetze mein_patch.hpp durch die Datei aus dem Editor (Code > C++ sichern).
+//
+// SPDX-License-Identifier: MIT
+#include "desktop_devkit.h"
+#include "mein_patch.hpp"
+
+using namespace daisy;
+using namespace daisy::desktop_devkit;
+
+static Hardware  hw;
+static MeinPatch patch;
+
+static void AudioCallback(AudioHandle::InputBuffer, AudioHandle::OutputBuffer out, size_t size) {
+    hw.UpdateAllControls();
+    for (size_t i = 0; i < kNumPots; ++i) patch.Regler(i + 1, hw.pot[i].Value());
+    for (size_t i = 0; i < kNumButtons; ++i) {
+        if (hw.button[i].RisingEdge()) patch.Taster(i + 1, true);
+        if (hw.button[i].FallingEdge()) patch.Taster(i + 1, false);
+    }
+    for (size_t i = 0; i < size; ++i) out[0][i] = out[1][i] = patch.Process();
+}
+
+int main() {
+    hw.Init();
+    patch.Init(hw.seed.AudioSampleRate());
+    hw.seed.StartAudio(AudioCallback);
+    while (true) {
+        for (size_t i = 0; i < kNumLeds; ++i) hw.SetLed(i, patch.Led(i + 1));
+        hw.UpdateLeds();
+        System::Delay(16);
+    }
+}

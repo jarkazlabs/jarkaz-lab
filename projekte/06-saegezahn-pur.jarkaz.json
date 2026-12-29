@@ -1,0 +1,59 @@
+{
+ "format": "jarkaz-patch",
+ "version": 1,
+ "name": "Sägezahn pur",
+ "beschreibung": "Der rohe, schnarrende Grundklang vieler Synthesizer. Sieh dir die Linie im Signalfenster an.",
+ "von": "Jarkaz",
+ "datum": "2026-12-29",
+ "bausteine": [
+  {
+   "id": "oszillator1",
+   "typ": "oszillator",
+   "x": 40,
+   "y": 60,
+   "werte": {
+    "frequenz": 110,
+    "form": 2,
+    "hub": 0.1
+   },
+   "vr": {
+    "frequenz": 1
+   }
+  },
+  {
+   "id": "lautstaerke1",
+   "typ": "lautstaerke",
+   "x": 265,
+   "y": 60,
+   "werte": {
+    "pegel": 0.2,
+    "an": 1
+   },
+   "vr": {
+    "pegel": 2
+   },
+   "taster": 1,
+   "led": 1
+  },
+  {
+   "id": "ausgang1",
+   "typ": "ausgang",
+   "x": 490,
+   "y": 215,
+   "werte": {},
+   "vr": {}
+  }
+ ],
+ "kabel": [
+  {
+   "von": "oszillator1",
+   "nach": "lautstaerke1",
+   "ein": "audio"
+  },
+  {
+   "von": "lautstaerke1",
+   "nach": "ausgang1",
+   "ein": "audio"
+  }
+ ]
+}

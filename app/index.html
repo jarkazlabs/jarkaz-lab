@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>JARKAZ LAB</title>
+<meta name="claude:search" content="Deutschsprachige Lernumgebung für digitale Musikinstrumente mit visuellem Patch-Editor, C++-Übungen, einem spielbaren Drone-Synthesizer und einem interaktiven Audio-Entwicklungsboard. Man verbindet Bausteine, hört das Ergebnis und löst Lektionen Schritt für Schritt. Warmgraue Oberfläche mit schwarzer Platine.">
+<meta name="description" content="JARKAZ LAB: Synthesizer im Browser bauen, hören und verstehen. Deutschsprachig, ohne Vorwissen, ohne Installation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181b'/%3E%3Cpath d='M5 24 10 8h3L8 24zM12 24l5-16h3l-5 16zM19 24l5-16h3l-5 16z' fill='%23ef5a28'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/lab.css">
+</head>
+<body data-ansicht="start">
+<header>
+  <a href="#" id="marke" onclick="App.zeige('start');return false"><svg viewBox="0 0 40 22" aria-hidden="true"><path d="M0 22 6 0h4L4 22zM9 22l6-22h4l-6 22zM18 22l6-22h4l-6 22zM27 22l6-22h4l-6 22z"/></svg>JARKAZ LAB</a>
+  <nav id="nav" aria-label="Bereiche">
+    <button data-v="start">Start</button><button data-v="drift">Spielen</button><button data-v="patch">Bauen</button><button data-v="projekte">Projekte</button><button data-v="code">Code</button><button data-v="board">Board</button><button data-v="hilfe">Nachschlagen</button>
+  </nav>
+  <button id="hilfeknopf" aria-pressed="false" aria-label="Hilfe: antippen und erklären lassen">?</button>
+  <div id="transport">
+    <label for="laut">Lautstärke</label><input type="range" id="laut" min="0" max="1" step="0.01" value="0.3"><i id="pegel" aria-hidden="true"></i>
+    <button id="ton" aria-pressed="false"><b>Ton an</b></button>
+  </div>
+</header>
+<div id="rahmen">
+  <aside id="lektion" hidden aria-label="Lektion"></aside>
+  <main>
+    <div id="probier" hidden></div>
+    <section id="v-start">
+      <div class="held">
+        <div>
+          <h1>Drück eine Taste.</h1>
+          <p>Das ist ein Synthesizer in deinem Browser. Du brauchst kein Vorwissen, und kaputtmachen kannst du nichts.</p>
+          <div class="einstieg"><button id="los" class="voll"></button><button id="freidrift">Erst mal spielen</button></div>
+          <p id="gesamt"></p>
+        </div>
+        <div class="mini">
+          <canvas class="schirm minischirm" aria-hidden="true"></canvas>
+          <div class="minirgl"><label for="minihell"><span>Dumpf</span><span>Hell</span></label><input type="range" id="minihell" min="0" max="1" step="0.001" aria-label="Klang von dumpf bis hell"><label for="minidrift"><span>Ruhig</span><span>Lebendig</span></label><input type="range" id="minidrift" min="0" max="1" step="0.001" aria-label="Klang von ruhig bis lebendig"></div>
+          <div id="miniklav"></div>
+        </div>
+      </div>
+      <div class="lesesaal">
+        <h2>Oder probier etwas anderes</h2>
+        <div class="spielwiese"><button id="freipatch"><b>Klang umbauen</b><span>Kästen und Kabel. Ein fertiger Klang, bei dem du alles verändern darfst.</span></button><button id="freicode"><b>Code hören</b><span>Ein kurzes Programm, das klingt. Ändere eine Zahl und hör den Unterschied.</span></button><button id="freiboard"><b>Board erkunden</b><span>Die Platine für später. Jedes Teil mit Erklärung.</span></button></div>
+        <h2>Schritt für Schritt lernen</h2>
+        <p class="leise">Kurze Lektionen, die von selbst merken, wenn etwas klappt. Fang oben an oder spring dorthin, wo es dich reizt.</p>
+        <div id="kapitel"></div>
+        <div class="spaeter"><img id="heldbild" alt="Gezeichnete Draufsicht des Seed3 Desktop Dev Kit"><div><h2>Und später</h2><p>Aus deinem Klang wird C++-Code. Der läuft auf dem Seed3, einem kleinen Audiocomputer mit echten Reglern, und als Modul in VCV Rack. Beides brauchst du jetzt noch nicht.</p></div></div>
+        <p class="leise">Unsicher, was etwas ist? Bleib mit der Maus darauf stehen oder tippe oben auf das Fragezeichen. Alles bleibt auf diesem Gerät: Patches, Klänge und Fortschritt liegen im Speicher deines Browsers. JARKAZ LAB ist ein eigenes Lernwerkzeug und hat nichts mit Bell oder einem Daisy-Konto zu tun.</p>
+      </div>
+    </section>
+    <section id="v-patch" hidden></section>
+    <section id="v-board" hidden></section>
+    <section id="v-drift" hidden></section>
+    <section id="v-projekte" hidden></section>
+    <section id="v-code" hidden></section>
+    <section id="v-lesen" hidden></section>
+    <section id="v-hilfe" hidden></section>
+    <div id="leiste" class="leiste" hidden role="group" aria-label="Bedienelemente des Boards"></div>
+  </main>
+</div>
+<div id="schrittleiste"><span></span><button></button></div>
+<button id="nurzurueck">Zurück zur Werkstatt</button>
+<div id="meldung" role="status" hidden></div>
+<script src="js/kern-wasm.js"></script>
+<script src="js/board-svg.js"></script>
+<script src="js/hardware.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/modell.js"></script>
+<script src="js/beispiele.js"></script>
+<script src="js/cppsim.js"></script>
+<script src="js/lektionen-cpp.js"></script>
+<script src="js/lektionen.js"></script>
+<script src="js/werkstatt.js"></script>
+<script src="js/drift.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/board.js"></script>
+<script src="js/code.js"></script>
+<script src="js/kurs.js"></script>
+<script src="js/tipps.js"></script>
+<script src="js/projekte-daten.js"></script>
+<script src="js/projekte.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
