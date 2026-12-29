@@ -39,9 +39,9 @@ Archiv in einen leeren Ordner entpackt, dort `tests/alles_pruefen.sh`, beide Fir
 - Aus bedeutet exakt 0
 - Keine Speicheranforderung im Audioweg
 
-## Patchmodell, 47 Prüfungen, 0 Fehler
+## Patchmodell, 84 Prüfungen, 0 Fehler
 
-Frequenzen der Beispiele, defekte Dateien, verbotene Verbindungen, Rückkopplungen. Das erzeugte C++ weicht höchstens 0,00001 vom Browser ab.
+Frequenzen der Beispiele, defekte Dateien, verbotene Verbindungen, Rückkopplungen, Knob, Button, Ladder Filter, Stereo, Suche im Auswahlmenü. Das erzeugte C++ weicht höchstens 0,00001 vom Browser ab.
 
 ## Übungen, 95 Prüfungen, 0 Fehler
 
@@ -49,9 +49,9 @@ Jede Lösung läuft in der Simulation und mit dem echten Compiler. `uebungen/aus
 
 ## Bedienung im Browser
 
-`tests/test_browser.py` über `server.py`: 87 Prüfungen, 0 Fehler (Chromium 159.0.8154.112).
+`tests/test_browser.py` über `server.py`: 109 Prüfungen, 0 Fehler (Chromium 159.0.8154.112).
 
-Enthalten: Startseite klingt beim ersten Tastendruck, alle 64 Lektionen lösbar, Lektion 1 mit Maus, Touch und Tastatur, Sichern und Neuladen, defekte Patches, schwebende Fenster, Tipp für jedes Bedienelement, Hilfemodus, jedes Projekt öffnet sich und klingt, Projektlinks, Projektdatei, iPhone-Größe hoch und quer (nachgestellt), Ersatzweg ohne AudioWorklet, Betrieb ohne lokalen Speicher, Sperre fremder Zugriffe auf den Compiler. Keine Fehler in der Konsole.
+Enthalten: Startseite klingt beim ersten Tastendruck, Auswahlmenü, Pin zuweisen, Knob und Button, alle 65 Lektionen lösbar, Lektion 1 mit Maus, Touch und Tastatur, Sichern und Neuladen, defekte Patches, schwebende Fenster, Tipp für jedes Bedienelement, Hilfemodus, jedes Projekt öffnet sich und klingt, Projektlinks, Projektdatei, iPhone-Größe hoch und quer (nachgestellt), Ersatzweg ohne AudioWorklet, Betrieb ohne lokalen Speicher, Sperre fremder Zugriffe auf den Compiler. Keine Fehler in der Konsole.
 
 ## VCV Rack
 
@@ -75,7 +75,8 @@ Speichern und Laden wurde mit den Rack-Funktionen für den Modulzustand geprüft
 | Programm | Größe | SRAM |
 |---|---|---|
 | JarkazDrift01.bin | 104984 Byte | 21,36 % |
-| MeinPatch.bin | 102352 Byte | 20,82 % |
+| MeinPatch.bin, Drone | 102364 Byte | 20,83 % |
+| MeinPatch.bin, Bass mit Knobs und Button | 102484 Byte | 20,85 % |
 | Desktop-DevKit-UI-Template.bin | 115272 Byte | 23,45 % |
 
 ## Nicht geprüft

@@ -66,6 +66,10 @@ function baueLeiste(ziel) {
   Werk.hoere(male); return male;
 }
 
+// Die Boardzeichnung als Bildadresse, einmal gebaut
+let boardAdresse = null;
+const boardBild = () => boardAdresse ??= 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SEED3_SVG.replace(/<rect x="0" y="0" width="1536" height="860"[^>]*\/>/, ''));
+
 // Schwebendes Fenster in einer Arbeitsfläche. Auf schmalen Bildschirmen steht es als Block im Seitenfluss.
 let fensterEbene = 12;
 function baueFenster(id, titel, inhalt, { zu = null, neu = () => {} } = {}) {

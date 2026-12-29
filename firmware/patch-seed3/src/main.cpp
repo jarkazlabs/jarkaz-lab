@@ -18,7 +18,7 @@ static void AudioCallback(AudioHandle::InputBuffer, AudioHandle::OutputBuffer ou
         if (hw.button[i].RisingEdge()) patch.Taster(i + 1, true);
         if (hw.button[i].FallingEdge()) patch.Taster(i + 1, false);
     }
-    for (size_t i = 0; i < size; ++i) out[0][i] = out[1][i] = patch.Process();
+    for (size_t i = 0; i < size; ++i) { out[0][i] = patch.Process(); out[1][i] = patch.Rechts(); }
 }
 
 int main() {

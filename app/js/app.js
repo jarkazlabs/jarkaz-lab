@@ -26,4 +26,4 @@ const App = (() => {
   return A;
 })();
 App.los();
-$('#heldbild').src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SEED3_SVG.replace(/<rect x="0" y="0" width="1536" height="860"[^>]*\/>/, ''));
+$('#heldbild').src = boardBild();

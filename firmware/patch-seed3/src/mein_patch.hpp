@@ -44,8 +44,12 @@ class MeinPatch {
         const float filter1_aus = filter1.Process(mixer1_aus, lfo1_aus);
         const float lautstaerke1_aus = lautstaerke1.Process(filter1_aus, 1.f);
         const float ausgang1_aus = ausgang1.Process(lautstaerke1_aus);
+        rechts_ = ausgang1_aus;
         return ausgang1_aus;
     }
+
+    // Zweiter Kanal zum letzten Process()
+    float Rechts() const { return rechts_; }
 
     // nr 1 bis 8, stellung 0 bis 1
     void Regler(int nr, float stellung) {
@@ -74,4 +78,5 @@ class MeinPatch {
     jarkaz::ModulFilter filter1;
     jarkaz::ModulLautstaerke lautstaerke1;
     jarkaz::ModulAusgang ausgang1;
+    float rechts_ = 0.f;
 };

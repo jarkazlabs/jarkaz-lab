@@ -1,0 +1,171 @@
+{
+ "format": "jarkaz-patch",
+ "version": 2,
+ "name": "Bass mit Knobs und Button",
+ "beschreibung": "Zwei Knobs für Ton und Filter, ein Button für die Hüllkurve. Aufgebaut mit denselben Objekten wie in Bell.",
+ "von": "Jarkaz",
+ "datum": "2026-12-29",
+ "bausteine": [
+  {
+   "id": "board1",
+   "typ": "board",
+   "x": 40,
+   "y": 30,
+   "werte": {},
+   "vr": {}
+  },
+  {
+   "id": "knob1",
+   "typ": "knob",
+   "x": 40,
+   "y": 300,
+   "werte": {
+    "min": 55,
+    "max": 440,
+    "curve": 0.3,
+    "stellung": 0.2,
+    "pin": 1
+   },
+   "vr": {}
+  },
+  {
+   "id": "oszillator1",
+   "typ": "oszillator",
+   "x": 270,
+   "y": 30,
+   "werte": {
+    "frequenz": 110,
+    "form": 2,
+    "hub": 0.1
+   },
+   "vr": {}
+  },
+  {
+   "id": "knob2",
+   "typ": "knob",
+   "x": 270,
+   "y": 300,
+   "werte": {
+    "min": 110,
+    "max": 16000,
+    "curve": 0.4,
+    "stellung": 0.45,
+    "pin": 2
+   },
+   "vr": {}
+  },
+  {
+   "id": "ladder1",
+   "typ": "ladder",
+   "x": 500,
+   "y": 30,
+   "werte": {
+    "grenzfrequenz": 1000,
+    "resonanz": 0.66,
+    "modus": 0,
+    "steilheit": 1
+   },
+   "vr": {}
+  },
+  {
+   "id": "taster1",
+   "typ": "taster",
+   "x": 500,
+   "y": 300,
+   "werte": {
+    "nummer": 1,
+    "rastend": 0
+   },
+   "vr": {}
+  },
+  {
+   "id": "huellkurve1",
+   "typ": "huellkurve",
+   "x": 730,
+   "y": 300,
+   "werte": {
+    "attack": 0.02,
+    "decay": 0.3,
+    "sustain": 0.6,
+    "release": 0.4
+   },
+   "vr": {}
+  },
+  {
+   "id": "multiply1",
+   "typ": "multiply",
+   "x": 730,
+   "y": 30,
+   "werte": {},
+   "vr": {}
+  },
+  {
+   "id": "lautstaerke1",
+   "typ": "lautstaerke",
+   "x": 960,
+   "y": 30,
+   "werte": {
+    "pegel": 0.35,
+    "an": 1
+   },
+   "vr": {},
+   "taster": 0,
+   "led": 0
+  },
+  {
+   "id": "ausgang1",
+   "typ": "ausgang",
+   "x": 1190,
+   "y": 300,
+   "werte": {},
+   "vr": {}
+  }
+ ],
+ "kabel": [
+  {
+   "von": "knob1",
+   "nach": "oszillator1",
+   "ein": "frequenz"
+  },
+  {
+   "von": "oszillator1",
+   "nach": "ladder1",
+   "ein": "audio"
+  },
+  {
+   "von": "knob2",
+   "nach": "ladder1",
+   "ein": "grenzfrequenz"
+  },
+  {
+   "von": "ladder1",
+   "nach": "multiply1",
+   "ein": "a"
+  },
+  {
+   "von": "taster1",
+   "nach": "huellkurve1",
+   "ein": "gate"
+  },
+  {
+   "von": "huellkurve1",
+   "nach": "multiply1",
+   "ein": "b"
+  },
+  {
+   "von": "multiply1",
+   "nach": "lautstaerke1",
+   "ein": "audio"
+  },
+  {
+   "von": "lautstaerke1",
+   "nach": "ausgang1",
+   "ein": "audio"
+  },
+  {
+   "von": "lautstaerke1",
+   "nach": "ausgang1",
+   "ein": "audio2"
+  }
+ ]
+}

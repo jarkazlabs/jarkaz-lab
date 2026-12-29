@@ -8,8 +8,8 @@ using namespace jarkaz;
 static PatchMotor motor[2];
 static Drift01 drift;
 static Glaettung meister, blende;
-static float sr = 48000.f, meister_ziel = 0.f, puffer[1024], abgriff_puffer[1024];
-static int aktiv = 0, quelle = 0, neue_quelle = -1, abgriff = -1;
+static float sr = 48000.f, meister_ziel = 0.f, puffer[1024], puffer_rechts[1024], abgriff_puffer[1024];
+static int aktiv = 0, quelle = 0, neue_quelle = -1, abgriff = -1, abgriff_ausgang = 0;
 static bool wechsel = false;
 
 RAUS(init) void init(float r) {
@@ -18,19 +18,20 @@ RAUS(init) void init(float r) {
     drift.Init(sr);
 }
 RAUS(puffer_adresse) float* puffer_adresse() { return puffer; }
+RAUS(rechts_adresse) float* rechts_adresse() { return puffer_rechts; }
 RAUS(abgriff_adresse) float* abgriff_adresse() { return abgriff_puffer; }
 RAUS(set_meister) void set_meister(float v) { meister_ziel = begrenze(v, 0.f, 1.f); }
 RAUS(set_quelle) void set_quelle(int q) { if (q != quelle) neue_quelle = q; }
-RAUS(set_abgriff) void set_abgriff(int k) { abgriff = k; }
+RAUS(set_abgriff) void set_abgriff(int k, int a) { abgriff = k; abgriff_ausgang = a; }
 
 RAUS(patch_neu) void patch_neu() { motor[1 - aktiv].Leeren(); wechsel = false; }
 RAUS(patch_knoten) int patch_knoten(int typ) { return motor[1 - aktiv].Neu(typ); }
 RAUS(patch_wert) void patch_wert(int k, int p, float w) { motor[1 - aktiv].Setze(k, p, w); }
-RAUS(patch_kabel) int patch_kabel(int ziel, int ein, int q) { return motor[1 - aktiv].Verbinde(ziel, ein, q) ? 1 : 0; }
+RAUS(patch_kabel) int patch_kabel(int ziel, int ein, int q, int a) { return motor[1 - aktiv].Verbinde(ziel, ein, q, a) ? 1 : 0; }
 RAUS(patch_fertig) void patch_fertig() { motor[1 - aktiv].Init(sr); wechsel = true; }
 // Wirkt auf den hoerbaren Patch und, falls einer wartet, auch auf den neuen.
 RAUS(patch_live) void patch_live(int k, int p, float w) { if (wechsel) motor[1 - aktiv].Setze(k, p, w); else motor[aktiv].Setze(k, p, w); }
-RAUS(knoten_wert) float knoten_wert(int k) { return motor[aktiv].Wert(k); }
+RAUS(knoten_wert) float knoten_wert(int k, int a) { return motor[aktiv].Wert(k, a); }
 
 RAUS(drift_wert) void drift_wert(int p, float w) { drift.SetParameter(p, w); }
 RAUS(drift_an) void drift_an(int an) { drift.SetAn(an != 0); }
@@ -52,12 +53,13 @@ RAUS(rechne) void rechne(int n) {
             if (wechsel) { aktiv = 1 - aktiv; wechsel = false; }
             if (neue_quelle >= 0) { quelle = neue_quelle; neue_quelle = -1; }
         }
-        float y = 0.f, a = 0.f;
-        if (quelle == 1) { y = motor[aktiv].Process(); a = motor[aktiv].Wert(abgriff); }
-        else if (quelle == 2) { y = drift.Process(); a = y; }
+        float y = 0.f, r = 0.f, a = 0.f;
+        if (quelle == 1) { y = motor[aktiv].Process(); r = motor[aktiv].Rechts(); a = motor[aktiv].Wert(abgriff, abgriff_ausgang); }
+        else if (quelle == 2) { y = drift.Process(); r = a = y; }
         float m = meister.Process(meister_ziel);
         if (meister_ziel == 0.f && m < 1e-6f) { meister.Setze(0.f); m = 0.f; }
         puffer[i] = y * b * m;
+        puffer_rechts[i] = r * b * m;
         abgriff_puffer[i] = a;
     }
 }

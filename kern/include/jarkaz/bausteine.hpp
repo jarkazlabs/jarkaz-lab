@@ -107,6 +107,38 @@ class Tiefpass {
     float abtastrate_ = 48000.f, a_ = 0.f, b_ = 0.f;
 };
 
+// ------------------------------------------------------------ Leiterfilter
+// Vier gleiche Filterstufen hintereinander, die letzte wirkt auf den Eingang
+// zurueck. Diese Rueckfuehrung ist fest eingebaut und bleibt unter der Grenze,
+// ab der das Filter von selbst schwingt.
+class Leiterfilter {
+  public:
+    void Init(float abtastrate) { abtastrate_ = abtastrate; Reset(); }
+    void Reset() { for (int i = 0; i < 4; ++i) s_[i] = 0.f; }
+    // modus 0 Tiefpass, 1 Bandpass, 2 Hochpass. steilheit 0: 12 dB, 1: 24 dB pro Oktave.
+    float Process(float x, float grenzfrequenz, float resonanz, int modus, int steilheit) {
+        const float g = std::tan(kPi * begrenze(grenzfrequenz, 20.f, abtastrate_ * 0.45f) / abtastrate_);
+        const float a = 1.f / (1.f + g), G = g * a;
+        const float k = 3.9f * begrenze(resonanz, 0.f, 1.f);
+        const float rest = a * (s_[3] + G * (s_[2] + G * (s_[1] + G * s_[0])));
+        const float u = weichBegrenzen((x - k * rest) / (1.f + k * G * G * G * G));
+        float y[5];
+        y[0] = u;
+        for (int i = 0; i < 4; ++i) {
+            const float v = (y[i] - s_[i]) * G;
+            y[i + 1] = v + s_[i];
+            s_[i] = y[i + 1] + v;
+        }
+        if (!(std::fabs(y[4]) < 1e6f)) { Reset(); return 0.f; }
+        if (modus == 1) return steilheit ? 4.f * (y[2] - 2.f * y[3] + y[4]) : 2.f * (y[1] - y[2]);
+        if (modus == 2) return steilheit ? y[0] - 4.f * y[1] + 6.f * y[2] - 4.f * y[3] + y[4] : y[0] - 2.f * y[1] + y[2];
+        return steilheit ? y[4] : y[2];
+    }
+
+  private:
+    float abtastrate_ = 48000.f, s_[4] = {0.f, 0.f, 0.f, 0.f};
+};
+
 // --------------------------------------------------------------------- LFO
 // Langsame Schwingung zum Bewegen anderer Werte. Ausgang -1 bis +1.
 class Lfo {

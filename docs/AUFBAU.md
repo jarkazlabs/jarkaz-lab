@@ -25,7 +25,7 @@ kern/include/jarkaz/drift01.hpp      ein Klangkern, C++11, ohne Speicheranforder
 ## Gegenüber deinem Prototyp
 
 - Eigene Boardzeichnung mit bedienbaren Teilen. Herstellerlogo und QR-Code sind durch Platzhalter ersetzt.
-- Die 21 Schritte sind überarbeitet und Teil von 64 Lektionen.
+- Die 21 Schritte sind überarbeitet und Teil von 65 Lektionen.
 - CV Out: Dein Prototyp zeigt D23 an CV Out 1 und D22 an CV Out 2. Das stimmt mit Platine Rev4 überein und bleibt so. Nur die Pinout-PDF widerspricht, siehe `quellen/QUELLEN.md`.
 
 ## Neu bauen

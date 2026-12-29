@@ -11,9 +11,11 @@ namespace jarkaz {
 
 class PatchMotor {
   public:
-    enum Typ { OSZILLATOR, LAUTSTAERKE, MIXER, FILTER, LFO, HUELLKURVE, TASTER, LED, AUSGANG, TYPEN };
+    enum Typ { OSZILLATOR, LAUTSTAERKE, MIXER, FILTER, LFO, HUELLKURVE, TASTER, LED, AUSGANG, KNOB, ZAHL, SKALA, MULTIPLY, LADDER, RAUSCHEN, METRONOM, TYPEN };
     static constexpr int kMax = 48;
     static constexpr int kEingaenge = 3;
+    static constexpr int kWerte = 4;      // Einstellungen je Baustein, jede mit eigenem Eingang
+    static constexpr int kAusgaenge = 4;
 
     void Leeren() { n_ = 0; }
     // Gibt die Nummer zurueck, -1 bei Fehler.
@@ -23,9 +25,13 @@ class PatchMotor {
         k = Knoten(); k.typ = typ;
         return n_++;
     }
-    bool Verbinde(int ziel, int eingang, int quelle) {
-        if (ziel < 0 || ziel >= n_ || quelle < 0 || quelle >= ziel || eingang < 0 || eingang >= kEingaenge) return false;
-        k_[ziel].ein[eingang] = quelle;
+    // eingang 0 bis 2: Signal. Ab 10: steuert die Einstellung mit dieser Nummer.
+    bool Verbinde(int ziel, int eingang, int quelle, int ausgang = 0) {
+        if (ziel < 0 || ziel >= n_ || quelle < 0 || quelle >= ziel || ausgang < 0 || ausgang >= kAusgaenge || eingang < 0) return false;
+        const int q = quelle * kAusgaenge + ausgang;
+        if (eingang < kEingaenge) k_[ziel].ein[eingang] = q;
+        else if (eingang >= 10 && eingang < 10 + kWerte) k_[ziel].pein[eingang - 10] = q;
+        else return false;
         return true;
     }
     void Setze(int i, int p, float w) {
@@ -37,8 +43,13 @@ class PatchMotor {
             case MIXER: w = begrenze(w, 0.f, 1.f); if (p == 0) k.mix.pegel1 = w; else if (p == 1) k.mix.pegel2 = w; else if (p == 2) k.mix.pegel3 = w; break;
             case FILTER: if (p == 0) k.fil.grenzfrequenz = begrenze(w, 20.f, 20000.f); else if (p == 1) k.fil.resonanz = begrenze(w, 0.f, 0.95f); else if (p == 2) k.fil.hub = begrenze(w, 0.f, 5.f); break;
             case LFO: if (p == 0) k.lfo.tempo = begrenze(w, 0.01f, 40.f); else if (p == 1) k.lfo.tiefe = begrenze(w, 0.f, 1.f); break;
-            case HUELLKURVE: if (p == 0) k.env.attack = w; else if (p == 1) k.env.decay = w; else if (p == 2) k.env.sustain = begrenze(w, 0.f, 1.f); else if (p == 3) k.env.release = w; break;
+            case HUELLKURVE: if (p == 0) k.env.attack = begrenze(w, 0.001f, 60.f); else if (p == 1) k.env.decay = begrenze(w, 0.001f, 60.f); else if (p == 2) k.env.sustain = begrenze(w, 0.f, 1.f); else if (p == 3) k.env.release = begrenze(w, 0.001f, 60.f); break;
             case TASTER: if (p == 0) k.tas.Setze(w > 0.5f); break;
+            case KNOB: if (p == 0) k.kno.min = w; else if (p == 1) k.kno.max = w; else if (p == 2) k.kno.curve = begrenze(w, -1.f, 1.f); else if (p == 3) k.kno.stellung = begrenze(w, 0.f, 1.f); break;
+            case ZAHL: if (p == 0) k.zah.wert = w; break;
+            case SKALA: if (p == 0) k.ska.min = w; else if (p == 1) k.ska.max = w; else if (p == 2) k.ska.curve = begrenze(w, -1.f, 1.f); else if (p == 3) k.ska.bereich = static_cast<int>(w); break;
+            case LADDER: if (p == 0) k.lad.grenzfrequenz = begrenze(w, 20.f, 20000.f); else if (p == 1) k.lad.resonanz = begrenze(w, 0.f, 1.f); else if (p == 2) k.lad.modus = static_cast<int>(w); else if (p == 3) k.lad.steilheit = static_cast<int>(w); break;
+            case METRONOM: if (p == 0) k.met.tempo = begrenze(w, 1.f, 2000.f); break;
             default: break;
         }
     }
@@ -46,43 +57,60 @@ class PatchMotor {
         for (int i = 0; i < n_; ++i) {
             Knoten& k = k_[i];
             k.osz.Init(sr); k.vca.Init(sr); k.mix.Init(sr); k.fil.Init(sr); k.lfo.Init(sr); k.env.Init(sr); k.led.Init(sr);
+            k.kno.Init(sr); k.lad.Init(sr); k.rau.Init(sr); k.met.Init(sr);
+            const bool z = k.tas.Zustand(); k.tas.Init(sr); k.tas.Still(z);
         }
     }
     float Process() {
         float aus = 0.f;
+        rechts_ = 0.f;
         for (int i = 0; i < n_; ++i) {
             Knoten& k = k_[i];
             float y = 0.f;
+            for (int p = 0; p < kWerte; ++p) if (k.pein[p] >= 0) Setze(i, p, Quelle(k.pein[p]));
             switch (k.typ) {
                 case OSZILLATOR: y = k.osz.Process(In(k, 0, 0.f)); break;
                 case LAUTSTAERKE: y = k.vca.Process(In(k, 0, 0.f), In(k, 1, 1.f)); break;
                 case MIXER: y = k.mix.Process(In(k, 0, 0.f), In(k, 1, 0.f), In(k, 2, 0.f)); break;
                 case FILTER: y = k.fil.Process(In(k, 0, 0.f), In(k, 1, 0.f)); break;
                 case LFO: y = k.lfo.Process(); break;
-                case HUELLKURVE: y = k.env.Process(In(k, 0, 0.f)); break;
-                case TASTER: y = k.tas.Process(); break;
+                case HUELLKURVE: y = k.env.Process(In(k, 0, 0.f)); k.wert[1] = k.env.Aktiv(); break;
+                case TASTER: y = k.tas.Process(); k.wert[1] = k.tas.Steigend(); k.wert[2] = k.tas.Fallend(); k.wert[3] = k.tas.Gehalten(); break;
                 case LED: k.led.Process(In(k, 0, 0.f)); y = k.led.Helligkeit(); break;
-                case AUSGANG: y = k.aus.Process(In(k, 0, 0.f)); aus += y; break;
+                case AUSGANG: y = k.aus.Process(In(k, 0, 0.f)); aus += y; k.wert[1] = k.ein[1] < 0 ? y : k.aus.Process(In(k, 1, 0.f)); rechts_ += k.wert[1]; break;
+                case KNOB: y = k.kno.Process(); break;
+                case ZAHL: y = k.zah.Process(); break;
+                case SKALA: y = k.ska.Process(In(k, 0, 0.f)); break;
+                case MULTIPLY: y = k.mul.Process(In(k, 0, 0.f), In(k, 1, 1.f)); break;
+                case LADDER: y = k.lad.Process(In(k, 0, 0.f)); break;
+                case RAUSCHEN: y = k.rau.Process(); break;
+                case METRONOM: y = k.met.Process(); break;
                 default: break;
             }
-            k.wert = y == y ? y : 0.f;
+            k.wert[0] = y == y ? y : 0.f;
         }
+        rechts_ = begrenze(rechts_, -1.f, 1.f);
         return begrenze(aus, -1.f, 1.f);
     }
-    float Wert(int i) const { return i < 0 || i >= n_ ? 0.f : k_[i].wert; }
+    float Rechts() const { return rechts_; }  // zweiter Kanal zum letzten Process()
+    float Wert(int i, int a = 0) const { return i < 0 || i >= n_ || a < 0 || a >= kAusgaenge ? 0.f : k_[i].wert[a]; }
     int Anzahl() const { return n_; }
 
   private:
     struct Knoten {
         int typ = -1;
         int ein[kEingaenge] = {-1, -1, -1};
-        float wert = 0.f;
+        int pein[kWerte] = {-1, -1, -1, -1};
+        float wert[kAusgaenge] = {0.f, 0.f, 0.f, 0.f};
         ModulOszillator osz; ModulLautstaerke vca; ModulMixer mix; ModulFilter fil; ModulLfo lfo;
         ModulHuellkurve env; ModulTaster tas; ModulLed led; ModulAusgang aus;
+        ModulKnob kno; ModulZahl zah; ModulSkala ska; ModulMultiply mul; ModulLadder lad; ModulRauschen rau; ModulMetronom met;
     };
-    float In(const Knoten& k, int e, float offen) const { return k.ein[e] < 0 ? offen : k_[k.ein[e]].wert; }
+    float In(const Knoten& k, int e, float offen) const { return k.ein[e] < 0 ? offen : Quelle(k.ein[e]); }
+    float Quelle(int q) const { return k_[q / kAusgaenge].wert[q % kAusgaenge]; }
     Knoten k_[kMax];
     int n_ = 0;
+    float rechts_ = 0.f;
 };
 
 }  // namespace jarkaz

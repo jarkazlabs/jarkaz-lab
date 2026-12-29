@@ -16,12 +16,12 @@ function kernHost(instanz, sr) {
       if (m.t === 'patch') {
         k.patch_neu();
         m.knoten.forEach((n) => { const i = k.patch_knoten(n.typ); n.werte.forEach((w, p) => k.patch_wert(i, p, w)); });
-        for (const [z, e, q] of m.kabel) if (!k.patch_kabel(z, e, q)) return 'Kabel abgewiesen';
+        for (const [z, e, q, a = 0] of m.kabel) if (!k.patch_kabel(z, e, q, a)) return 'Kabel abgewiesen';
         k.patch_fertig(); knoten = m.knoten.length;
       } else if (m.t === 'live') k.patch_live(m.k, m.p, m.w);
       else if (m.t === 'quelle') k.set_quelle(m.q);
       else if (m.t === 'meister') k.set_meister(m.v);
-      else if (m.t === 'abgriff') k.set_abgriff(m.k);
+      else if (m.t === 'abgriff') k.set_abgriff(m.k, m.a || 0);
       else if (m.t === 'drift') k.drift_wert(m.p, m.w);
       else if (m.t === 'driftan') k.drift_an(m.an ? 1 : 0);
       else if (m.t === 'tonhoehe') k.drift_tonhoehe(m.o);
@@ -33,9 +33,9 @@ function kernHost(instanz, sr) {
       for (let ab = 0; ab < n; ab += 1024) {
         const c = Math.min(1024, n - ab);
         k.rechne(c);
-        const p = new Float32Array(k.memory.buffer, k.puffer_adresse(), c), a = new Float32Array(k.memory.buffer, k.abgriff_adresse(), c);
-        for (const z of ziel) z.set(p, ab);
-        for (let i = 0; i < c; i++) { ring[pos] = a[i]; pos = (pos + 1) % N; const v = Math.abs(p[i]); if (v > spitze) spitze = v; }
+        const p = new Float32Array(k.memory.buffer, k.puffer_adresse(), c), r = new Float32Array(k.memory.buffer, k.rechts_adresse(), c), a = new Float32Array(k.memory.buffer, k.abgriff_adresse(), c);
+        ziel.forEach((z, i) => z.set(i === 1 ? r : p, ab));    // Kanal 1 links, Kanal 2 rechts
+        for (let i = 0; i < c; i++) { ring[pos] = a[i]; pos = (pos + 1) % N; const v = Math.max(Math.abs(p[i]), Math.abs(r[i])); if (v > spitze) spitze = v; }
       }
       seit += n;
     },
@@ -43,7 +43,7 @@ function kernHost(instanz, sr) {
       if (!immer && seit < sr / 30) return null;
       seit = 0;
       const welle = new Float32Array(N); welle.set(ring.subarray(pos)); welle.set(ring.subarray(0, pos), N - pos);
-      const werte = new Float32Array(knoten); for (let i = 0; i < knoten; i++) werte[i] = k.knoten_wert(i);
+      const werte = new Float32Array(knoten * 4); for (let i = 0; i < knoten * 4; i++) werte[i] = k.knoten_wert(i >> 2, i & 3);    // vier Ausgänge je Baustein
       const b = { t: 'bericht', welle, werte, spitze, drift: k.drift_bewegung() }; spitze = 0; return b;
     },
   };
@@ -52,7 +52,7 @@ function kernHost(instanz, sr) {
 const TonMotor = (() => {
   const hoerer = new Set();
   let ctx = null, knoten = null, senden = null, gain = null, art = 'aus', laeuft = false, startet = null, lautstaerke = 0.3, bufferQuelle = null;
-  const merker = { patch: null, quelle: 0, abgriff: -1, drift: new Map(), an: false, tonhoehe: 0 };
+  const merker = { patch: null, quelle: 0, abgriff: -1, ausgang: 0, drift: new Map(), an: false, tonhoehe: 0 };
   const bytes = () => Uint8Array.from(atob(KERN_WASM), (c) => c.charCodeAt(0));
   const melden = (e) => hoerer.forEach((f) => f(e));
   const post = (m) => { if (senden) senden(m); };
@@ -83,7 +83,7 @@ const TonMotor = (() => {
   }
   function allesSenden() {
     if (merker.patch) post(merker.patch);
-    post({ t: 'abgriff', k: merker.abgriff });
+    post({ t: 'abgriff', k: merker.abgriff, a: merker.ausgang });
     merker.drift.forEach((w, p) => post({ t: 'drift', p, w }));
     post({ t: 'tonhoehe', o: merker.tonhoehe }); post({ t: 'driftan', an: merker.an }); post({ t: 'quelle', q: merker.quelle });
   }
@@ -114,7 +114,7 @@ const TonMotor = (() => {
     setPatch(m) { merker.patch = { t: 'patch', ...m }; post(merker.patch); },
     live(k, p, w) { if (merker.patch) merker.patch.knoten[k].werte[p] = w; post({ t: 'live', k, p, w }); },
     setQuelle(q) { merker.quelle = q; post({ t: 'quelle', q }); },
-    setAbgriff(k) { merker.abgriff = k; post({ t: 'abgriff', k }); },
+    setAbgriff(k, a = 0) { merker.abgriff = k; merker.ausgang = a; post({ t: 'abgriff', k, a }); },
     drift(p, w) { merker.drift.set(p, w); post({ t: 'drift', p, w }); },
     driftAn(an) { merker.an = an; post({ t: 'driftan', an }); },
     tonhoehe(o) { merker.tonhoehe = o; post({ t: 'tonhoehe', o }); },
