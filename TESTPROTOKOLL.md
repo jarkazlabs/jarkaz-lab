@@ -49,7 +49,7 @@ Jede Lösung läuft in der Simulation und mit dem echten Compiler. `uebungen/aus
 
 ## Bedienung im Browser
 
-`tests/test_browser.py` über `server.py`: 109 Prüfungen, 0 Fehler (Chromium 159.0.8154.112).
+`tests/test_browser.py` über `server.py`: 110 Prüfungen, 0 Fehler (Chromium 159.0.8154.112).
 
 Enthalten: Startseite klingt beim ersten Tastendruck, Auswahlmenü, Pin zuweisen, Knob und Button, alle 65 Lektionen lösbar, Lektion 1 mit Maus, Touch und Tastatur, Sichern und Neuladen, defekte Patches, schwebende Fenster, Tipp für jedes Bedienelement, Hilfemodus, jedes Projekt öffnet sich und klingt, Projektlinks, Projektdatei, iPhone-Größe hoch und quer (nachgestellt), Ersatzweg ohne AudioWorklet, Betrieb ohne lokalen Speicher, Sperre fremder Zugriffe auf den Compiler. Keine Fehler in der Konsole.
 
