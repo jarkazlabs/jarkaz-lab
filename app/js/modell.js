@@ -3,6 +3,7 @@
  * Patchmodell: Bausteine, Kabel, Prüfung, Speichern, C++-Ausgabe.
  * Kennt weder DOM noch Ton und läuft deshalb auch in den Tests.
  * ------------------------------------------------------------------ */
+if (typeof require !== 'undefined' && typeof BOARDS === 'undefined') Object.assign(globalThis, require('./boards.js'));
 const P = (id, name, min, max, start, einheit = '', art = 'linear', index = 0, feld = id) => ({ id, name, min, max, start, einheit, art, index, feld });
 const TYPEN = {
   oszillator: { nr: 0, name: 'Oszillator', bell: (b) => ['Sine', 'Triangle', 'Sawtooth'][b.werte.form], klasse: 'ModulOszillator', aus: 'audio', farbe: 'audio',
@@ -30,7 +31,7 @@ const TYPEN = {
     werte: [P('attack', 'Attack', 0.002, 4, 0.05, 's', 'log', 0), P('decay', 'Decay', 0.01, 4, 0.3, 's', 'log', 1), P('sustain', 'Sustain', 0, 1, 0.6, '', 'linear', 2), P('release', 'Release', 0.01, 8, 0.8, 's', 'log', 3)] },
   taster: { nr: 6, name: 'Taster', bell: 'Button (HW)', ausName: 'State', mehr: [{ id: 'steigend', name: 'Rising', art: 'gate', nr: 1, code: 'Steigend()' }, { id: 'fallend', name: 'Falling', art: 'gate', nr: 2, code: 'Fallend()' }, { id: 'gehalten', name: 'Time Held', art: 'wert', nr: 3, code: 'Gehalten()' }], klasse: 'ModulTaster', aus: 'gate', farbe: 'gate',
     kurz: 'Holt S1 bis S16 in den Patch', text: 'State gibt 1 aus, solange du drückst. Mit Rasten merkt er sich den Zustand und wechselt bei jedem Druck. Rising und Falling geben einen kurzen Impuls beim Wechsel, Time Held die Dauer in Sekunden.',
-    ein: [], werte: [P('nummer', 'Pin', 0, 16, 1, '', 'nummer', -1), P('rastend', 'Rasten', 0, 1, 0, '', 'schalter', -1)] },
+    ein: [], werte: [P('nummer', 'Pin', 0, 24, 1, '', 'nummer', -1), P('rastend', 'Rasten', 0, 1, 0, '', 'schalter', -1)] },
   led: { nr: 7, name: 'LED', bell: 'LED (HW)', klasse: 'ModulLed', aus: null, farbe: 'gate',
     kurz: 'Zeigt einen Wert als Licht', text: 'Zeigt den Wert am Eingang als Helligkeit einer Leuchtdiode auf dem Board.',
     ein: [{ id: 'wert', name: 'Wert', art: 'steuer', offen: '0.f' }], werte: [P('nummer', 'Pin', 0, 16, 1, '', 'nummer', -1)] },
@@ -39,7 +40,7 @@ const TYPEN = {
     ein: [{ id: 'audio', name: 'Kanal 1', art: 'audio', offen: '0.f' }, { id: 'audio2', name: 'Kanal 2', art: 'audio', offen: null }], werte: [] },
   knob: { nr: 9, name: 'Drehregler', bell: 'Knob (HW)', klasse: 'ModulKnob', aus: 'wert', farbe: 'grau', ausName: 'Wert',
     kurz: 'Holt einen Regler VR1 bis VR8 in den Patch', text: 'Übersetzt die Stellung eines echten Drehreglers in eine Zahl. Links herum ergibt Min, rechts herum Max. Curve bestimmt, wo du mehr Feingefühl hast. Ziehe ein Kabel in den Wert, den er bewegen soll.',
-    ein: [], werte: [P('min', 'Min', -20000, 20000, 0, '', 'zahl', 0), P('max', 'Max', -20000, 20000, 1, '', 'zahl', 1), P('curve', 'Curve', -1, 1, 0, '', 'linear', 2), P('stellung', 'Stellung', 0, 1, 0.5, '', 'dreh', 3), P('pin', 'Pin', 0, 8, 0, '', 'nummer', -1)] },
+    ein: [], werte: [P('min', 'Min', -20000, 20000, 0, '', 'zahl', 0), P('max', 'Max', -20000, 20000, 1, '', 'zahl', 1), P('curve', 'Curve', -1, 1, 0, '', 'linear', 2), P('stellung', 'Stellung', 0, 1, 0.5, '', 'dreh', 3), P('pin', 'Pin', 0, 14, 0, '', 'nummer', -1)] },
   zahl: { nr: 10, name: 'Zahl', bell: 'Number', klasse: 'ModulZahl', aus: 'wert', farbe: 'grau', ausName: 'Wert',
     kurz: 'Eine feste Zahl', text: 'Gibt immer dieselbe Zahl aus. Praktisch, wenn mehrere Bausteine denselben Wert brauchen.', ein: [], werte: [P('wert', 'Wert', -20000, 20000, 0, '', 'zahl', 0)] },
   skala: { nr: 11, name: 'Umrechner', bell: 'Scale', klasse: 'ModulSkala', aus: 'wert', farbe: 'grau', ausName: 'Wert',
@@ -55,6 +56,9 @@ const TYPEN = {
     kurz: 'Alle Töne zugleich', text: 'Zufallszahlen als Klang. Mit Filter und Hüllkurve werden daraus Wind, Wellen oder ein Becken.', ein: [], werte: [] },
   metronom: { nr: 15, name: 'Metronom', bell: 'Metronome', klasse: 'ModulMetronom', aus: 'gate', farbe: 'gate', ausName: 'Takt',
     kurz: 'Gibt regelmäßig ein Gate', text: 'Schaltet im Takt an und aus. In eine Hüllkurve gesteckt, spielt der Patch von allein.', ein: [], werte: [P('tempo', 'Tempo', 20, 600, 120, 'BPM', 'log', 0)] },
+  cvout: { nr: 7, name: 'CV-Ausgang', bell: 'CV Out', klasse: 'ModulLed', aus: null, farbe: 'steuer',
+    kurz: 'Gibt eine Steuerspannung aus', text: 'Macht aus einem Wert zwischen 0 und 1 eine Spannung zwischen 0 und 5 Volt. Damit bewegt dein Patch andere Module. Das Pedal hat keine CV-Ausgänge.',
+    ein: [{ id: 'wert', name: 'Wert', art: 'steuer', offen: '0.f' }], werte: [P('nummer', 'Pin', 0, 2, 1, '', 'nummer', -1)] },
   eingang: { nr: 16, speicher: 0, name: 'Audioeingang', bell: 'Audio In', klasse: 'ModulEingang', aus: 'audio', farbe: 'audio', ausName: 'Kanal 1', mehr: [{ id: 'rechts', name: 'Kanal 2', art: 'audio', nr: 1, code: 'Rechts()' }],
     kurz: 'Holt Klang von außen in den Patch', text: 'Hier kommt ein fertiger Klang herein: ein Testklang, eine eigene Audiodatei oder dein Instrument über Mikrofon oder Interface. Auf dem Board sind es die beiden Eingangsbuchsen. Kanal 1 ist links, Kanal 2 rechts.',
     ein: [], werte: [P('quelle', 'Quelle', 0, 4, 0, '', 'wahl', -1), P('pegel', 'Pegel', 0, 2, 1, '', 'linear', 0)], wahl: { quelle: ['Gezupft', 'Fläche', 'Schlagzeug', 'Datei', 'Mikrofon'] } },
@@ -70,7 +74,7 @@ const TYPEN = {
   hall: { nr: 20, speicher: 1, name: 'Hall', bell: 'Reverb', klasse: 'ModulHall', aus: 'audio', farbe: 'audio', ausName: 'Links', mehr: [{ id: 'rechts', name: 'Rechts', art: 'audio', nr: 1, code: 'Rechts()' }],
     kurz: 'Stellt den Klang in einen Raum', text: 'Acht Verzögerungen speisen sich gegenseitig, bis daraus ein Raum wird. Länge sagt, wie viele Sekunden er nachklingt. Steckt nur Links, gilt das Signal für beide Seiten.',
     ein: [{ id: 'audio', name: 'Links', art: 'audio', offen: '0.f' }, { id: 'audio2', name: 'Rechts', art: 'audio', offen: null }], werte: [P('laenge', 'Länge', 0.3, 30, 4, 's', 'log', 0), P('ton', 'Ton', 500, 16000, 5000, 'Hz', 'log', 1), P('mix', 'Mix', 0, 1, 0.35, '', 'linear', 2)] },
-  board: { nr: -1, name: 'Board', bell: 'Desktop_Dev_Kit', klasse: null, aus: null, farbe: 'grau',
+  board: { nr: -1, name: 'Board', bell: () => Boards.d.bell, klasse: null, aus: null, farbe: 'grau',
     kurz: 'Zeigt, was wo auf dem Board liegt', text: 'Steht für die Platine. Der Kasten rechnet nichts, er zeigt dir, welche Regler, Taster und Leuchten dein Patch benutzt.', ein: [], werte: [] },
 };
 const ARTEN = { audio: 'Audio', steuer: 'Steuersignal', gate: 'Gate', wert: 'Wert', alles: 'beliebig' };
@@ -81,7 +85,7 @@ for (const T of Object.values(TYPEN)) T.alleAus = T.aus ? [{ id: 'aus', name: T.
 
 // Auswahlmenü: Kategorie, Name wie in Bell, Suchwörter. Die Namen in Klammern heißen in Pure Data und plugdata so.
 const MENUE = [
-  ['Hardware', 'Knob (HW)', '', 'knob', {}, 'drehregler poti regler vr'], ['Hardware', 'Button (HW)', '', 'taster', {}, 'taster knopf taste s1'], ['Hardware', 'LED (HW)', '', 'led', {}, 'leuchte licht lampe d1'], ['Hardware', 'Desktop_Dev_Kit', '', 'board', {}, 'board platine seed3'],
+  ['Hardware', 'Knob (HW)', '', 'knob', {}, 'drehregler poti regler vr'], ['Hardware', 'Button (HW)', '', 'taster', {}, 'taster knopf taste s1'], ['Hardware', 'LED (HW)', '', 'led', {}, 'leuchte licht lampe d1'], ['Hardware', 'CV Out', '', 'cvout', {}, 'steuerspannung cv ausgang volt eurorack modular'], ['Hardware', 'Dev_Kit', '', 'board', {}, 'board platine seed3 desktop_dev_kit pedal_dev_kit eurorack_dev_kit'],
   ['Audio', 'Sawtooth', 'saw~', 'oszillator', { form: 2 }, 'sägezahn saegezahn oszillator oscillator phasor'], ['Audio', 'Sine', 'osc~', 'oszillator', { form: 0 }, 'sinus oszillator oscillator'], ['Audio', 'Triangle', '', 'oszillator', { form: 1 }, 'dreieck oszillator oscillator'], ['Audio', 'Noise', 'noise~', 'rauschen', {}, 'rauschen wind'],
   ['Audio', 'Ladder Filter', '', 'ladder', {}, 'leiterfilter tiefpass hochpass moog vcf'], ['Audio', 'Low-Pass', 'lop~', 'filter', {}, 'tiefpass filter'], ['Audio', 'Audio Out', 'dac~', 'ausgang', {}, 'audioausgang lautsprecher ausgang'],
   ['Audio', 'Audio In', 'adc~', 'eingang', {}, 'audioeingang eingang mikrofon interface gitarre datei'],
@@ -109,7 +113,10 @@ const Patch = {
   // Welche Regler VR1 bis VR8 bewegen welche Werte dieses Bausteins? Liste aus [Wert, Nummer].
   zuordnung(b) { const l = Object.entries(b.vr); if (b.typ === 'knob' && b.werte.pin) l.push(['stellung', b.werte.pin]); return l; },
   // Nächster freier Pin, 0 wenn alle belegt sind
-  freierPin(p, typ) { const da = new Set(), max = typ === 'knob' ? 8 : 16; for (const b of p.bausteine) { if (typ === 'knob') Patch.zuordnung(b).forEach((x) => da.add(x[1])); else if (b.typ === typ) da.add(b.werte.nummer); else if (b.typ === 'lautstaerke') da.add(typ === 'taster' ? b.taster : b.led); } for (let i = 1; i <= max; i++) if (!da.has(i)) return i; return 0; },
+  freierPin(p, typ) { const da = new Set(), frei = Boards.liste(Patch.PINART[typ]).filter((x) => !['cv', 'exp', 'gate', 'kipp'].includes(x.art)); for (const b of p.bausteine) { if (typ === 'knob') Patch.zuordnung(b).forEach((x) => da.add(x[1])); else if (b.typ === typ) da.add(b.werte.nummer); else if (b.typ === 'lautstaerke') da.add(typ === 'taster' ? b.taster : b.led); } return frei.find((x) => !da.has(x.nr))?.nr || 0; },
+  PINART: { knob: 'regler', taster: 'taster', led: 'leds', cvout: 'cvout' },
+  // Zuordnungen, die es auf dem gewählten Board nicht gibt. Liste aus [Baustein, Name].
+  fehlt(p) { const l = [], pruefe = (b, art, nr) => { if (!Boards.hat(art, nr)) l.push([b.id, Boards.name(art, nr)]); }; for (const b of p.bausteine) { Patch.zuordnung(b).forEach((x) => pruefe(b, 'regler', x[1])); if (b.typ !== 'knob' && Patch.PINART[b.typ]) pruefe(b, Patch.PINART[b.typ], b.werte.nummer); if (b.typ === 'lautstaerke') { pruefe(b, 'taster', b.taster); pruefe(b, 'leds', b.led); } } return l; },
   // Das erste Ziel eines Knobs, um Einheit und Bereich zu kennen
   ziel(p, id) { const k = p.kabel.find((q) => q.von === id), b = k && Patch.finde(p, k.nach), e = b && TYPEN[b.typ].alleEin.find((x) => x.id === k.ein); return e?.param || null; },
   info(typ, wert) { return TYPEN[typ].werte.find((w) => w.id === wert); },
@@ -118,7 +125,7 @@ const Patch = {
   zeige(i, w, typ) {
     if (i.art === 'wahl') return TYPEN[typ].wahl[i.id][Math.round(w)];
     if (i.art === 'schalter') return w ? 'an' : 'aus';
-    if (i.art === 'nummer') return w ? (typ === 'led' ? 'D' : typ === 'knob' ? 'VR' : 'S') + w : 'kein Pin';
+    if (i.art === 'nummer') return w ? Boards.name(Patch.PINART[typ], w) : 'kein Pin';
     if (i.einheit === 'mal') return Math.round(w) + ' mal';
     const a = Math.abs(w), z = a >= 100 ? 0 : a >= 10 ? 1 : 2;
     return w.toFixed(z).replace('.', ',') + (i.einheit ? ' ' + i.einheit : '');
@@ -131,7 +138,7 @@ const Patch = {
     const b = { id: typ + n, typ, x, y, werte: {}, vr: {} };
     for (const w of TYPEN[typ].werte) b.werte[w.id] = werte[w.id] ?? w.start;
     if (typ === 'knob' && werte.pin === undefined) b.werte.pin = Patch.freierPin(p, 'knob');
-    if (['taster', 'led'].includes(typ) && werte.nummer === undefined) b.werte.nummer = Patch.freierPin(p, typ);
+    if (['taster', 'led', 'cvout'].includes(typ) && werte.nummer === undefined) b.werte.nummer = Patch.freierPin(p, typ);
     if (typ === 'lautstaerke') { b.taster = 0; b.led = 0; }
     p.bausteine.push(b); return b;
   },
@@ -189,14 +196,15 @@ const Patch = {
     const p = Patch.leer(String(d.name ?? 'Ohne Titel').slice(0, 80)); if (d.bausteine.length > Patch.MAX) throw new Error(`Der Patch hat mehr als ${Patch.MAX} Bausteine.`);
     const zahl = (v, i, wo) => { if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`${wo}: ${i.name} ist keine Zahl.`); if (v < i.min || v > i.max) throw new Error(`${wo}: ${i.name} = ${v} liegt außerhalb von ${i.min} bis ${i.max}.`); return ['wahl', 'schalter', 'nummer'].includes(i.art) ? Math.round(v) : v; };
     const nummer = (v, max, wo) => { if (v === undefined || v === null) return 0; if (!Number.isInteger(v) || v < 0 || v > max) throw new Error(`${wo}: ungültige Zuordnung ${v}.`); return v; };
+    if (Object.hasOwn(BOARDS, d.board ?? '')) p.board = d.board;
     for (const b of d.bausteine) {
       const T = b && Object.hasOwn(TYPEN, b.typ) ? TYPEN[b.typ] : null; if (!T) throw new Error(`Unbekannter Baustein: ${b && b.typ}`);
       if (typeof b.id !== 'string' || !/^[a-z][a-z0-9]{0,30}$/.test(b.id)) throw new Error(`Ungültiger Name für ${T.name}: ${b.id}`);
       if (Patch.finde(p, b.id)) throw new Error(`Der Name ${b.id} kommt doppelt vor.`);
       const n = { id: b.id, typ: b.typ, x: Number.isFinite(b.x) ? Math.max(0, Math.min(4000, b.x)) : 40, y: Number.isFinite(b.y) ? Math.max(0, Math.min(4000, b.y)) : 40, werte: {}, vr: {} };
-      for (const i of T.werte) { n.werte[i.id] = zahl(b.werte?.[i.id] ?? i.start, i, b.id); const v = nummer(b.vr?.[i.id], 8, b.id); if (v && ['linear', 'log'].includes(i.art)) n.vr[i.id] = v; }
+      for (const i of T.werte) { n.werte[i.id] = zahl(b.werte?.[i.id] ?? i.start, i, b.id); const v = nummer(b.vr?.[i.id], 14, b.id); if (v && ['linear', 'log'].includes(i.art)) n.vr[i.id] = v; }
       if (b.zu === true) n.zu = true;
-      if (b.typ === 'lautstaerke') { n.taster = nummer(b.taster, 16, b.id); n.led = nummer(b.led, 16, b.id); }
+      if (b.typ === 'lautstaerke') { n.taster = nummer(b.taster, 18, b.id); n.led = nummer(b.led, 16, b.id); }
       p.bausteine.push(n);
     }
     if (Patch.sekunden(p) > Patch.SEKUNDEN) throw new Error('Der Patch braucht mehr Klangspeicher, als vorhanden ist.');
@@ -214,7 +222,7 @@ const Patch = {
       if (b.typ === 'ausgang' && !ok && !p.kabel.some((q) => q.nach === id && q.ein === 'audio')) { const k = p.kabel.find((q) => q.nach === id && q.ein === 'audio2'); if (k) return quelle(k.von, da); }
       if (!ok) return grund;
       if (b.typ === 'multiply') { const k = p.kabel.find((q) => q.nach === id && q.ein === 'b'); if (k && Patch.finde(p, k.von).typ === 'huellkurve' && !p.kabel.some((q) => q.nach === k.von && q.ein === 'gate')) return 'Die Hüllkurve bekommt kein Gate und bleibt deshalb auf 0. Verbinde einen Taster mit Gate.'; }
-      if (b.typ === 'lautstaerke') { if (!b.werte.an) return `${Patch.titel(p, id)} ist ausgeschaltet${b.taster ? '. Drücke S' + b.taster : ''}.`; if (b.werte.pegel < 0.001 && !p.kabel.some((q) => q.nach === id && q.ein === 'pegel')) return `Der Pegel von ${Patch.titel(p, id)} steht auf 0.`; const k = p.kabel.find((q) => q.nach === id && q.ein === 'steuerung'); if (k && Patch.finde(p, k.von).typ === 'huellkurve') { const t = p.kabel.find((q) => q.nach === k.von && q.ein === 'gate'); if (!t) return 'Die Hüllkurve bekommt kein Gate und bleibt deshalb auf 0.'; } }
+      if (b.typ === 'lautstaerke') { if (!b.werte.an) return `${Patch.titel(p, id)} ist ausgeschaltet${b.taster ? '. Drücke ' + Boards.name('taster', b.taster) : ''}.`; if (b.werte.pegel < 0.001 && !p.kabel.some((q) => q.nach === id && q.ein === 'pegel')) return `Der Pegel von ${Patch.titel(p, id)} steht auf 0.`; const k = p.kabel.find((q) => q.nach === id && q.ein === 'steuerung'); if (k && Patch.finde(p, k.von).typ === 'huellkurve') { const t = p.kabel.find((q) => q.nach === k.von && q.ein === 'gate'); if (!t) return 'Die Hüllkurve bekommt kein Gate und bleibt deshalb auf 0.'; } }
       return null;
     };
     let g = null; for (const a of aus) { g = quelle(a.id); if (g === null) return null; } return g;
@@ -229,10 +237,10 @@ const Patch = {
     const f = (v) => { let t = String(Math.fround(v) === v ? v : +v.toPrecision(7)); if (!/[.e]/.test(t)) t += '.f'; else t += 'f'; return t; };
     const vonK = (k) => { const a = Patch.ausgang(Patch.finde(p, k.von).typ, k.aus); return a.nr ? `${k.von}.${a.code}` : k.von + '_aus'; }, eing = (b, e) => { const k = p.kabel.find((q) => q.nach === b.id && q.ein === e.id); return k ? vonK(k) : e.offen ?? eing(b, TYPEN[b.typ].ein[0]); };
     const wert = (b, i) => i.art === 'wahl' && b.typ !== 'oszillator' ? String(b.werte[i.id]) : i.art === 'wahl' ? 'jarkaz::' + ['SINUS', 'DREIECK', 'SAEGEZAHN'][b.werte[i.id]] : i.art === 'schalter' ? (b.werte[i.id] ? 'true' : 'false') : f(b.werte[i.id]);
-    s('// ' + p.name.replace(/[^\w äöüÄÖÜß.,-]/g, '') + ', geschrieben vom JARKAZ-Patch-Editor'); s('#pragma once'); s('#include <jarkaz/module.hpp>'); s(''); s('class MeinPatch {'); s('  public:'); if (fx) { s('    // So viele Samples Klangspeicher brauchen die Effekte, bei 48 kHz'); s(`    static constexpr int kSpeicher = ${Patch.sekunden(p) * 48000};`); } else s('    static constexpr int kSpeicher = 0;'); s(''); s(`    void Init(float abtastrate, float*${fx ? ' speicher' : ''} = nullptr) {`); let ab = 0;
+    s('// ' + p.name.replace(/[^\w äöüÄÖÜß.,-]/g, '') + ', geschrieben vom JARKAZ-Patch-Editor'); s('#pragma once'); s('#include <jarkaz/module.hpp>'); s(''); s(`#define JARKAZ_BOARD ${Boards.d.code}  // ${Boards.d.voll}`); s(''); s('class MeinPatch {'); s('  public:'); if (fx) { s('    // So viele Samples Klangspeicher brauchen die Effekte, bei 48 kHz'); s(`    static constexpr int kSpeicher = ${Patch.sekunden(p) * 48000};`); } else s('    static constexpr int kSpeicher = 0;'); s(''); s(`    void Init(float abtastrate, float*${fx ? ' speicher' : ''} = nullptr) {`); let ab = 0;
     for (const b of liste) {
       for (const i of TYPEN[b.typ].werte) if (i.index >= 0) s(`        ${b.id}.${i.feld} = ${wert(b, i)};`, b.id);
-      if (b.typ === 'taster') s(`        ${b.id}.rastend = ${b.werte.rastend ? 'true' : 'false'};`, b.id);
+      if (b.typ === 'taster') s(`        ${b.id}.rastend = ${b.werte.rastend && b.werte.nummer < 21 ? 'true' : 'false'};`, b.id);
       const sek = TYPEN[b.typ].speicher; if (sek) { s(`        if (speicher) ${b.id}.SetSpeicher(speicher${ab ? ' + ' + ab : ''}, ${sek * 48000});`, b.id); ab += sek * 48000; }
       s(`        ${b.id}.Init(abtastrate);`, b.id);
     }
@@ -240,19 +248,20 @@ const Patch = {
     for (const b of liste) {
       for (const e of TYPEN[b.typ].alleEin) if (e.param) { const k = p.kabel.find((q) => q.nach === b.id && q.ein === e.id), g = Patch.KLEMME[b.typ + '.' + e.id]; if (k) s(`        ${b.id}.${e.param.feld} = ${g ? `jarkaz::begrenze(${vonK(k)}, ${f(g[0])}, ${f(g[1])})` : vonK(k)};`, b.id); }
       const T = TYPEN[b.typ], a = T.ein.map((e) => eing(b, e)).filter((x, n) => b.typ !== 'ausgang' || !n).join(', ') || (b.typ === 'eingang' ? 'links, rechts' : '');
-      if (b.typ === 'led') s(`        ${b.id}.Process(${a});`, b.id); else { const gebraucht = b.typ === 'ausgang' || p.kabel.some((k) => k.von === b.id && !k.aus); s(`        ${gebraucht ? `const float ${b.id}_aus = ` : ''}${b.id}.Process(${a});`, b.id); if (b.typ === 'ausgang') { summe.push(b.id + '_aus'); const k = p.kabel.find((q) => q.nach === b.id && q.ein === 'audio2'); rechts.push(k ? `${b.id}.Process(${vonK(k)})` : b.id + '_aus'); } }
+      if (b.typ === 'led' || b.typ === 'cvout') s(`        ${b.id}.Process(${a});`, b.id); else { const gebraucht = b.typ === 'ausgang' || p.kabel.some((k) => k.von === b.id && !k.aus); s(`        ${gebraucht ? `const float ${b.id}_aus = ` : ''}${b.id}.Process(${a});`, b.id); if (b.typ === 'ausgang') { summe.push(b.id + '_aus'); const k = p.kabel.find((q) => q.nach === b.id && q.ein === 'audio2'); rechts.push(k ? `${b.id}.Process(${vonK(k)})` : b.id + '_aus'); } }
     }
     s(`        rechts_ = ${rechts.length ? (rechts.length > 1 ? `jarkaz::begrenze(${rechts.join(' + ')}, -1.f, 1.f)` : rechts[0]) : '0.f'};`);
     s(`        return ${summe.length ? (summe.length > 1 ? `jarkaz::begrenze(${summe.join(' + ')}, -1.f, 1.f)` : summe[0]) : '0.f'};`); s('    }'); s('');
     s('    // Zweiter Kanal zum letzten Process()'); s('    float Rechts() const { return rechts_; }'); s('');
-    s('    // nr 1 bis 8, stellung 0 bis 1'); s('    void Regler(int nr, float stellung) {'); let n = 0;
+    s('    // nr: 1 bis 8 Drehregler, 9 Expression, 11 bis 14 CV. stellung: 0 bis 1'); s('    void Regler(int nr, float stellung) {'); let n = 0;
     for (const b of liste) for (const i of TYPEN[b.typ].werte) if (b.vr[i.id]) { n++; s(`        if (nr == ${b.vr[i.id]}) ${b.id}.${i.feld} = jarkaz::regler${i.art === 'log' ? 'Log' : 'Linear'}(stellung, ${f(i.min)}, ${f(i.max)});`, b.id); }
     for (const b of liste) if (b.typ === 'knob' && b.werte.pin) { n++; s(`        if (nr == ${b.werte.pin}) ${b.id}.stellung = stellung;`, b.id); }
     if (!n) s('        (void)nr; (void)stellung;'); s('    }'); s(''); s('    void Taster(int nr, bool gedrueckt) {'); n = 0;
     for (const b of liste) { if (b.typ === 'taster' && b.werte.nummer) { n++; s(`        if (nr == ${b.werte.nummer}) ${b.id}.Druck(gedrueckt);`, b.id); } if (b.typ === 'lautstaerke' && b.taster) { n++; s(`        if (nr == ${b.taster} && gedrueckt) ${b.id}.an = !${b.id}.an;`, b.id); } }
     if (!n) s('        (void)nr; (void)gedrueckt;'); s('    }'); s(''); s('    float Led(int nr) const {'); n = 0;
     for (const b of liste) { if (b.typ === 'led' && b.werte.nummer) { n++; s(`        if (nr == ${b.werte.nummer}) return ${b.id}.Helligkeit();`, b.id); } if (b.typ === 'lautstaerke' && b.led) { n++; s(`        if (nr == ${b.led}) return ${b.id}.an ? 1.f : 0.f;`, b.id); } }
-    if (!n) s('        (void)nr;'); s('        return 0.f;'); s('    }'); s(''); s('  private:');
+    if (!n) s('        (void)nr;'); s('        return 0.f;'); s('    }'); s('');
+    s('    // nr 1 oder 2, Ergebnis 0 bis 1 für 0 bis 5 Volt'); s('    float CvOut(int nr) const {'); n = 0; for (const b of liste) if (b.typ === 'cvout' && b.werte.nummer) { n++; s(`        if (nr == ${b.werte.nummer}) return ${b.id}.Helligkeit();`, b.id); } if (!n) s('        (void)nr;'); s('        return 0.f;'); s('    }'); s(''); s('  private:');
     for (const b of liste) s(`    jarkaz::${TYPEN[b.typ].klasse} ${b.id};`, b.id);
     s('    float rechts_ = 0.f;'); s('};'); return z;
   },

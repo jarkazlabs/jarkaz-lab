@@ -76,7 +76,7 @@ def knurl(n,r1,r2):
         for d,r in((-.3,r2),(-.17,r1),(.17,r1),(.3,r2)): p.append(f'{f(r*math.sin(t+d*w))},{f(-r*math.cos(t+d*w))}')
     return 'M'+'L'.join(p)+'Z'
 def hit(id,x,y,w,h,rx=8): R(x,y,w,h,'none',rx=rx,id=id+'-hit',class_=None,pointer_events='all',data_hit='')
-def pot(i,cx):
+def pot(i,cx,VY=VY,text=(None,508)):
     id=f'VR{i+1}'
     with G(id,data_control='knob',transform=f'translate({f(cx)} {VY})'):
         with G(id+'-base'):
@@ -95,7 +95,7 @@ def pot(i,cx):
             P('M0,-6V-17.6',stroke='#f3f2ec',stroke_width=3,stroke_linecap='round')
         P('M-16.4,-8.8A18.6,18.6 0 0 1 8.8,-16.4',id=id+'-shine',stroke='#fff',stroke_opacity=.2,stroke_width=1.2,pointer_events='none')
         hit(id,-55,-42,110,98)
-    T(cx,508,id,10.8)
+    T(text[0] or cx,text[1],id,10.8)
 def vol():
     with G('VOL',data_control='knob',transform=f'translate({VOL[0]} {VOL[1]})'):
         with G('VOL-base'):
@@ -112,9 +112,9 @@ def vol():
             R(-10,-8.6,20,17.2,'url(#gPlate)',rx=7.5,stroke='#55585b',stroke_width=.8);C(0,0,3.6,'#1b1c1e')
         P('M-40,-21.7A45.5,45.5 0 0 1 21.7,-40',id='VOL-shine',stroke='#fff',stroke_opacity=.16,stroke_width=1.6,pointer_events='none')
         hit('VOL',-59,-56,118,112)
-def tact(n,cx,cy):
-    id=f'S{n}'
-    with G(id,data_control='button',data_led=f'LED{n}',transform=f'translate({f(cx)} {cy})'):
+def tact(n,cx,cy,id=None,text=True):
+    led_=None if id else f'LED{n}';id=id or f'S{n}'
+    with G(id,data_control='button',data_led=led_,transform=f'translate({f(cx)} {cy})'):
         with G(id+'-base'):
             for x in(-26.5,26.5):
                 for y in(-16.5,16.5): C(x,y,6,'url(#gGold)');C(x*.93,y,4.2,'url(#gSolder)')
@@ -127,7 +127,7 @@ def tact(n,cx,cy):
             P('M9.6,-9V9',stroke='#f3f38f',stroke_width=1.2,stroke_opacity=.8)
         C(0,0,14.2,'#2f3000',id=id+'-shade',data_shade='',fill_opacity=.34,opacity=0,pointer_events='none')
         hit(id,-44,-45,88,90)
-    T(cx-2,cy-33,id,12)
+    if text: T(cx-2,cy-33,id,12)
 def led(n,cx,cy):
     with G(f'LED{n}',data_led_for=f'S{n}',transform=f'translate({f(cx)} {cy})'):
         L('M-7,-5.8H10.5V5.8H-7',1.2)
@@ -211,9 +211,7 @@ GL={'S':'M10,-17C8.6,-19.4 6.8,-20 5,-20C2,-20 0,-18 0,-15.3C0,-12 2.5,-11 5,-10
 'p':'M.5,-13.6V6M.5,-9.6C.8,-12.3 2.6,-13.6 4.8,-13.6C7.9,-13.6 9.5,-11 9.5,-6.8C9.5,-2.5 7.9,0 4.8,0C2.6,0 .8,-1.2 .5,-4',
 'v':'M.5,-13.6L5,0L9.5,-13.6','K':'M.5,-20V0M10,-20L.5,-7.5M3.9,-12L10,0','i':'M5,-13.6V0M5,-19V-18.4'}
 
-def build():
-    a('<svg xmlns="http://www.w3.org/2000/svg" id="seed3" width="1536" height="860" viewBox="0 0 1536 860" fill="none">')
-    a('<title>Daisy Seed3 Desktop Dev Kit</title>' if False else '<!-- Daisy Seed3 Desktop Dev Kit: Bedienelemente VR1-VR8, VOL, S1-S16, SW17, SW18. LEDs: LED1-LED16. -->')
+def defs():
     def lin(id,stops,v=True):
         a(f'<linearGradient id="{id}" x1="0" y1="0" x2="{0 if v else 1}" y2="{1 if v else 0}">'+''.join(f'<stop offset="{p}" stop-color="{c}"/>' for p,c in stops)+'</linearGradient>')
     a('<defs>')
@@ -228,6 +226,11 @@ def build():
     a('<radialGradient id="gBall" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#b8b9bb"/><stop offset="1" stop-color="#5d5f62"/></radialGradient>')
     a('<radialGradient id="gGlow"><stop offset="0" stop-color="#ffc94d" stop-opacity=".85"/><stop offset=".4" stop-color="#ffb52e" stop-opacity=".32"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient>')
     a('</defs>')
+
+def build():
+    a('<svg xmlns="http://www.w3.org/2000/svg" id="seed3" width="1536" height="860" viewBox="0 0 1536 860" fill="none">')
+    a('<title>Daisy Seed3 Desktop Dev Kit</title>' if False else '<!-- Daisy Seed3 Desktop Dev Kit: Bedienelemente VR1-VR8, VOL, S1-S16, SW17, SW18. LEDs: LED1-LED16. -->')
+    defs()
     R(0,0,1536,860,'#cdc8c1',id='background')
     with G('floor-shadow'):
         for i in range(9): R(44-i*1.6+3,36-i*1.4+3,1438+i*3.2,802+i*2.6+2,'#3d332c',rx=16+i*1.5,fill_opacity=.06)
@@ -420,7 +423,8 @@ def build():
         with G('buttons'):
             for i in range(16): tact(i+1,SX[i%8],SY[i//8])
     a('</svg>')
-build()
-svg='\n'.join(o)
-open(sys.argv[1],'w').write('<?xml version="1.0" encoding="UTF-8"?>\n'+svg+'\n')
-import re;ids=re.findall(r' id="([^"]+)"|<g id="([^"]+)"',svg);ids=[x or y for x,y in ids];print(len(svg),len(ids),[i for i in set(ids) if ids.count(i)>1])
+if __name__=='__main__':
+    build()
+    svg='\n'.join(o)
+    open(sys.argv[1],'w').write('<?xml version="1.0" encoding="UTF-8"?>\n'+svg+'\n')
+    import re;ids=re.findall(r' id="([^"]+)"|<g id="([^"]+)"',svg);ids=[x or y for x,y in ids];print(len(svg),len(ids),[i for i in set(ids) if ids.count(i)>1])

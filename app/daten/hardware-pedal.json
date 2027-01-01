@@ -1,0 +1,728 @@
+{
+ "format": "jarkaz-hardware",
+ "version": 1,
+ "stand": "2027-01-01",
+ "board": "Daisy Seed3 Pedal Dev Kit, Platine Rev4",
+ "hinweis": "Kein Schaltplan. Verbindlich sind die KiCad-Dateien des Herstellers für deine Board-Revision.",
+ "quellen": {
+  "README": {
+   "titel": "Seed3-DevKit-Pedal README, Hardware Reference",
+   "url": "https://github.com/daisyaudio/Seed3-DevKit-Pedal",
+   "stand": "Commit ff67e2b, 2026-11-03"
+  },
+  "KICAD": {
+   "titel": "KiCad-Platine, Netzliste ausgelesen",
+   "url": "https://github.com/daisyaudio/Seed3-DevKit-Pedal/tree/main/pcb",
+   "stand": "Commit ff67e2b, Stand 2026-06-18"
+  },
+  "LIBDAISY": {
+   "titel": "libDaisy src/pedal_devkit.cpp und .h",
+   "url": "https://github.com/daisyaudio/libDaisy/blob/master/src/pedal_devkit.cpp",
+   "stand": "Commit d74d16d, 2026-12-14 (nach v9.0.0)"
+  },
+  "DOKU": {
+   "titel": "Daisy-Doku, Produktseite",
+   "url": "https://docs.daisy.audio/product/Seed3-Pedal-Dev-Kit/",
+   "stand": "abgerufen 2027-01-01"
+  }
+ },
+ "elemente": [
+  {
+   "svgId": "VR1",
+   "bezeichnung": "VR1",
+   "titel": "Drehregler 1",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC)"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.pot[0].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Jeder Regler hat einen eigenen Messeingang, es gibt keinen Multiplexer.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR2",
+   "bezeichnung": "VR2",
+   "titel": "Drehregler 2",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D16 (ADC)"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.pot[1].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Jeder Regler hat einen eigenen Messeingang, es gibt keinen Multiplexer.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR3",
+   "bezeichnung": "VR3",
+   "titel": "Drehregler 3",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D17 (ADC)"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.pot[2].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Jeder Regler hat einen eigenen Messeingang, es gibt keinen Multiplexer.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR4",
+   "bezeichnung": "VR4",
+   "titel": "Drehregler 4",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D18 (ADC)"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.pot[3].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Jeder Regler hat einen eigenen Messeingang, es gibt keinen Multiplexer.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR5",
+   "bezeichnung": "VR5",
+   "titel": "Drehregler 5",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D19 (ADC)"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.pot[4].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Jeder Regler hat einen eigenen Messeingang, es gibt keinen Multiplexer.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR6",
+   "bezeichnung": "VR6",
+   "titel": "Drehregler 6",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D20 (ADC)"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.pot[5].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Jeder Regler hat einen eigenen Messeingang, es gibt keinen Multiplexer.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "J6-expression",
+   "bezeichnung": "J6",
+   "titel": "Expression-Pedal",
+   "erklaerung": "Hier steckst du ein Expression-Pedal ein. Dein Fuß wird damit zum siebten Regler, etwa für den Mix oder die Dichte der Körner.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D21 (ADC)"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.expression.Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "TRS-Klinke. Welche Pedale passen und wie sie gepolt sein müssen, nennt keine der geprüften Quellen.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "FSW_1",
+   "bezeichnung": "FSW_1",
+   "titel": "Fußschalter 1",
+   "erklaerung": "Meldet nur getreten oder losgelassen. Ob er rastet, entscheidet dein Programm. Er hängt am Kabel und sitzt später im Gehäuse.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D10"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.fsw_1.RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Auf der Platine sitzt nur der weiße Stecker. Die Schalter liegen dem Bausatz bei.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "FSW_2",
+   "bezeichnung": "FSW_2",
+   "titel": "Fußschalter 2",
+   "erklaerung": "Meldet nur getreten oder losgelassen. Ob er rastet, entscheidet dein Programm. Er hängt am Kabel und sitzt später im Gehäuse.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D23"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.fsw_2.RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Auf der Platine sitzt nur der weiße Stecker. Die Schalter liegen dem Bausatz bei.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "SW4",
+   "bezeichnung": "SW4",
+   "titel": "Taster 1",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D0"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.sw4.RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "Pin bestätigt, Name im README abweichend",
+   "hinweis": "Die Tabelle im README nennt ihn SW3. Aufdruck, Netzliste und libDaisy sagen SW4.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "SW5",
+   "bezeichnung": "SW5",
+   "titel": "Taster 2",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D28"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.sw5.RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "Pin bestätigt, Name im README abweichend",
+   "hinweis": "Die Tabelle im README nennt ihn SW4. Aufdruck, Netzliste und libDaisy sagen SW5.",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "SW1",
+   "bezeichnung": "SW1",
+   "titel": "Kippschalter, drei Stellungen",
+   "erklaerung": "Links, Mitte und rechts (ON-OFF-ON). In der Mitte ist kein Kontakt geschlossen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D8 (A)",
+    "D7 (B)"
+   ],
+   "wertebereich": [
+    0,
+    2
+   ],
+   "einheit": "0 Mitte, 1 links, 2 rechts",
+   "api": "hw.sw1.Read()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "Pins bestätigt, Richtung laut libDaisy",
+   "hinweis": "",
+   "gruppe": "Schalter"
+  },
+  {
+   "svgId": "SW2",
+   "bezeichnung": "SW2",
+   "titel": "Kippschalter, zwei Stellungen",
+   "erklaerung": "Kennt zwei feste Stellungen (ON-ON).",
+   "art": "frei programmierbar",
+   "pins": [
+    "D9"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "0 links, 1 rechts",
+   "api": "hw.sw2.Pressed()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "Pin bestätigt, Richtung laut libDaisy",
+   "hinweis": "",
+   "gruppe": "Schalter"
+  },
+  {
+   "svgId": "SW3",
+   "bezeichnung": "SW3",
+   "titel": "Kippschalter, zwei Stellungen",
+   "erklaerung": "Kennt zwei feste Stellungen (ON-ON).",
+   "art": "frei programmierbar",
+   "pins": [
+    "D22"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "0 links, 1 rechts",
+   "api": "hw.sw3.Pressed()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "Pin bestätigt, Richtung laut libDaisy",
+   "hinweis": "Die Tabelle im README nennt ihn SW6. Aufdruck, Netzliste und libDaisy sagen SW3.",
+   "gruppe": "Schalter"
+  },
+  {
+   "svgId": "LED1",
+   "bezeichnung": "LED1",
+   "titel": "Rote Leuchtdiode",
+   "erklaerung": "Zeigt, was dein Programm will. Üblich ist: Effekt an.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D24"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.led1.Set(1.f); hw.led1.Update()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED2",
+   "bezeichnung": "LED2",
+   "titel": "RGB-Leuchtdiode",
+   "erklaerung": "Mischt Rot, Grün und Blau. Damit kannst du Betriebsarten zeigen oder das Tempo blinken lassen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D25 Rot",
+    "D27 Grün",
+    "D26 Blau"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit je Farbe",
+   "api": "hw.led2.Set(r, g, b); hw.led2.Update()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Die Helligkeit entsteht durch schnelles Blinken. Update() muss etwa 1000-mal pro Sekunde laufen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "J2-audio",
+   "bezeichnung": "J2",
+   "titel": "Audioeingang links",
+   "erklaerung": "Nimmt das Signal deines Instruments auf. Er ist für Gitarre und Bass gebaut.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "Codec TAC5242"
+   ],
+   "wertebereich": [
+    -1,
+    1
+   ],
+   "einheit": "Samplewert",
+   "api": "in[0][i]",
+   "quellen": [
+    "README",
+    "KICAD"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Eingangsimpedanz 1 MOhm, passend für Tonabnehmer.",
+   "gruppe": "Audio"
+  },
+  {
+   "svgId": "J4-audio",
+   "bezeichnung": "J4",
+   "titel": "Audioeingang rechts",
+   "erklaerung": "Zweiter Eingang für Stereo.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "Codec TAC5242"
+   ],
+   "wertebereich": [
+    -1,
+    1
+   ],
+   "einheit": "Samplewert",
+   "api": "in[1][i]",
+   "quellen": [
+    "README",
+    "KICAD"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Eingangsimpedanz 1 MOhm, passend für Tonabnehmer.",
+   "gruppe": "Audio"
+  },
+  {
+   "svgId": "J3-audio",
+   "bezeichnung": "J3",
+   "titel": "Audioausgang links",
+   "erklaerung": "Gibt den linken Kanal aus, zum Beispiel an den Verstärker.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "Codec TAC5242"
+   ],
+   "wertebereich": [
+    -1,
+    1
+   ],
+   "einheit": "Samplewert",
+   "api": "out[0][i]",
+   "quellen": [
+    "README",
+    "KICAD"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Ausgangsimpedanz 100 Ohm. Kein Kopfhörer- und kein Lautsprecherausgang.",
+   "gruppe": "Audio"
+  },
+  {
+   "svgId": "J5-audio",
+   "bezeichnung": "J5",
+   "titel": "Audioausgang rechts",
+   "erklaerung": "Gibt den rechten Kanal aus.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "Codec TAC5242"
+   ],
+   "wertebereich": [
+    -1,
+    1
+   ],
+   "einheit": "Samplewert",
+   "api": "out[1][i]",
+   "quellen": [
+    "README",
+    "KICAD"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Ausgangsimpedanz 100 Ohm. Kein Kopfhörer- und kein Lautsprecherausgang.",
+   "gruppe": "Audio"
+  },
+  {
+   "svgId": "J8-dc",
+   "bezeichnung": "J8",
+   "titel": "Stromanschluss 9 V",
+   "erklaerung": "Hier kommt das übliche Pedalnetzteil hinein.",
+   "art": "fest verdrahtet",
+   "pins": [],
+   "wertebereich": null,
+   "einheit": "9 V Gleichstrom, Minus innen",
+   "api": null,
+   "quellen": [
+    "README",
+    "KICAD"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Nur Netzteile mit Minus in der Mitte benutzen. Ein Schutz gegen Verpolung ist laut README eingebaut.",
+   "gruppe": "Strom"
+  },
+  {
+   "svgId": "J11-midi-out",
+   "bezeichnung": "J11",
+   "titel": "MIDI Out",
+   "erklaerung": "Sendet Befehle deines Programms an ein anderes Gerät. Hier kommt kein Klang heraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D13 (USART1 TX)"
+   ],
+   "wertebereich": null,
+   "einheit": "MIDI-Nachrichten",
+   "api": "hw.midi.SendMessage(bytes, 3)",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "5-polige DIN-Buchse.",
+   "gruppe": "MIDI"
+  },
+  {
+   "svgId": "J1-midi-thru",
+   "bezeichnung": "J1",
+   "titel": "MIDI Thru",
+   "erklaerung": "Reicht das Signal von MIDI In unverändert weiter.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "gespiegelt von D14"
+   ],
+   "wertebereich": null,
+   "einheit": "MIDI-Nachrichten",
+   "api": null,
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "5-polige DIN-Buchse.",
+   "gruppe": "MIDI"
+  },
+  {
+   "svgId": "J10-midi-in",
+   "bezeichnung": "J10",
+   "titel": "MIDI In",
+   "erklaerung": "Empfängt Spielanweisungen, etwa Noten von einem Keyboard oder einen Takt für Echos.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D14 (USART1 RX)"
+   ],
+   "wertebereich": null,
+   "einheit": "MIDI-Nachrichten",
+   "api": "hw.midi.PopEvent()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "5-polige DIN-Buchse.",
+   "gruppe": "MIDI"
+  },
+  {
+   "svgId": "usb-c",
+   "bezeichnung": "J7",
+   "titel": "USB-C der Trägerplatine",
+   "erklaerung": "Hängt am äußeren USB-Anschluss des Seed3, für USB-Funktionen deines Programms.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D29 (D-)",
+    "D30 (D+)"
+   ],
+   "wertebereich": null,
+   "einheit": "USB",
+   "api": "Logger<LOGGER_EXTERNAL>",
+   "quellen": [
+    "README",
+    "KICAD"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Über diese Buchse wird nicht programmiert.",
+   "gruppe": "USB und Speicher"
+  },
+  {
+   "svgId": "seed3-usb",
+   "bezeichnung": "USB-C am Seed3",
+   "titel": "USB-C am Seed3",
+   "erklaerung": "Über diese Buchse kommt neue Firmware auf das Board.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "interner USB-Anschluss"
+   ],
+   "wertebereich": null,
+   "einheit": "USB",
+   "api": "make program-dfu",
+   "quellen": [
+    "README"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "USB und Speicher"
+  },
+  {
+   "svgId": "microsd",
+   "bezeichnung": "U7",
+   "titel": "microSD-Slot",
+   "erklaerung": "Speicher für Samples, Einstellungen oder lange Schleifen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D6 CK",
+    "D5 CMD",
+    "D4 D0",
+    "D3 D1",
+    "D2 D2",
+    "D1 D3",
+    "D11 Kartenerkennung"
+   ],
+   "wertebereich": null,
+   "einheit": "Dateien",
+   "api": "SdmmcHandler, FatFS",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "USB und Speicher"
+  },
+  {
+   "svgId": "seed3-module",
+   "bezeichnung": "Seed3",
+   "titel": "Der Rechner",
+   "erklaerung": "Hier läuft die Firmware. Sie liest die Bedienelemente und berechnet jedes einzelne Sample. Es ist derselbe Rechner wie auf den anderen beiden Boards.",
+   "art": "frei programmierbar",
+   "pins": [
+    "STM32H750, bis 480 MHz",
+    "64 MB SDRAM für Klang"
+   ],
+   "wertebereich": null,
+   "einheit": "",
+   "api": "DaisySeed",
+   "quellen": [
+    "README",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Rechner"
+  },
+  {
+   "svgId": "seed3-reset",
+   "bezeichnung": "RESET",
+   "titel": "Neustart",
+   "erklaerung": "Startet das Programm neu.",
+   "art": "fest verdrahtet",
+   "pins": [],
+   "wertebereich": null,
+   "einheit": "",
+   "api": null,
+   "quellen": [
+    "README"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Rechner"
+  },
+  {
+   "svgId": "seed3-boot",
+   "bezeichnung": "BOOT",
+   "titel": "Programmiermodus",
+   "erklaerung": "Halte BOOT, drücke kurz RESET und lass BOOT los. Dann nimmt das Board neue Firmware an.",
+   "art": "fest verdrahtet",
+   "pins": [],
+   "wertebereich": null,
+   "einheit": "",
+   "api": null,
+   "quellen": [
+    "README"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Rechner"
+  }
+ ],
+ "konflikte": [
+  {
+   "thema": "Pedal: Namen der Taster und Schalter",
+   "angaben": {
+    "README": "Taster SW3 und SW4, dritter Kippschalter SW6",
+    "KICAD": "Taster SW4 und SW5, dritter Kippschalter SW3, auch im Aufdruck",
+    "LIBDAISY": "sw4 und sw5 sind Taster, sw3 ist ein Kippschalter"
+   },
+   "entscheidung": "Es gelten die Namen auf der Platine. Die Pins stimmen in allen Quellen überein.",
+   "pruefung": "Netzliste"
+  }
+ ],
+ "offen": [
+  "Pedal: Polung und Widerstand passender Expression-Pedale sind nicht dokumentiert."
+ ]
+}

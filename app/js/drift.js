@@ -18,7 +18,7 @@ const Drift = (() => {
     setze(id, w) { setze(nr(id), w); D.reglerAbgleichen(); D.merke(); Werk.neu(); },
     reglerAbgleichen() { if (info.length) BELEGUNG.forEach((p, i) => { Werk.vr[i + 1] = Patch.zuRegler(info[p], werte[p]); }); },
     startRegler: (n) => info.length ? Patch.zuRegler(info[BELEGUNG[n - 1]], info[BELEGUNG[n - 1]].start) : 0.5,
-    vonRegler(n, r) { if (!info.length) return; const p = BELEGUNG[n - 1]; setze(p, Patch.ausRegler(info[p], r)); D.merke(); },
+    vonRegler(n, r) { if (!info.length || n > 8) return; const p = BELEGUNG[n - 1]; setze(p, Patch.ausRegler(info[p], r)); D.merke(); },
     vonTaster(n, druck) { if (!druck) return; if (n === 1) { an = !an; if (!an) { noteAn = false; note = null; hoehe(); } setAn(); } else if (n <= 4) { osz[n - 2] = !osz[n - 2]; senden(n); } D.merke(); },
     vonSchalter() { hoehe(); }, hoehe,
     spiele(halbton, haelt) { if (haelt) { note = halbton; noteAn = true; hoehe(); } else noteAn = false; setAn(); Werk.neu('regler'); },

@@ -10,7 +10,7 @@ Stand 01.01.2027. Alle Prüfungen liefen automatisch unter Ubuntu Linux, arm64. 
 | Patch-Editor und Beispiele | ja, auch das erzeugte C++ | ja | nicht umgesetzt | **nein** |
 | 19 C++-Übungen mit Lösungen | ja | ja, in der Simulation | entfällt | entfällt |
 | Firmware DRIFT 01 | ja | entfällt | entfällt | **nein** |
-| Firmware eigener Patch | ja | entfällt | entfällt | **nein** |
+| Firmware eigener Patch, Desktop, Pedal, Eurorack | ja, je mit Körnerwolke und Drone | entfällt | entfällt | **nein** |
 | Offizielle Testfirmware | ja | entfällt | entfällt | **nein** |
 | Rack-Plugin, Linux arm64 | ja | entfällt | ja | entfällt |
 | Rack-Plugin, macOS arm64 und Intel | nur Übersetzungsprobe mit Zig, nicht mit Apples Werkzeugen | entfällt | **nein** | entfällt |
@@ -40,9 +40,9 @@ Archiv in einen leeren Ordner entpackt, dort `tests/alles_pruefen.sh`, beide Fir
 - Keine Speicheranforderung im Audioweg
 - Effekte bei 44,1, 48 und 96 kHz: Echozeit auf ein Sample genau, Wiederholungen gleich, +12 Halbtöne verdoppeln die Frequenz, Einfrieren, keine Sprünge, Hall und Feedback bleiben begrenzt
 
-## Patchmodell, 103 Prüfungen, 0 Fehler
+## Patchmodell, 125 Prüfungen, 0 Fehler
 
-Frequenzen der Beispiele, defekte Dateien, verbotene Verbindungen, Rückkopplungen, Knob, Button, Ladder Filter, Stereo, Suche im Auswahlmenü. Das erzeugte C++ weicht höchstens 0,00001 vom Browser ab.
+Frequenzen der Beispiele, defekte Dateien, verbotene Verbindungen, Rückkopplungen, Knob, Button, Ladder Filter, Stereo, Suche im Auswahlmenü. Das erzeugte C++ weicht höchstens 0,00001 vom Browser ab. Für alle drei Boards: Nummern eindeutig, jedes Teil in Zeichnung und Hardwaredaten, fehlende Teile werden erkannt, Schalter, LED und CV-Ausgang im erzeugten C++. Die Pins von Pedal und Eurorack wurden mit der Netzliste der KiCad-Dateien verglichen.
 
 ## Übungen, 95 Prüfungen, 0 Fehler
 
@@ -50,9 +50,9 @@ Jede Lösung läuft in der Simulation und mit dem echten Compiler. `uebungen/aus
 
 ## Bedienung im Browser
 
-`tests/test_browser.py` über `server.py`: 126 Prüfungen, 0 Fehler (Chromium 159.0.8154.112).
+`tests/test_browser.py` über `server.py`: 147 Prüfungen, 0 Fehler (Chromium 159.0.8154.112).
 
-Enthalten: Startseite klingt beim ersten Tastendruck, Auswahlmenü, Pin zuweisen, Effekte, eigene Audiodatei, Mikrofon (nachgestellt, kein echtes Gerät), Knob und Button, alle 71 Lektionen lösbar, Lektion 1 mit Maus, Touch und Tastatur, Sichern und Neuladen, defekte Patches, schwebende Fenster, Tipp für jedes Bedienelement, Hilfemodus, jedes Projekt öffnet sich und klingt, Projektlinks, Projektdatei, iPhone-Größe hoch und quer (nachgestellt), Ersatzweg ohne AudioWorklet, Betrieb ohne lokalen Speicher, Sperre fremder Zugriffe auf den Compiler. Keine Fehler in der Konsole.
+Enthalten: Startseite klingt beim ersten Tastendruck, Auswahlmenü, Pin zuweisen, Effekte, eigene Audiodatei, Mikrofon (nachgestellt, kein echtes Gerät), Knob und Button, alle 74 Lektionen lösbar, Wechsel zwischen drei Boards, Lektion 1 mit Maus, Touch und Tastatur, Sichern und Neuladen, defekte Patches, schwebende Fenster, Tipp für jedes Bedienelement, Hilfemodus, jedes Projekt öffnet sich und klingt, Projektlinks, Projektdatei, iPhone-Größe hoch und quer (nachgestellt), Ersatzweg ohne AudioWorklet, Betrieb ohne lokalen Speicher, Sperre fremder Zugriffe auf den Compiler. Keine Fehler in der Konsole.
 
 ## VCV Rack
 

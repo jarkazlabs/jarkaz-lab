@@ -19,13 +19,13 @@ kern/include/jarkaz/drift01.hpp      ein Klangkern, C++11, ohne Speicheranforder
 - Zahlenbereich und Bedienlogik sind nachgebildet, **keine Elektrik**: Rauschen, Übersprechen, Kopfhörerpegel und Wandlerklang fehlen.
 - Potis im Browser sind ruhig. Echte schwanken leicht.
 - Ein Block mit 48 Samples dauert bei 48 kHz genau 1 ms. Die Gesamtverzögerung auf dem Board ist nicht gemessen. Im Browser hängt sie von Gerät und Lautsprecher ab, Bluetooth ist deutlich langsamer.
-- Die Zeichnung des Boards ist kein Schaltplan. LED-Farbe und Leiterbahnen sind angenommen.
+- Die Zeichnung des Boards ist kein Schaltplan. Beim Desktop sind LED-Farbe und Leiterbahnen angenommen. Pedal und Eurorack sind aus den KiCad-Dateien des Herstellers gezeichnet, nur die Farbe der einzelnen LED am Eurorack ist angenommen.
 - Der C++-Bereich hat zwei Wege. **Simulation im Browser** versteht nur den Kurswortschatz. **Echter Compiler** ist Clang auf deinem Mac, sichtbar gekennzeichnet.
 
 ## Gegenüber deinem Prototyp
 
 - Eigene Boardzeichnung mit bedienbaren Teilen. Herstellerlogo und QR-Code sind durch Platzhalter ersetzt.
-- Die 21 Schritte sind überarbeitet und Teil von 71 Lektionen.
+- Die 21 Schritte sind überarbeitet und Teil von 74 Lektionen.
 - CV Out: Dein Prototyp zeigt D23 an CV Out 1 und D22 an CV Out 2. Das stimmt mit Platine Rev4 überein und bleibt so. Nur die Pinout-PDF widerspricht, siehe `quellen/QUELLEN.md`.
 
 ## Effekte
@@ -43,6 +43,25 @@ kern/include/jarkaz/drift01.hpp      ein Klangkern, C++11, ohne Speicheranforder
 - Baust du den Patch um, beginnt der Speicher leer. Regler verändern ihn nicht.
 - Datei und Mikrofon werden nur im Browser verarbeitet und nirgends hochgeladen.
 - Ob der Seed3 eine ganze Kette ohne Aussetzer rechnet, ist **nicht gemessen**.
+
+## Drei Boards
+
+`app/js/boards.js` ist die einzige Stelle, die festlegt, welche Nummer auf welchem Board welches Teil ist. `firmware/patch-seed3/src/geraet.hpp` ist das Gegenstück in C++.
+
+| Nummer | Desktop | Pedal | Eurorack |
+|---|---|---|---|
+| Regler 1 bis 8 | VR1 bis VR8 | VR1 bis VR6 | VR1 bis VR8 |
+| Regler 9 | | Expression | |
+| Regler 11 bis 14 | CV In 1 und 2 | | CV In 1 bis 4 |
+| Taster 1 bis 16 | S1 bis S16 | FSW_1, FSW_2, SW4, SW5 | SW1, SW2 |
+| Taster 17, 18 | Gate In 1, 2 | | Gate In 1, 2 |
+| Taster 21 bis 24 | SW18 oben, unten, SW17 oben | SW1 links, rechts, SW2 rechts, SW3 rechts | SW3 links, rechts, SW4 rechts |
+| LED 1 bis 4 | D1 bis D4, weiter bis D16 | LED1, LED2 Rot, Grün, Blau | LED2, LED1 Rot, Grün, Blau |
+| CV Out 1, 2 | ja | | ja |
+
+- Ein CV-Eingang liefert dem Patch 0 bis 1. Die Mitte 0,5 ist 0 V.
+- Der Patch selbst merkt sich nur Nummern. Gesicherte Patches nennen zusätzlich ihr Board.
+- Zeichnungen: `werkzeuge/board/zeichne_kits.py` aus `werkzeuge/board/daten`. Erklärungen und Pins: `werkzeuge/hardware_kits.py`.
 
 ## Neu bauen
 

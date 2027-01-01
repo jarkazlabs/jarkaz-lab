@@ -2,6 +2,8 @@
 #pragma once
 #include <jarkaz/module.hpp>
 
+#define JARKAZ_BOARD 1  // Seed3 Desktop Dev Kit
+
 class MeinPatch {
   public:
     static constexpr int kSpeicher = 0;
@@ -54,7 +56,7 @@ class MeinPatch {
     // Zweiter Kanal zum letzten Process()
     float Rechts() const { return rechts_; }
 
-    // nr 1 bis 8, stellung 0 bis 1
+    // nr: 1 bis 8 Drehregler, 9 Expression, 11 bis 14 CV. stellung: 0 bis 1
     void Regler(int nr, float stellung) {
         if (nr == 1) oszillator1.frequenz = jarkaz::reglerLog(stellung, 20.f, 2000.f);
         if (nr == 6) lfo1.tempo = jarkaz::reglerLog(stellung, 0.02f, 20.f);
@@ -69,6 +71,12 @@ class MeinPatch {
 
     float Led(int nr) const {
         if (nr == 1) return lautstaerke1.an ? 1.f : 0.f;
+        return 0.f;
+    }
+
+    // nr 1 oder 2, Ergebnis 0 bis 1 für 0 bis 5 Volt
+    float CvOut(int nr) const {
+        (void)nr;
         return 0.f;
     }
 

@@ -1,6 +1,8 @@
 # JARKAZ LAB
 
-Lernumgebung für digitale Musikinstrumente: patchen, hören, C++ verstehen, später auf dem Seed3 Desktop Dev Kit und in VCV Rack spielen. Stand 29.12.2026.
+Lernumgebung für digitale Musikinstrumente: patchen, hören, C++ verstehen, später auf einem Seed3 Dev Kit und in VCV Rack spielen. Stand 01.01.2027.
+
+Oben neben dem Namen wählst du das Board: **Desktop**, **Pedal** oder **Eurorack**. Derselbe Patch läuft auf allen dreien. Fehlt ein Regler, sagt es der Editor.
 
 **Direkt im Browser öffnen: https://jarkazlabs.github.io/jarkaz-lab/**
 
@@ -31,7 +33,7 @@ Ohne Internet und ohne Terminal: [jarkaz-lab.html](https://jarkazlabs.github.io/
 | 2 bis 7 | Oszillator, Lautstärke und Audioausgang holen, zwei Kabel ziehen, **Ton an**. | Ein ruhiger Ton mit 110 Hz. Kopfhörer helfen: Kleine Lautsprecher geben ihn kaum wieder. |
 | 7 bis 10 | Frequenz auf 220 stellen. Ein Kabel lösen, wieder stecken. | Eine Oktave höher, Stille, Ton. |
 | 10 bis 13 | **Sichern** klicken. Seite neu laden. Unter **Öffnen**, Meine Patches, wieder holen. | Dein Patch ist wieder da. |
-| 13 bis 15 | Oben **Spielen** öffnen und **Drift Tiefe** und **Filter** bewegen. | So klingt das Instrument, das du später selbst verstehst. |
+| 13 bis 15 | Unter **Projekte** das Instrument **DRIFT 01** öffnen und **Drift Tiefe** und **Filter** bewegen. | So klingt das Instrument, das du später selbst verstehst. |
 
 Danach zeigt die Startseite immer deine nächste Lektion.
 

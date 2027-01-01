@@ -48,6 +48,14 @@ for (const [i, n] of Klaenge.NAMEN.entries()) { const k = Klaenge.hole(i), naht 
 // Patches, die alle neuen Bausteine und Ausgänge benutzen
 const ALLES = { ...BEISPIELE }; let versatz = null;
 { const p = NEU([['metronom', { tempo: 240 }], ['lfo', { tempo: 2, tiefe: 1 }], ['skala', { min: 200, max: 2000, curve: 0.3 }], ['rauschen'], ['ladder', { resonanz: 0.7, modus: 1, steilheit: 0 }], ['huellkurve', { attack: 0.01, decay: 0.1, sustain: 0.2, release: 0.1 }], ['multiply'], ['zahl', { wert: 0.4 }], ['lautstaerke'], ['ausgang'], ['oszillator', { form: 2 }], ['taster', { nummer: 1 }], ['board'], ['mixer']]); KABEL(p, ['lfo1>skala1.steuerung', 'skala1>ladder1.grenzfrequenz', 'rauschen1>ladder1.audio', 'metronom1>huellkurve1.gate', 'ladder1>multiply1.a', 'huellkurve1.aktiv>multiply1.b', 'zahl1>lautstaerke1.pegel', 'multiply1>mixer1.ein1', 'oszillator1>mixer1.ein2', 'mixer1>lautstaerke1.audio', 'taster1.gehalten>oszillator1.hub', 'huellkurve1>oszillator1.tonhoehe', 'lautstaerke1>ausgang1.audio', 'oszillator1>ausgang1.audio2']); ALLES.allesneu = JSON.parse(Patch.schreibe(p)); pruefe('Patch mit allen neuen Teilen übersteht Sichern und Laden', JSON.stringify(Patch.lies(Patch.schreibe(p))) === JSON.stringify(Patch.lies(p))); }
+// Die drei Boards: Nummern, Namen, Teile in Zeichnung und Hardwaredaten
+for (const [id, b] of Object.entries(BOARDS)) {
+  const svg = fs.readFileSync(`${W}/app/daten/${id === 'desktop' ? 'Seed3' : id}.svg`, 'utf8'), hw = JSON.parse(fs.readFileSync(`${W}/app/daten/hardware${id === 'desktop' ? '' : '-' + id}.json`, 'utf8')).elemente.map((e) => e.svgId), teile = [...b.regler, ...b.taster, ...b.leds].map((x) => x.id);
+  pruefe(`${b.name}: jedes Teil gibt es in Zeichnung und Hardwaredaten`, teile.every((t) => svg.includes(`id="${t}"`) && hw.includes(t)), teile.filter((t) => !hw.includes(t)).join());
+  const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); pruefe(`${b.name}: keine doppelte Kennung in der Zeichnung`, new Set(ids).size === ids.length); for (const a of ['regler', 'taster', 'leds']) pruefe(`${b.name}: Nummern eindeutig, ${a}`, new Set(b[a].map((x) => x.nr)).size === b[a].length);
+}
+{ const p = Patch.leer(); Patch.neu(p, 'knob', 0, 0, { pin: 7 }); Patch.neu(p, 'taster', 0, 0, { nummer: 16 }); Patch.neu(p, 'cvout', 0, 0, { nummer: 1 }); pruefe('Desktop: nichts fehlt', Patch.fehlt(p).length === 0); Boards.setze('pedal'); pruefe('Pedal: fehlende Teile werden mit Namen genannt', Patch.fehlt(p).map((x) => x[1]).join() === 'VR7,S16,CV Out 1', Patch.fehlt(p).map((x) => x[1]).join());
+  const q = Patch.leer(); let k = []; for (let i = 0; i < 7; i++) k.push(Patch.neu(q, 'knob').werte.pin); pruefe('Pedal: freie Pins enden nach VR6', k.join() === '1,2,3,4,5,6,0', k.join()); pruefe('Board steht in der Datei und wird gelesen', Patch.lies(Patch.schreibe({ ...q, board: 'pedal' })).board === 'pedal' && !('board' in Patch.lies(Patch.schreibe(q))) && !('board' in Patch.lies({ ...q, board: 'toaster' }))); Boards.setze('desktop'); }
 // Erzeugtes C++ übersetzen und mit dem Browserklang vergleichen
 const tmp = fs.mkdtempSync(os.tmpdir() + '/jl-'), cxx = process.env.CXX || 'c++';
 for (const [k, b] of Object.entries(ALLES)) {
@@ -60,5 +68,11 @@ for (const [k, b] of Object.entries(ALLES)) {
   // Der Browser blendet Quelle und Meisterpegel ein, deshalb erst ab 0,5 s vergleichen. Der Patchwechsel verschiebt den Start um wenige Samples.
   const w = spiele(p, 48000, 1.2, 1).x; let best = 9, um = 0; if (mitEin) um = versatz; else for (let v = 0; v < 2000; v++) { let m = 0; for (let i = 30000; i < 30400 && m < best; i++) m = Math.max(m, Math.abs(a[i] - w[i + v])); if (m < best) { best = m; um = v; } } if (k === 'ersterton') versatz = um;
   let m = 0; for (let i = 26000; i < 47000; i++) m = Math.max(m, Math.abs(a[i] - w[i + um])); pruefe('Erzeugtes C++ klingt wie der Browser: ' + k, m < 0.002, 'größte Abweichung ' + m.toExponential(1));
+}
+// Derselbe Patch für alle drei Boards: Board im Code, Kippschalter ohne Rasten, CV-Ausgang, Farben
+for (const [id, b] of Object.entries(BOARDS)) {
+  Boards.setze(id); const p = Patch.leer(); Patch.neu(p, 'knob', 0, 0, { pin: 11, min: 0, max: 1 }); Patch.neu(p, 'taster', 0, 0, { nummer: 21, rastend: 1 }); Patch.neu(p, 'led', 0, 0, { nummer: 3 }); Patch.neu(p, 'cvout', 0, 0, { nummer: 2 }); Patch.verbinde(p, 'taster1', 'led1', 'wert'); Patch.verbinde(p, 'knob1', 'cvout1', 'wert');
+  fs.writeFileSync(tmp + '/mein_patch.hpp', Patch.alsCpp(p).map((z) => z.text).join('\n') + '\n'); fs.writeFileSync(tmp + '/m.cpp', '#include "mein_patch.hpp"\n#include <cstdio>\nint main(){static MeinPatch p;p.Init(48000);p.Regler(11,.75f);p.Taster(21,true);for(int i=0;i<48000;++i)p.Process();float a=p.Led(3);p.Taster(21,false);p.Process();printf("%d %.2f %.2f %.2f",JARKAZ_BOARD,a,p.Led(3),p.CvOut(2));}');
+  const u = cp.spawnSync(cxx, ['-std=c++11', '-Wall', '-Wextra', '-Werror', '-I' + W + '/kern/include', tmp + '/m.cpp', '-o', tmp + '/m'], { encoding: 'utf8' }), o = u.status ? u.stderr : String(cp.spawnSync(tmp + '/m').stdout); pruefe(`C++ für ${b.name}: Schalter, LED und CV-Ausgang`, o === `${b.code} 1.00 0.00 0.75`, o);
 }
 console.log(`\n${n} Prüfungen, ${fehler} Fehler`); process.exit(fehler ? 1 : 0);

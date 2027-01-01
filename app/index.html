@@ -12,8 +12,9 @@
 <body data-ansicht="start">
 <header>
   <a href="#" id="marke" onclick="App.zeige('start');return false"><svg viewBox="0 0 40 22" aria-hidden="true"><path d="M0 22 6 0h4L4 22zM9 22l6-22h4l-6 22zM18 22l6-22h4l-6 22zM27 22l6-22h4l-6 22z"/></svg>JARKAZ LAB</a>
+  <select id="boardwahl" aria-label="Board wählen"><option value="desktop">Desktop</option><option value="pedal">Pedal</option><option value="eurorack">Eurorack</option></select>
   <nav id="nav" aria-label="Bereiche">
-    <button data-v="start">Start</button><button data-v="drift">Spielen</button><button data-v="patch">Bauen</button><button data-v="projekte">Projekte</button><button data-v="code">Code</button><button data-v="board">Board</button><button data-v="hilfe">Nachschlagen</button>
+    <button data-v="start">Start</button><button data-v="patch">Bauen</button><button data-v="projekte">Projekte</button><button data-v="code">Code</button><button data-v="board">Board</button><button data-v="hilfe">Nachschlagen</button>
   </nav>
   <button id="hilfeknopf" aria-pressed="false" aria-label="Hilfe: antippen und erklären lassen">?</button>
   <div id="transport">
@@ -30,7 +31,7 @@
         <div>
           <h1>Drück eine Taste.</h1>
           <p>Das ist ein Synthesizer in deinem Browser. Du brauchst kein Vorwissen, und kaputtmachen kannst du nichts.</p>
-          <div class="einstieg"><button id="los" class="voll"></button><button id="freidrift">Erst mal spielen</button></div>
+          <div class="einstieg"><button id="los" class="voll"></button><button id="freiprojekte">Fertige Klänge hören</button></div>
           <p id="gesamt"></p>
         </div>
         <div class="mini">
@@ -45,7 +46,7 @@
         <h2>Schritt für Schritt lernen</h2>
         <p class="leise">Kurze Lektionen, die von selbst merken, wenn etwas klappt. Fang oben an oder spring dorthin, wo es dich reizt.</p>
         <div id="kapitel"></div>
-        <div class="spaeter"><img id="heldbild" alt="Gezeichnete Draufsicht des Seed3 Desktop Dev Kit"><div><h2>Und später</h2><p>Aus deinem Klang wird C++-Code. Der läuft auf dem Seed3, einem kleinen Audiocomputer mit echten Reglern, und als Modul in VCV Rack. Beides brauchst du jetzt noch nicht.</p></div></div>
+        <div class="spaeter"><img id="heldbild" alt="Gezeichnete Draufsicht des Seed3 Desktop Dev Kit"><div><h2>Und später</h2><p>Aus deinem Patch wird C++-Code für den Seed3, einen kleinen Audiocomputer. Ihn gibt es auf drei Boards. Oben neben dem Namen wählst du, für welches du baust.</p><p id="heldfuer"></p></div></div>
         <p class="leise">Unsicher, was etwas ist? Bleib mit der Maus darauf stehen oder tippe oben auf das Fragezeichen. Alles bleibt auf diesem Gerät: Patches, Klänge und Fortschritt liegen im Speicher deines Browsers. JARKAZ LAB ist ein eigenes Lernwerkzeug und hat nichts mit Bell oder einem Daisy-Konto zu tun.</p>
       </div>
     </section>
@@ -65,6 +66,8 @@
 <script src="js/kern-wasm.js"></script>
 <script src="js/board-svg.js"></script>
 <script src="js/hardware.js"></script>
+<script src="js/hardware-kits.js"></script>
+<script src="js/boards.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/modell.js"></script>
 <script src="js/beispiele.js"></script>

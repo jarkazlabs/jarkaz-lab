@@ -1,0 +1,904 @@
+{
+ "format": "jarkaz-hardware",
+ "version": 1,
+ "stand": "2027-01-01",
+ "board": "Daisy Seed3 Eurorack Dev Kit, Platine Rev3",
+ "hinweis": "Kein Schaltplan. Verbindlich sind die KiCad-Dateien des Herstellers für deine Board-Revision.",
+ "quellen": {
+  "README": {
+   "titel": "Seed3-DevKit-Eurorack README, Hardware Reference",
+   "url": "https://github.com/daisyaudio/Seed3-DevKit-Eurorack",
+   "stand": "Commit 5f979f2, 2026-11-03"
+  },
+  "KICAD": {
+   "titel": "KiCad-Platine, Netzliste ausgelesen",
+   "url": "https://github.com/daisyaudio/Seed3-DevKit-Eurorack/tree/main/pcb",
+   "stand": "Commit 5f979f2, Stand 2026-06-18"
+  },
+  "LIBDAISY": {
+   "titel": "libDaisy src/eurorack_devkit.cpp und .h",
+   "url": "https://github.com/daisyaudio/libDaisy/blob/master/src/eurorack_devkit.cpp",
+   "stand": "Commit d74d16d, 2026-12-14 (nach v9.0.0)"
+  },
+  "DOKU": {
+   "titel": "Daisy-Doku, Produktseite",
+   "url": "https://docs.daisy.audio/product/Seed3-Euro-Dev-Kit/",
+   "stand": "abgerufen 2027-01-01"
+  }
+ },
+ "elemente": [
+  {
+   "svgId": "VR1",
+   "bezeichnung": "VR1",
+   "titel": "Drehregler 1",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 0"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.pot[0].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR2",
+   "bezeichnung": "VR2",
+   "titel": "Drehregler 2",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 1"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.pot[1].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR3",
+   "bezeichnung": "VR3",
+   "titel": "Drehregler 3",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 2"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.pot[2].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR4",
+   "bezeichnung": "VR4",
+   "titel": "Drehregler 4",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 3"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.pot[3].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR5",
+   "bezeichnung": "VR5",
+   "titel": "Drehregler 5",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 4"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.pot[4].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR6",
+   "bezeichnung": "VR6",
+   "titel": "Drehregler 6",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 5"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.pot[5].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR7",
+   "bezeichnung": "VR7",
+   "titel": "Drehregler 7",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 6"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.pot[6].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "VR8",
+   "bezeichnung": "VR8",
+   "titel": "Drehregler 8",
+   "erklaerung": "Liefert der Firmware einen Wert zwischen 0 und 1. Was er bewirkt, entscheidet das Programm.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D15 (ADC über Multiplexer U12)",
+    "Mux-Kanal 7"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "normiert",
+   "api": "hw.pot[7].Value()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Poti 10 kOhm linear. Der Multiplexer schaltet mit D24, D25 und D26 zwischen den acht Reglern um.",
+   "gruppe": "Regler"
+  },
+  {
+   "svgId": "SW1",
+   "bezeichnung": "SW1",
+   "titel": "Taster 1",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D0"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.sw1.RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "SW2",
+   "bezeichnung": "SW2",
+   "titel": "Taster 2",
+   "erklaerung": "Meldet nur gedrückt oder losgelassen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D20"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch",
+   "api": "hw.sw2.RisingEdge()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Taster"
+  },
+  {
+   "svgId": "SW3",
+   "bezeichnung": "SW3",
+   "titel": "Kippschalter, drei Stellungen",
+   "erklaerung": "Links, Mitte und rechts (ON-OFF-ON). In der Mitte ist kein Kontakt geschlossen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D27 (A)",
+    "D7 (B)"
+   ],
+   "wertebereich": [
+    0,
+    2
+   ],
+   "einheit": "0 Mitte, 1 links, 2 rechts",
+   "api": "hw.sw3.Read()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "Pins bestätigt, Richtung laut libDaisy",
+   "hinweis": "",
+   "gruppe": "Schalter"
+  },
+  {
+   "svgId": "SW4",
+   "bezeichnung": "SW4",
+   "titel": "Kippschalter, zwei Stellungen",
+   "erklaerung": "Kennt zwei feste Stellungen (ON-ON).",
+   "art": "frei programmierbar",
+   "pins": [
+    "D12"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "0 links, 1 rechts",
+   "api": "hw.sw4.Pressed()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "Pin bestätigt, Richtung laut libDaisy",
+   "hinweis": "",
+   "gruppe": "Schalter"
+  },
+  {
+   "svgId": "LED1",
+   "bezeichnung": "LED1",
+   "titel": "RGB-Leuchtdiode",
+   "erklaerung": "Mischt Rot, Grün und Blau. Damit kannst du Betriebsarten zeigen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D9 Rot",
+    "D28 Grün",
+    "D8 Blau"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit je Farbe",
+   "api": "hw.led1.Set(r, g, b); hw.led1.Update()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Die Helligkeit entsteht durch schnelles Blinken. Update() muss etwa 1000-mal pro Sekunde laufen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "LED2",
+   "bezeichnung": "LED2",
+   "titel": "Einzelne Leuchtdiode",
+   "erklaerung": "Zeigt, was dein Programm will, zum Beispiel einen Takt.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D11"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "Helligkeit",
+   "api": "hw.led2.Set(1.f); hw.led2.Update()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Die Farbe nennt keine der geprüften Quellen. Rot ist hier angenommen.",
+   "gruppe": "LEDs"
+  },
+  {
+   "svgId": "J_CV_IN_1",
+   "bezeichnung": "J_CV_IN_1",
+   "titel": "CV-Eingang 1",
+   "erklaerung": "Eine Steuerspannung aus dem Rack bewegt hier einen Wert im Programm, wie ein Regler von außen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D18 (ADC)"
+   ],
+   "wertebereich": [
+    -5,
+    5
+   ],
+   "einheit": "Volt",
+   "api": "hw.cv[0].Value() liefert -1 bis +1",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Die Buchse ist für -5 bis +5 V ausgelegt. Das gilt nicht für nackte Seed3-Pins.",
+   "gruppe": "CV und Gate"
+  },
+  {
+   "svgId": "J_CV_IN_2",
+   "bezeichnung": "J_CV_IN_2",
+   "titel": "CV-Eingang 2",
+   "erklaerung": "Eine Steuerspannung aus dem Rack bewegt hier einen Wert im Programm, wie ein Regler von außen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D17 (ADC)"
+   ],
+   "wertebereich": [
+    -5,
+    5
+   ],
+   "einheit": "Volt",
+   "api": "hw.cv[1].Value() liefert -1 bis +1",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Die Buchse ist für -5 bis +5 V ausgelegt. Das gilt nicht für nackte Seed3-Pins.",
+   "gruppe": "CV und Gate"
+  },
+  {
+   "svgId": "J_CV_IN_3",
+   "bezeichnung": "J_CV_IN_3",
+   "titel": "CV-Eingang 3",
+   "erklaerung": "Eine Steuerspannung aus dem Rack bewegt hier einen Wert im Programm, wie ein Regler von außen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D16 (ADC)"
+   ],
+   "wertebereich": [
+    -5,
+    5
+   ],
+   "einheit": "Volt",
+   "api": "hw.cv[2].Value() liefert -1 bis +1",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Die Buchse ist für -5 bis +5 V ausgelegt. Das gilt nicht für nackte Seed3-Pins.",
+   "gruppe": "CV und Gate"
+  },
+  {
+   "svgId": "J_CV_IN_4",
+   "bezeichnung": "J_CV_IN_4",
+   "titel": "CV-Eingang 4",
+   "erklaerung": "Eine Steuerspannung aus dem Rack bewegt hier einen Wert im Programm, wie ein Regler von außen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D19 (ADC)"
+   ],
+   "wertebereich": [
+    -5,
+    5
+   ],
+   "einheit": "Volt",
+   "api": "hw.cv[3].Value() liefert -1 bis +1",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Die Buchse ist für -5 bis +5 V ausgelegt. Das gilt nicht für nackte Seed3-Pins.",
+   "gruppe": "CV und Gate"
+  },
+  {
+   "svgId": "J_GATE_IN_1",
+   "bezeichnung": "J_GATE_IN_1",
+   "titel": "Gate-Eingang 1",
+   "erklaerung": "Erkennt an oder aus, zum Beispiel einen Takt aus dem Rack.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D10"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch, Schwelle +0,4 V",
+   "api": "hw.gate_in1.State()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Die maximale Eingangsspannung nennt keine der geprüften Quellen.",
+   "gruppe": "CV und Gate"
+  },
+  {
+   "svgId": "J_GATE_IN_2",
+   "bezeichnung": "J_GATE_IN_2",
+   "titel": "Gate-Eingang 2",
+   "erklaerung": "Erkennt an oder aus, zum Beispiel einen Takt aus dem Rack.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D21"
+   ],
+   "wertebereich": [
+    0,
+    1
+   ],
+   "einheit": "logisch, Schwelle +0,4 V",
+   "api": "hw.gate_in2.State()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Die maximale Eingangsspannung nennt keine der geprüften Quellen.",
+   "gruppe": "CV und Gate"
+  },
+  {
+   "svgId": "J_CV_OUT_1",
+   "bezeichnung": "J_CV_OUT_1",
+   "titel": "CV-Ausgang 1",
+   "erklaerung": "Gibt eine Steuerspannung aus, zum Beispiel für ein Filter im Rack.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D23 (DAC-Kanal 1)"
+   ],
+   "wertebereich": [
+    0,
+    5
+   ],
+   "einheit": "Volt (Code 0 bis 4095)",
+   "api": "hw.SetDacOut(DacHandle::Channel::ONE, code)",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "Quellenkonflikt, begründet entschieden",
+   "hinweis": "Achtung, Aufdruck: Neben dieser Buchse steht D22. Netzliste, README und libDaisy nennen übereinstimmend D23.",
+   "gruppe": "CV und Gate"
+  },
+  {
+   "svgId": "J_CV_OUT_2",
+   "bezeichnung": "J_CV_OUT_2",
+   "titel": "CV-Ausgang 2",
+   "erklaerung": "Gibt eine Steuerspannung aus, zum Beispiel für ein Filter im Rack.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D22 (DAC-Kanal 2)"
+   ],
+   "wertebereich": [
+    0,
+    5
+   ],
+   "einheit": "Volt (Code 0 bis 4095)",
+   "api": "hw.SetDacOut(DacHandle::Channel::TWO, code)",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "Quellenkonflikt, begründet entschieden",
+   "hinweis": "Achtung, Aufdruck: Neben dieser Buchse steht D23. Netzliste, README und libDaisy nennen übereinstimmend D22.",
+   "gruppe": "CV und Gate"
+  },
+  {
+   "svgId": "J_AUDIO_IN_L1",
+   "bezeichnung": "IN LEFT",
+   "titel": "Audioeingang links",
+   "erklaerung": "Nimmt Klang aus dem Rack auf.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "Codec TAC5242"
+   ],
+   "wertebereich": [
+    -1,
+    1
+   ],
+   "einheit": "Samplewert",
+   "api": "in[0][i]",
+   "quellen": [
+    "README",
+    "KICAD"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Nennpegel 10 Vpp. Eingangsimpedanz 100 kOhm.",
+   "gruppe": "Audio"
+  },
+  {
+   "svgId": "J_AUDIO_IN_R1",
+   "bezeichnung": "IN RIGHT",
+   "titel": "Audioeingang rechts",
+   "erklaerung": "Zweiter Eingang. Steckt hier nichts, kommt das Signal von links auch rechts an.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "Codec TAC5242"
+   ],
+   "wertebereich": [
+    -1,
+    1
+   ],
+   "einheit": "Samplewert",
+   "api": "in[1][i]",
+   "quellen": [
+    "README",
+    "KICAD"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Nennpegel 10 Vpp. Eingangsimpedanz 100 kOhm.",
+   "gruppe": "Audio"
+  },
+  {
+   "svgId": "J_AUDIO_OUT_L1",
+   "bezeichnung": "OUT LEFT",
+   "titel": "Audioausgang links",
+   "erklaerung": "Gibt den linken Kanal mit Modularpegel aus.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "Codec TAC5242"
+   ],
+   "wertebereich": [
+    -1,
+    1
+   ],
+   "einheit": "Samplewert",
+   "api": "out[0][i]",
+   "quellen": [
+    "README",
+    "KICAD"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Nennpegel 10 Vpp, viel lauter als Line. Nicht direkt an Kopfhörer oder Interface ohne Pegelanpassung.",
+   "gruppe": "Audio"
+  },
+  {
+   "svgId": "J_AUDIO_OUT_R1",
+   "bezeichnung": "OUT RIGHT",
+   "titel": "Audioausgang rechts",
+   "erklaerung": "Gibt den rechten Kanal mit Modularpegel aus.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "Codec TAC5242"
+   ],
+   "wertebereich": [
+    -1,
+    1
+   ],
+   "einheit": "Samplewert",
+   "api": "out[1][i]",
+   "quellen": [
+    "README",
+    "KICAD"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Nennpegel 10 Vpp, viel lauter als Line. Nicht direkt an Kopfhörer oder Interface ohne Pegelanpassung.",
+   "gruppe": "Audio"
+  },
+  {
+   "svgId": "P1-power",
+   "bezeichnung": "P1",
+   "titel": "Stromanschluss aus dem Rack",
+   "erklaerung": "Hier steckt das Flachbandkabel des Rack-Netzteils. Ohne Rack läuft das Board nur über das USB-Kabel am Seed3, zum Programmieren.",
+   "art": "fest verdrahtet",
+   "pins": [],
+   "wertebereich": null,
+   "einheit": "+12 V und -12 V",
+   "api": null,
+   "quellen": [
+    "README",
+    "KICAD"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Der rote Streifen des Kabels gehört an die Seite mit dem Aufdruck RED STRIPE, das sind -12 V. Ein Schutz gegen Verpolung ist laut README eingebaut.",
+   "gruppe": "Strom"
+  },
+  {
+   "svgId": "U12",
+   "bezeichnung": "U12 (4051)",
+   "titel": "Multiplexer",
+   "erklaerung": "Elektronischer Umschalter. Führt acht Regler nacheinander zu einem einzigen Messeingang. So bleiben Eingänge für die vier CV-Buchsen frei.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "D15",
+    "D24 A",
+    "D25 B",
+    "D26 C"
+   ],
+   "wertebereich": null,
+   "einheit": "",
+   "api": "AdcChannelConfig::InitMux",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Chips"
+  },
+  {
+   "svgId": "J_MIDI_OUT1",
+   "bezeichnung": "J_MIDI_OUT1",
+   "titel": "MIDI Out",
+   "erklaerung": "Sendet Befehle deines Programms an ein anderes Gerät. Hier kommt kein Klang heraus.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D13 (USART1 TX)"
+   ],
+   "wertebereich": null,
+   "einheit": "MIDI-Nachrichten",
+   "api": "hw.midi.SendMessage(bytes, 3)",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "3,5-mm-Klinke, TRS Typ A.",
+   "gruppe": "MIDI"
+  },
+  {
+   "svgId": "J_MIDI_THRU1",
+   "bezeichnung": "J_MIDI_THRU1",
+   "titel": "MIDI Thru",
+   "erklaerung": "Reicht das Signal von MIDI In unverändert weiter.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "gespiegelt von D14"
+   ],
+   "wertebereich": null,
+   "einheit": "MIDI-Nachrichten",
+   "api": null,
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "3,5-mm-Klinke, TRS Typ A.",
+   "gruppe": "MIDI"
+  },
+  {
+   "svgId": "J_MIDI_IN1",
+   "bezeichnung": "J_MIDI_IN1",
+   "titel": "MIDI In",
+   "erklaerung": "Empfängt Spielanweisungen, etwa Noten von einem Keyboard oder einen Takt für Echos.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D14 (USART1 RX)"
+   ],
+   "wertebereich": null,
+   "einheit": "MIDI-Nachrichten",
+   "api": "hw.midi.PopEvent()",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "3,5-mm-Klinke, TRS Typ A.",
+   "gruppe": "MIDI"
+  },
+  {
+   "svgId": "usb-c",
+   "bezeichnung": "J7",
+   "titel": "USB-C der Trägerplatine",
+   "erklaerung": "Hängt am äußeren USB-Anschluss des Seed3, für USB-Funktionen deines Programms.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D29 (D-)",
+    "D30 (D+)"
+   ],
+   "wertebereich": null,
+   "einheit": "USB",
+   "api": "Logger<LOGGER_EXTERNAL>",
+   "quellen": [
+    "README",
+    "KICAD"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "Über diese Buchse wird nicht programmiert und sie versorgt das Board nicht mit Strom.",
+   "gruppe": "USB und Speicher"
+  },
+  {
+   "svgId": "seed3-usb",
+   "bezeichnung": "USB-C am Seed3",
+   "titel": "USB-C am Seed3",
+   "erklaerung": "Über diese Buchse kommt neue Firmware auf das Board.",
+   "art": "fest verdrahtet",
+   "pins": [
+    "interner USB-Anschluss"
+   ],
+   "wertebereich": null,
+   "einheit": "USB",
+   "api": "make program-dfu",
+   "quellen": [
+    "README"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "USB und Speicher"
+  },
+  {
+   "svgId": "microsd",
+   "bezeichnung": "U7",
+   "titel": "microSD-Slot",
+   "erklaerung": "Speicher für Samples, Einstellungen oder lange Schleifen.",
+   "art": "frei programmierbar",
+   "pins": [
+    "D6 CK",
+    "D5 CMD",
+    "D4 D0",
+    "D3 D1",
+    "D2 D2",
+    "D1 D3"
+   ],
+   "wertebereich": null,
+   "einheit": "Dateien",
+   "api": "SdmmcHandler, FatFS",
+   "quellen": [
+    "README",
+    "KICAD",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "USB und Speicher"
+  },
+  {
+   "svgId": "seed3-module",
+   "bezeichnung": "Seed3",
+   "titel": "Der Rechner",
+   "erklaerung": "Hier läuft die Firmware. Sie liest die Bedienelemente und berechnet jedes einzelne Sample. Es ist derselbe Rechner wie auf den anderen beiden Boards.",
+   "art": "frei programmierbar",
+   "pins": [
+    "STM32H750, bis 480 MHz",
+    "64 MB SDRAM für Klang"
+   ],
+   "wertebereich": null,
+   "einheit": "",
+   "api": "DaisySeed",
+   "quellen": [
+    "README",
+    "LIBDAISY"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Rechner"
+  },
+  {
+   "svgId": "seed3-reset",
+   "bezeichnung": "RESET",
+   "titel": "Neustart",
+   "erklaerung": "Startet das Programm neu.",
+   "art": "fest verdrahtet",
+   "pins": [],
+   "wertebereich": null,
+   "einheit": "",
+   "api": null,
+   "quellen": [
+    "README"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Rechner"
+  },
+  {
+   "svgId": "seed3-boot",
+   "bezeichnung": "BOOT",
+   "titel": "Programmiermodus",
+   "erklaerung": "Halte BOOT, drücke kurz RESET und lass BOOT los. Dann nimmt das Board neue Firmware an.",
+   "art": "fest verdrahtet",
+   "pins": [],
+   "wertebereich": null,
+   "einheit": "",
+   "api": null,
+   "quellen": [
+    "README"
+   ],
+   "sicherheit": "bestätigt",
+   "hinweis": "",
+   "gruppe": "Rechner"
+  }
+ ],
+ "konflikte": [
+  {
+   "thema": "Eurorack: CV Out 1 und 2",
+   "angaben": {
+    "README": "CV Out 1 = D23, CV Out 2 = D22",
+    "KICAD": "Pin 30 (D23) > DAC_CV_1 > U13 > R55 > J_CV_OUT_1. Der Aufdruck neben der Buchse sagt D22",
+    "LIBDAISY": "DAC-Kanal ONE liegt auf D23"
+   },
+   "entscheidung": "D23 = CV Out 1. Der Aufdruck ist vertauscht.",
+   "pruefung": "Netzliste"
+  }
+ ],
+ "offen": [
+  "Eurorack: Die Farbe der einzelnen LED ist nicht dokumentiert.",
+  "Eurorack: Die maximale Spannung an den Gate-Eingängen ist nicht dokumentiert."
+ ]
+}

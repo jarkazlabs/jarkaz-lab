@@ -2,7 +2,8 @@
  "format": "jarkaz-patch",
  "version": 3,
  "name": "Körnerwolke",
- "beschreibung": "Delay, Granular und Hall hintereinander. Drücke S1, dann friert der Moment ein.",
+ "board": "pedal",
+ "beschreibung": "Delay, Granular und Hall hintereinander. Gebaut für das Pedal: Der Fußschalter FSW_1 friert den Moment ein.",
  "von": "Jarkaz",
  "datum": "2027-01-01",
  "bausteine": [

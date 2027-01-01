@@ -37,6 +37,8 @@ Quellen: Q01, Q02, Q03, für den alten Seed dessen Datenblatt.
 
 **libDaisy-Version.** v9.0.0 fehlt eine spätere Korrektur für die Taster des Desktop Dev Kit. Deshalb ist hier Commit d74d16d festgelegt.
 
+**Pedal und Eurorack, Widersprüche.** Pedal: Das README nennt die Taster SW3 und SW4 und den dritten Kippschalter SW6, Platine, Aufdruck und libDaisy sagen SW4, SW5 und SW3. Eurorack: Der Aufdruck nennt D22 an CV Out 1, Netzliste, README und libDaisy sagen D23. In beiden Fällen gilt die Netzliste.
+
 **Hardwarelizenz.** Produktseite: MIT. Repository: CERN-OHL-P-2.0. Es gilt die Datei im Repository.
 
 ## Bell, C++ oder plugdata

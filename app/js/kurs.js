@@ -4,7 +4,7 @@ const Kurs = (() => {
   const ALLE = KAPITEL.flatMap((k) => k.lektionen.map((l) => ({ ...l, kapitel: k }))), finde = (id) => ALLE.find((l) => l.id === id); let offen = null, fertig = new Set(), merk = {}, quizOk = false, tafel, hilfe = 0, prueft = false;
   const lies = () => { const f = Speicher.lies('fortschritt', {}); return f && typeof f === 'object' && !Array.isArray(f) ? f : {}; }, stand = (id) => lies()[id]?.s;
   const setze = (id, s) => { const f = lies(); if (s) f[id] = { s, t: Date.now() }; else delete f[id]; Speicher.setze('fortschritt', f); App.start(); };
-  const zustand = () => ({ p: Editor.patch, ton: TonMotor.laeuft, spitze: Werk.bericht?.spitze || 0, hz: Editor.messung.hz, e: Werk.ereignisse, b: Werk, merk, reiter: Editor.reiter, volt: K.volt });
+  const zustand = () => ({ p: Editor.patch, ton: TonMotor.laeuft, spitze: Werk.bericht?.spitze || 0, hz: Editor.messung.hz, e: Werk.ereignisse, b: Werk, merk, reiter: Editor.reiter, board: Boards.jetzt, volt: K.volt });
   function pruefe() {
     if (!offen || prueft) return; prueft = true; let neu = false; const s = offen.schritte || [];
     for (let i = 0; i < s.length; i++) { if (fertig.has(i)) continue; let ok = false; try { ok = s[i].p(zustand()); } catch { ok = false; } if (!ok) break; fertig.add(i); if (s[i].merk) merk[s[i].merk] = 1; neu = true; } prueft = false;
@@ -14,7 +14,11 @@ const Kurs = (() => {
   function leiste() { if (!offen) return; const s = offen.schritte || [], i = s.findIndex((_, n) => !fertig.has(n)), t = $('#schrittleiste span'); $$('.schritte li', tafel).forEach((l, n) => l.classList.toggle('jetzt', n === i)); t.innerHTML = !$('.fertig', tafel)?.hidden ? '<b>Geschafft.</b>' : i >= 0 ? `<b>${i + 1}.</b> ${s[i].t}` : offen.aufgabe ? offen.aufgabe : offen.quiz ? 'Beantworte die Frage in der Lektion.' : ''; ort(); }
   const unten = () => $('main').getBoundingClientRect().top < innerHeight * 0.45; const ort = () => { $('#schrittleiste button').textContent = unten() ? 'Zur Lektion' : 'Zur Werkstatt'; };
   function abschluss() { if (!offen || offen.pruefe) return; if (fertig.size === (offen.schritte || []).length && (!offen.quiz || quizOk)) K.geschafft(offen.id); }
+  // Manche Lektionen brauchen ein bestimmtes Board. Danach kommt das eigene zurück.
+  let eigenes = null; const FEST = ['patchen', 'board', 'drift', 'seed3'];
+  function stelleBoard(b) { if (b) { if (Boards.jetzt !== b) { eigenes ??= Boards.jetzt; App.board(b, { still: true, merken: false }); } } else if (eigenes) { const e = eigenes; eigenes = null; App.board(e, { still: true, merken: false }); } }
   function vorbereiten(l) {
+    stelleBoard(l.board || (FEST.includes(l.kapitel.id) ? 'desktop' : null));
     Werk.ereignisse = []; merk = {}; fertig = new Set(); quizOk = false; hilfe = 0; K.volt = undefined;
     if (l.ansicht === 'patch') { Werk.setQuelle('patch'); if (l.vor) Editor.oeffne(l.vor === 'leer' ? Patch.leer() : l.vor.bausteine ? l.vor : BEISPIELE[l.vor], { still: true, anpassen: (p) => { if (l.an) for (const b of p.bausteine) if (b.typ === 'lautstaerke') b.werte.an = 1; l.anpassen?.(p); } }); Editor.zeigeReiter(l.reiter === 'cpp' && l.id === 's6' ? 'cpp' : 'baustein'); }
     if (l.ansicht === 'drift' || l.drift) Werk.setQuelle('drift'); if (l.ansicht === 'code') CodeSicht.lade(LEKTIONEN_CPP.find((x) => x.id === l.id)); App.zeige(l.ansicht, true); if (l.ansicht === 'board') { Board.messe(); Board.setModus(l.modus || 'erklaeren'); Board.ziel(l.ziel); } else Board.ziel(null); Werk.ereignisse = [];
@@ -58,7 +62,8 @@ const Kurs = (() => {
     ALLE, get offen() { return offen; }, war: (id) => stand(id) === 'fertig', stand, volt: undefined,
     oeffne(id) { const l = finde(id); if (!l) return; TonMotor.stopp(); offen = l; vorbereiten(l); zeichne(); if (innerWidth < 900) scrollTo(0, 0); Speicher.setze('lektion', id); try { history.replaceState(null, '', '#' + id); } catch { /* egal */ } },
     geschafft(id) { if (!offen || offen.id !== id) return; const f = $('.fertig', tafel); if (!f.hidden) return; setze(id, 'fertig'); f.hidden = false; f.replaceChildren(h('b', {}, 'Geschafft'), h('p', {}, offen.fertig || 'Probiere ruhig noch andere Werte aus, bevor du weitergehst.')); const w = $('#lweiter', tafel); w.textContent = 'Weiter'; w.classList.add('voll'); leiste(); if (innerWidth > 860) f.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); },
-    schliesse() { offen = null; tafel.hidden = true; document.body.classList.remove('lektion'); Board.ziel(null); try { history.replaceState(null, '', location.pathname + location.search); } catch { /* egal */ } },
+    boardGewaehlt() { eigenes = null; },
+    schliesse() { offen = null; stelleBoard(null); tafel.hidden = true; document.body.classList.remove('lektion'); Board.ziel(null); try { history.replaceState(null, '', location.pathname + location.search); } catch { /* egal */ } },
     naechste: () => ALLE.find((l) => !stand(l.id)) || null, loesche() { Speicher.setze('fortschritt', {}); App.start(); },
     baue(z) { tafel = z; baueGriff(); $('#schrittleiste button').addEventListener('click', () => { if (unten()) scrollTo(0, Kurs.war(offen.id) && !$('.fertig', tafel).hidden ? $('.fertig', tafel).getBoundingClientRect().top + scrollY - 120 : 0); else $('main').scrollIntoView(); ort(); }); addEventListener('scroll', ort, { passive: true }); Werk.hoere(() => pruefe()); TonMotor.hoere((b) => { if (b.t === 'bericht') pruefe(); }); },
   };

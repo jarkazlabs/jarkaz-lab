@@ -17,7 +17,7 @@ async function kopiere(text) { try { await navigator.clipboard.writeText(text); 
 const dateiname = (t) => (t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'patch');
 
 const Werk = {
-  vr: Array(9).fill(0.5), gedrueckt: new Set(), sw17: 0, sw18: 1, quelle: 'patch', bericht: null, hoerer: new Set(), ereignisse: [],
+  vr: Array(15).fill(0.5), gedrueckt: new Set(), sw17: 0, sw18: 1, kipp: {}, quelle: 'patch', bericht: null, hoerer: new Set(), ereignisse: [],
   hoere(f) { Werk.hoerer.add(f); }, neu(was = 'alles') { for (const f of Werk.hoerer) f(was); },
   ereignis(art, id, w) { Werk.ereignisse.push({ art, id, w, t: Date.now() }); if (Werk.ereignisse.length > 400) Werk.ereignisse.splice(0, 200); Werk.neu('ereignis'); },
   setQuelle(q) { if (Werk.quelle === q) return; Werk.quelle = q; Werk.gedrueckt.clear(); TonMotor.setQuelle(q === 'drift' ? 2 : 1); (q === 'drift' ? Drift : Editor).reglerAbgleichen(); Werk.neu(); },
@@ -25,11 +25,17 @@ const Werk = {
   reglerFertig(nr) { if (Werk.quelle === 'patch') Editor.merke(); Werk.ereignis('regler', 'VR' + nr); },
   lautstaerke(v) { TonMotor.setLautstaerke(v); $('#laut').value = v; Werk.neu('regler'); },
   taster(nr, an) { if (an === Werk.gedrueckt.has(nr)) return; if (an) Werk.gedrueckt.add(nr); else Werk.gedrueckt.delete(nr); (Werk.quelle === 'drift' ? Drift : Editor).vonTaster(nr, an); if (an) Werk.ereignis('taster', 'S' + nr); else Werk.neu('ereignis'); Werk.neu('regler'); },
-  schalter(id, w) { if (id === 'SW17') Werk.sw17 = w; else Werk.sw18 = w; if (Werk.quelle === 'drift') Drift.vonSchalter(); Werk.ereignis('schalter', id, w); Werk.neu('regler'); },
+  // Kippschalter: jede Lage kann im Patch eine eigene Nummer haben (21 bis 24). Sie bleibt stehen, bis man umschaltet.
+  lage: (id) => Werk.kipp[id] ?? Boards.d.kipp.find((k) => k.id === id)?.ruhe ?? 0,
+  istAn: (nr) => { const t = Boards.teil('taster', nr); return t?.art === 'kipp' ? Werk.lage(t.id) === t.bei : Werk.gedrueckt.has(nr); },
+  schalter(id, w) { const vorher = Werk.lage(id); Werk.kipp[id] = w; if (id === 'SW17') Werk.sw17 = w; if (id === 'SW18') Werk.sw18 = w; if (Werk.quelle === 'drift') Drift.vonSchalter(); else for (const t of Boards.d.taster) if (t.art === 'kipp' && t.id === id && (t.bei === vorher) !== (t.bei === w)) Editor.vonTaster(t.nr, t.bei === w); Werk.ereignis('schalter', id, w); Werk.neu('regler'); },
   led(nr) { return (Werk.quelle === 'drift' ? Drift : Editor).led(nr); },
   funktion(id) { return (Werk.quelle === 'drift' ? Drift : Editor).funktion(id); },
   gespeichert(nr) { return (Werk.quelle === 'drift' ? Drift : Editor).gespeichert(nr); },
 };
+
+// Jedes Board hat eigene Kippschalter. Beim Wechsel beginnen sie in Ruhelage, die beiden vom Desktop merkt sich DRIFT 01.
+Boards.hoere((b) => { Werk.gedrueckt.clear(); Werk.kipp = b === 'desktop' ? { SW17: Werk.sw17, SW18: Werk.sw18 } : {}; for (let i = 9; i < 15; i++) Werk.vr[i] = 0.5; });
 
 // Macht ein Element zum Drehregler: ziehen, Pfeiltasten, Doppeltipp.
 function drehbar(el, { lies, setze, fertig, start = () => 0.5, weg = 180 }) {
@@ -52,23 +58,50 @@ function drueckbar(el, nr) {
 }
 const KNOPF = '<svg viewBox="-26 -26 52 52" aria-hidden="true"><path d="M-14.1 14.1A20 20 0 1 1 14.1 14.1" class="spur"/><circle r="16" class="kappe"/><g class="dreh"><path d="M0 -6V-14" class="strich"/></g></svg>';
 
-// Bedienleiste mit VR1 bis VR8, S1 bis S16 und den LEDs
+// Bedienleiste mit allem, was das gewählte Board hat. Auf dem Desktop erscheinen CV, Gates und Kippschalter erst, wenn der Patch sie benutzt.
 function baueLeiste(ziel) {
-  const vr = [], s = [], reihe = h('div', { class: 'vr' }), felder = h('div', { class: 'tasten' });
-  for (let i = 1; i <= 8; i++) { const k = h('div', { class: 'knopf', role: 'slider', tabindex: 0, 'aria-valuemin': 0, 'aria-valuemax': 100, html: KNOPF }), t = h('small'), f = h('div', { class: 'kf' }, h('b', {}, 'VR' + i), k, t); drehbar(k, { lies: () => Werk.vr[i], setze: (r) => Werk.regler(i, r), fertig: () => Werk.reglerFertig(i), start: () => (Werk.quelle === 'drift' ? Drift : Editor).startRegler(i) }); reihe.append(f); vr.push({ k, t, f }); }
-  for (let i = 1; i <= 16; i++) { const l = h('i', { class: 'led' }), b = h('div', { class: 'taste', role: 'button', tabindex: 0 }, l, h('span'), h('b', {}, 'S' + i)); drueckbar(b, i); felder.append(b); s.push({ b, l }); }
-  ziel.append(reihe, felder);
+  let vr, s, kipp, lichter, auto; const grenzen = h('button', { class: 'grenzen', onclick: () => Grenzen.zeige() });
+  function baue() {
+  vr = []; s = []; kipp = []; lichter = []; const B = Boards.d, reihe = h('div', { class: 'vr' }), felder = h('div', { class: 'tasten' }), schalt = h('div', { class: 'kipps' }), led = h('div', { class: 'leds' });
+  for (const { nr: i, name, art } of B.regler) { const k = h('div', { class: 'knopf', role: 'slider', tabindex: 0, 'aria-valuemin': 0, 'aria-valuemax': 100, html: KNOPF }), t = h('small'), f = h('div', { class: 'kf a-' + art, 'data-nr': i }, h('b', {}, name), k, t); drehbar(k, { lies: () => Werk.vr[i], setze: (r) => Werk.regler(i, r), fertig: () => Werk.reglerFertig(i), start: () => (Werk.quelle === 'drift' ? Drift : Editor).startRegler(i) }); reihe.append(f); vr.push({ k, t, f, i, name, art }); }
+  for (const { nr: i, name, art } of B.taster) if (art !== 'kipp') { const l = Boards.jetzt === 'desktop' && art === 'taster' ? h('i', { class: 'led' }) : null, b = h('div', { class: 'taste a-' + art, role: 'button', tabindex: 0, 'data-nr': i }, l, h('span'), h('b', {}, name)); drueckbar(b, i); felder.append(b); s.push({ b, l, n: i, name, art }); }
+  for (const k of B.kipp) { const b = h('button', { class: 'kipper', 'data-id': k.id }, h('span', { class: 'bahn' }, h('i')), h('b', {}, k.id), h('small')); b.addEventListener('click', () => Werk.schalter(k.id, (Werk.lage(k.id) + 1) % k.lage.length)); schalt.append(b); kipp.push({ b, k }); }
+  if (Boards.jetzt !== 'desktop') for (const id of [...new Set(B.leds.map((x) => x.id))]) { const l = h('i'), e = h('div', { class: 'licht', 'data-id': id }, l, h('b', {}, id)); led.append(e); lichter.push({ l, id }); }
+  const cvo = h('div', { class: 'cvaus' }); ziel.replaceChildren(grenzen, h('div', { class: 'lteile' }, reihe, felder, schalt, led, cvo)); auto = { cvo, schalt }; male();
+  }
   const male = () => {
     if (!ziel.offsetParent) return;
-    vr.forEach(({ k, t, f }, i) => { const r = Werk.vr[i + 1], fn = Werk.funktion('VR' + (i + 1)); $('.dreh', k).setAttribute('transform', `rotate(${(r * 270 - 135).toFixed(1)})`); t.textContent = fn ? fn.kurz : 'frei'; f.classList.toggle('frei', !fn); k.setAttribute('aria-label', `VR${i + 1}, ${fn ? fn.name : 'nicht zugeordnet'}`); k.setAttribute('aria-valuenow', Math.round(r * 100)); k.setAttribute('aria-valuetext', fn ? fn.wert : Math.round(r * 100) + ' Prozent'); });
-    s.forEach(({ b, l }, i) => { const n = i + 1, fn = Werk.funktion('S' + n), g = Werk.gespeichert(n); b.classList.toggle('gedrueckt', Werk.gedrueckt.has(n)); b.classList.toggle('frei', !fn); l.style.opacity = 0.16 + 0.84 * Werk.led(n); l.classList.toggle('an', Werk.led(n) > 0.02); b.setAttribute('aria-label', `S${n}, ${fn ? fn.name : 'nicht zugeordnet'}`); if (g === null) b.removeAttribute('aria-pressed'); else b.setAttribute('aria-pressed', g); });
+    Grenzen.male(grenzen); const voll = Boards.jetzt !== 'desktop';
+    vr.forEach(({ k, t, f, i, name, art }) => { const r = Werk.vr[i], fn = Werk.funktion('VR' + i); f.hidden = !fn && !voll && art !== 'regler'; $('.dreh', k).setAttribute('transform', `rotate(${(r * 270 - 135).toFixed(1)})`); t.textContent = fn ? fn.kurz : 'frei'; f.classList.toggle('frei', !fn); k.setAttribute('aria-label', `${name}, ${fn ? fn.name : 'nicht zugeordnet'}`); k.setAttribute('aria-valuenow', Math.round(r * 100)); k.setAttribute('aria-valuetext', fn ? fn.wert : Math.round(r * 100) + ' Prozent'); });
+    s.forEach(({ b, l, n, name, art }) => { const fn = Werk.funktion('S' + n), g = Werk.gespeichert(n); b.hidden = !fn && !voll && art !== 'taster'; b.classList.toggle('gedrueckt', Werk.gedrueckt.has(n)); b.classList.toggle('frei', !fn); if (l) { l.style.opacity = 0.16 + 0.84 * Werk.led(n); l.classList.toggle('an', Werk.led(n) > 0.02); } b.setAttribute('aria-label', `${name}, ${fn ? fn.name : 'nicht zugeordnet'}`); if (g === null) b.removeAttribute('aria-pressed'); else b.setAttribute('aria-pressed', g); });
+    kipp.forEach(({ b, k }) => { const w = Werk.lage(k.id), fn = Boards.d.taster.filter((t) => t.id === k.id && t.art === 'kipp').map((t) => Werk.funktion('S' + t.nr)).filter(Boolean); b.hidden = !fn.length && !voll; b.classList.toggle('frei', !fn.length); b.style.setProperty('--w', w / (k.lage.length - 1)); $('small', b).textContent = k.lage[w]; b.setAttribute('aria-label', `${k.id}, steht ${k.lage[w]}, ${fn.map((f) => f.name).join(' und ') || 'nicht zugeordnet'}`); });
+    lichter.forEach(({ l, id }) => { const [farbe, hell] = Leuchte(id); l.style.background = farbe; l.style.boxShadow = hell > 0.02 ? `0 0 ${4 + 8 * hell}px ${1 + 2 * hell}px ${farbe}` : ''; });
+    const cv = Boards.liste('cvout').filter((c) => Werk.funktion('CVOUT' + c.nr)); auto.cvo.textContent = cv.map((c) => `${c.name}: ${(5 * Editor.cvout(c.nr)).toFixed(1).replace('.', ',')} V`).join('   '); auto.cvo.hidden = !cv.length;
   };
-  Werk.hoere(male); return male;
+  Werk.hoere(male); Boards.hoere(baue); baue(); return male;
 }
+// Farbe und Helligkeit einer Leuchtdiode, auch der dreifarbigen
+function Leuchte(id) {
+  const l = Boards.d.leds.filter((x) => x.id === id).map((x) => Math.min(1, Math.max(0, Werk.led(x.nr)))), hell = Math.max(...l); if (l.length === 1) return [`rgb(${60 + 195 * hell},${46 + 28 * hell},${44 + 16 * hell})`, hell];
+  return [`rgb(${l.map((w) => Math.round(48 + 207 * w)).join(',')})`, hell];
+}
+// Wie viel vom Board der Patch benutzt. Zahlen, die nur die echte Hardware kennt, stehen hier nicht.
+const Grenzen = {
+  zahlen() {
+    const p = Editor.patch, zaehl = (art, vor, nur) => { const l = Boards.liste(art).filter(nur || (() => true)); return [l.filter((x) => Werk.funktion(vor + x.nr)).length, l.length]; };
+    return { regler: zaehl('regler', 'VR', (x) => x.art === 'regler'), taster: zaehl('taster', 'S', (x) => ['taster', 'fuss'].includes(x.art)), aussen: [zaehl('regler', 'VR', (x) => x.art !== 'regler'), zaehl('taster', 'S', (x) => x.art === 'gate')].reduce((a, b) => [a[0] + b[0], a[1] + b[1]]), sek: Patch.sekunden(p), mb: Patch.sekunden(p) * 48000 * 4 / 1048576, fehlt: Patch.fehlt(p) };
+  },
+  male(el) { if (Werk.quelle !== 'patch') return; const z = Grenzen.zahlen(), t = [`Regler ${z.regler.join(' von ')}`, `${Boards.jetzt === 'pedal' ? 'Fußschalter und Taster' : 'Taster'} ${z.taster.join(' von ')}`, `Klangspeicher ${z.sek} s`].join(', '); if (el.dataset.t === t + z.fehlt.length) return; el.dataset.t = t + z.fehlt.length; el.classList.toggle('fehlt', z.fehlt.length > 0); el.replaceChildren(h('b', {}, Boards.d.name), ` ${t}`, z.fehlt.length ? h('em', {}, `${z.fehlt.length} Zuordnung${z.fehlt.length > 1 ? 'en fehlen' : ' fehlt'} hier`) : ''); },
+  zeige() {
+    const z = Grenzen.zahlen(), B = Boards.d, zeile = (a, b) => [h('dt', {}, a), h('dd', {}, b)]; let d = $('#grenzdialog'); if (!d) { d = h('dialog', { id: 'grenzdialog' }); document.body.append(d); }
+    d.replaceChildren(h('h3', {}, 'Was passt auf das ' + B.voll + '?'), h('dl', {}, ...zeile('Drehregler', `${z.regler[0]} von ${z.regler[1]} benutzt`), ...zeile(Boards.jetzt === 'pedal' ? 'Fußschalter und Taster' : 'Taster', `${z.taster[0]} von ${z.taster[1]} benutzt`), ...zeile(Boards.jetzt === 'pedal' ? 'Expression-Pedal' : 'CV und Gates', `${z.aussen[0]} von ${z.aussen[1]} benutzt`), ...zeile('Klangspeicher', `${z.sek} Sekunden, das sind ${z.mb.toFixed(1).replace('.', ',')} von 64 MB`), ...zeile('Rechenzeit', 'Die kennt nur das echte Gerät. Alle drei Boards haben denselben Rechner. Die Firmware meldet die Auslastung einmal pro Sekunde über die USB-Buchse am Seed3.')),
+      z.fehlt.length ? h('div', { class: 'fehlliste' }, h('b', {}, 'Das gibt es auf diesem Board nicht:'), h('ul', {}, ...z.fehlt.map(([id, n]) => h('li', {}, `${Patch.titel(Editor.patch, id)} sucht ${n}. Wähle dort einen anderen Pin.`)))) : '', h('p', {}, z.regler[0] >= z.regler[1] ? 'Alle Regler sind vergeben. Ein Knob darf mehrere Ziele haben: Ziehe einfach ein zweites Kabel von ihm weg. Mit Scale bekommt jedes Ziel seinen eigenen Bereich.' : 'Gute Geräte haben wenige Regler, die viel bewirken. Ein Knob darf mehrere Ziele haben.'), h('button', { class: 'voll', onclick: () => d.close() }, 'Gut')); d.showModal(); Werk.ereignis('grenzen');
+  },
+};
 
-// Die Boardzeichnung als Bildadresse, einmal gebaut
-let boardAdresse = null;
-const boardBild = () => boardAdresse ??= 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SEED3_SVG.replace(/<rect x="0" y="0" width="1536" height="860"[^>]*\/>/, ''));
+// Die Boardzeichnung als Bildadresse, je Board einmal gebaut
+const boardAdresse = {}, boardSvg = () => Boards.jetzt === 'desktop' ? SEED3_SVG : KITS_SVG[Boards.jetzt], boardDaten = () => Boards.jetzt === 'desktop' ? HARDWARE : HARDWARE_KITS[Boards.jetzt];
+const boardBild = () => boardAdresse[Boards.jetzt] ??= 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(boardSvg().replace(/<rect[^>]*id="background"\/>/, ''));
 
 // Schwebendes Fenster in einer Arbeitsfläche. Auf schmalen Bildschirmen steht es als Block im Seitenfluss.
 let fensterEbene = 12;

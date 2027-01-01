@@ -1,4 +1,6 @@
-# Seed3 Desktop Dev Kit am Mac
+# Seed3 Dev Kit am Mac
+
+Die Schritte gelten für das Desktop Dev Kit. Was bei Pedal und Eurorack anders ist, steht im letzten Abschnitt.
 
 Die Firmware ist übersetzt, aber **noch nie auf echter Hardware gelaufen**. Die Anleitung zum Flashen folgt der Dokumentation von Daisy.
 
@@ -80,3 +82,20 @@ Das ist die offizielle Vorlage. Ob ab Werk genau diese Firmware installiert ist,
 **CV-Ausgänge prüfen:** CV Out 1 muss steigen, CV Out 2 fallen. Ist es umgekehrt, gilt für deine Revision die Belegung der Pinout-PDF. Dann bitte in `quellen/QUELLEN.md` notieren.
 
 **Nichts reagiert:** BOOT halten, RESET drücken, wieder bei Schritt 3 beginnen. Dieser Modus steckt fest im Prozessor.
+
+## Pedal und Eurorack
+
+Dein eigener Patch läuft auf allen drei Boards, DRIFT 01 bisher nur auf dem Desktop.
+
+1. Im Editor oben das Board wählen, dann C++ sichern. Die Datei nennt das Board, `make` richtet sich danach.
+2. Kabel immer an die USB-Buchse **am Seed3**. Die Buchse J7 auf der großen Platine ist hier nicht zum Programmieren da.
+3. Einmalig `make program-boot`: BOOT halten, RESET kurz drücken, BOOT loslassen.
+4. Danach `make program-dfu`: RESET drücken, dann BOOT.
+
+| | Pedal | Eurorack |
+|---|---|---|
+| Strom | 9 V Gleichstrom, Minus innen | Rack-Netzteil an P1, roter Streifen an RED STRIPE (-12 V) |
+| Eingang | 1 MOhm, passend für Gitarre | 100 kOhm, Modularpegel |
+| Achtung | Nicht jedes Expression-Pedal passt, die Polung ist nicht dokumentiert | Der Ausgang ist viel lauter als Line. Der Aufdruck D22 und D23 an CV Out ist vertauscht |
+
+**Rechenzeit messen:** Die Firmware schreibt einmal pro Sekunde „Rechenzeit: … Prozent“ auf die USB-Buchse am Seed3, auf allen drei Boards. Bei Werten nahe 100 knackt es. Dann weniger Körner, kein zweiter Hall.
