@@ -1,0 +1,111 @@
+{
+ "format": "jarkaz-patch",
+ "version": 3,
+ "name": "Dunkles Echo",
+ "beschreibung": "Ein Echo, das mit jeder Wiederholung dunkler wird. VR1 ist die Zeit, VR2 das Feedback, VR3 der Mix.",
+ "von": "Jarkaz",
+ "datum": "2027-01-01",
+ "bausteine": [
+  {
+   "id": "eingang1",
+   "typ": "eingang",
+   "x": 40,
+   "y": 30,
+   "werte": {
+    "quelle": 0,
+    "pegel": 1
+   },
+   "vr": {}
+  },
+  {
+   "id": "delay1",
+   "typ": "delay",
+   "x": 285,
+   "y": 30,
+   "werte": {
+    "zeit": 0.5,
+    "feedback": 0.6,
+    "ton": 2200,
+    "mix": 0.45
+   },
+   "vr": {}
+  },
+  {
+   "id": "ausgang1",
+   "typ": "ausgang",
+   "x": 530,
+   "y": 30,
+   "werte": {},
+   "vr": {}
+  },
+  {
+   "id": "knob1",
+   "typ": "knob",
+   "x": 40,
+   "y": 300,
+   "werte": {
+    "min": 0.05,
+    "max": 1.2,
+    "curve": 0.2,
+    "stellung": 0.6,
+    "pin": 1
+   },
+   "vr": {}
+  },
+  {
+   "id": "knob2",
+   "typ": "knob",
+   "x": 285,
+   "y": 300,
+   "werte": {
+    "min": 0,
+    "max": 0.95,
+    "curve": 0,
+    "stellung": 0.63,
+    "pin": 2
+   },
+   "vr": {}
+  },
+  {
+   "id": "knob3",
+   "typ": "knob",
+   "x": 530,
+   "y": 300,
+   "werte": {
+    "min": 0,
+    "max": 1,
+    "curve": 0,
+    "stellung": 0.45,
+    "pin": 3
+   },
+   "vr": {}
+  }
+ ],
+ "kabel": [
+  {
+   "von": "eingang1",
+   "nach": "delay1",
+   "ein": "audio"
+  },
+  {
+   "von": "delay1",
+   "nach": "ausgang1",
+   "ein": "audio"
+  },
+  {
+   "von": "knob1",
+   "nach": "delay1",
+   "ein": "zeit"
+  },
+  {
+   "von": "knob2",
+   "nach": "delay1",
+   "ein": "feedback"
+  },
+  {
+   "von": "knob3",
+   "nach": "delay1",
+   "ein": "mix"
+  }
+ ]
+}

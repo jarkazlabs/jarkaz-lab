@@ -55,6 +55,21 @@ const TYPEN = {
     kurz: 'Alle Töne zugleich', text: 'Zufallszahlen als Klang. Mit Filter und Hüllkurve werden daraus Wind, Wellen oder ein Becken.', ein: [], werte: [] },
   metronom: { nr: 15, name: 'Metronom', bell: 'Metronome', klasse: 'ModulMetronom', aus: 'gate', farbe: 'gate', ausName: 'Takt',
     kurz: 'Gibt regelmäßig ein Gate', text: 'Schaltet im Takt an und aus. In eine Hüllkurve gesteckt, spielt der Patch von allein.', ein: [], werte: [P('tempo', 'Tempo', 20, 600, 120, 'BPM', 'log', 0)] },
+  eingang: { nr: 16, speicher: 0, name: 'Audioeingang', bell: 'Audio In', klasse: 'ModulEingang', aus: 'audio', farbe: 'audio', ausName: 'Kanal 1', mehr: [{ id: 'rechts', name: 'Kanal 2', art: 'audio', nr: 1, code: 'Rechts()' }],
+    kurz: 'Holt Klang von außen in den Patch', text: 'Hier kommt ein fertiger Klang herein: ein Testklang, eine eigene Audiodatei oder dein Instrument über Mikrofon oder Interface. Auf dem Board sind es die beiden Eingangsbuchsen. Kanal 1 ist links, Kanal 2 rechts.',
+    ein: [], werte: [P('quelle', 'Quelle', 0, 4, 0, '', 'wahl', -1), P('pegel', 'Pegel', 0, 2, 1, '', 'linear', 0)], wahl: { quelle: ['Gezupft', 'Fläche', 'Schlagzeug', 'Datei', 'Mikrofon'] } },
+  delay: { nr: 17, speicher: 2, name: 'Echo', bell: 'Mono Delay', klasse: 'ModulDelay', aus: 'audio', farbe: 'audio',
+    kurz: 'Spielt den Klang später noch einmal', text: 'Merkt sich den Klang und spielt ihn nach der Zeit noch einmal. Feedback schickt das Echo zurück in den Speicher, dann wiederholt es sich. Ton macht jede Wiederholung dunkler.',
+    ein: [{ id: 'audio', name: 'Input', art: 'audio', offen: '0.f' }], werte: [P('zeit', 'Zeit', 0.01, 2, 0.4, 's', 'log', 0), P('feedback', 'Feedback', 0, 0.95, 0.4, '', 'linear', 1), P('ton', 'Ton', 200, 16000, 4000, 'Hz', 'log', 2), P('mix', 'Mix', 0, 1, 0.4, '', 'linear', 3)] },
+  microloop: { nr: 18, speicher: 3, name: 'Micro-Loop', klasse: 'ModulMicroloop', aus: 'audio', farbe: 'audio', mehr: [{ id: 'takt', name: 'Takt', art: 'gate', nr: 1, code: 'Takt()' }],
+    kurz: 'Fängt kurze Stücke und wiederholt sie', text: 'Schneidet ein kurzes Stück aus dem Klang, wiederholt es einige Male und fängt dann das nächste. Solange Halten an ist, läuft dasselbe Stück endlos.',
+    ein: [{ id: 'audio', name: 'Input', art: 'audio', offen: '0.f' }, { id: 'halten', name: 'Halten', art: 'gate', offen: '0.f' }], werte: [P('laenge', 'Länge', 0.02, 1.4, 0.25, 's', 'log', 0), P('anzahl', 'Anzahl', 1, 16, 4, 'mal', 'linear', 1), P('tonhoehe', 'Tonhöhe', -12, 12, 0, 'HT', 'linear', 2), P('richtung', 'Richtung', 0, 2, 0, '', 'wahl', 3), P('mix', 'Mix', 0, 1, 0.5, '', 'linear', 4)], wahl: { richtung: ['vorwärts', 'rückwärts', 'wechselnd'] } },
+  granular: { nr: 19, speicher: 4, name: 'Granular', klasse: 'ModulGranular', aus: 'audio', farbe: 'audio', ausName: 'Links', mehr: [{ id: 'rechts', name: 'Rechts', art: 'audio', nr: 1, code: 'Rechts()' }],
+    kurz: 'Zerstäubt den Klang in Körner', text: 'Nimmt die letzten vier Sekunden auf und streut daraus viele kurze Klangkörner. Jedes Korn greift an eine andere Stelle und landet an einer anderen Position zwischen links und rechts. Solange Freeze an ist, kommt nichts Neues dazu.',
+    ein: [{ id: 'audio', name: 'Input', art: 'audio', offen: '0.f' }, { id: 'einfrieren', name: 'Freeze', art: 'gate', offen: '0.f' }], werte: [P('groesse', 'Größe', 0.01, 0.6, 0.15, 's', 'log', 0), P('dichte', 'Dichte', 1, 60, 14, '/s', 'log', 1), P('streuung', 'Streuung', 0, 3, 0.6, 's', 'linear', 2), P('tonhoehe', 'Tonhöhe', -12, 12, 0, 'HT', 'linear', 3), P('oktaven', 'Oktaven', 0, 1, 0, '', 'linear', 4), P('mix', 'Mix', 0, 1, 0.6, '', 'linear', 5)] },
+  hall: { nr: 20, speicher: 1, name: 'Hall', bell: 'Reverb', klasse: 'ModulHall', aus: 'audio', farbe: 'audio', ausName: 'Links', mehr: [{ id: 'rechts', name: 'Rechts', art: 'audio', nr: 1, code: 'Rechts()' }],
+    kurz: 'Stellt den Klang in einen Raum', text: 'Acht Verzögerungen speisen sich gegenseitig, bis daraus ein Raum wird. Länge sagt, wie viele Sekunden er nachklingt. Steckt nur Links, gilt das Signal für beide Seiten.',
+    ein: [{ id: 'audio', name: 'Links', art: 'audio', offen: '0.f' }, { id: 'audio2', name: 'Rechts', art: 'audio', offen: null }], werte: [P('laenge', 'Länge', 0.3, 30, 4, 's', 'log', 0), P('ton', 'Ton', 500, 16000, 5000, 'Hz', 'log', 1), P('mix', 'Mix', 0, 1, 0.35, '', 'linear', 2)] },
   board: { nr: -1, name: 'Board', bell: 'Desktop_Dev_Kit', klasse: null, aus: null, farbe: 'grau',
     kurz: 'Zeigt, was wo auf dem Board liegt', text: 'Steht für die Platine. Der Kasten rechnet nichts, er zeigt dir, welche Regler, Taster und Leuchten dein Patch benutzt.', ein: [], werte: [] },
 };
@@ -69,13 +84,15 @@ const MENUE = [
   ['Hardware', 'Knob (HW)', '', 'knob', {}, 'drehregler poti regler vr'], ['Hardware', 'Button (HW)', '', 'taster', {}, 'taster knopf taste s1'], ['Hardware', 'LED (HW)', '', 'led', {}, 'leuchte licht lampe d1'], ['Hardware', 'Desktop_Dev_Kit', '', 'board', {}, 'board platine seed3'],
   ['Audio', 'Sawtooth', 'saw~', 'oszillator', { form: 2 }, 'sägezahn saegezahn oszillator oscillator phasor'], ['Audio', 'Sine', 'osc~', 'oszillator', { form: 0 }, 'sinus oszillator oscillator'], ['Audio', 'Triangle', '', 'oszillator', { form: 1 }, 'dreieck oszillator oscillator'], ['Audio', 'Noise', 'noise~', 'rauschen', {}, 'rauschen wind'],
   ['Audio', 'Ladder Filter', '', 'ladder', {}, 'leiterfilter tiefpass hochpass moog vcf'], ['Audio', 'Low-Pass', 'lop~', 'filter', {}, 'tiefpass filter'], ['Audio', 'Audio Out', 'dac~', 'ausgang', {}, 'audioausgang lautsprecher ausgang'],
+  ['Audio', 'Audio In', 'adc~', 'eingang', {}, 'audioeingang eingang mikrofon interface gitarre datei'],
+  ['Effekte', 'Mono Delay', 'delwrite~', 'delay', {}, 'echo verzögerung verzoegerung mono tape'], ['Effekte', 'Micro-Loop', '', 'microloop', {}, 'schleife loop stottern glitch microcosm'], ['Effekte', 'Granular', '', 'granular', {}, 'körner koerner grain wolke freeze microcosm'], ['Effekte', 'Reverb', 'rev~', 'hall', {}, 'hall raum nachhall'],
   ['Modulation', 'ADSR', '', 'huellkurve', {}, 'hüllkurve huellkurve envelope attack'], ['Modulation', 'LFO', '', 'lfo', {}, 'bewegung vibrato'],
   ['Math', 'Multiply (Audio)', '*~', 'multiply', {}, 'mal multiplizieren vca ringmodulation'], ['Math', 'Scale', '', 'skala', {}, 'umrechner skala bereich map'],
   ['Utilities', 'Lautstärke', '', 'lautstaerke', {}, 'level gain volume vca pegel'], ['Utilities', 'Mixer', '', 'mixer', {}, 'mischen summe addieren'], ['Utilities', 'Number', 'flonum, nbx', 'zahl', {}, 'zahl wert konstante'], ['Utilities', 'Metronome', 'metro', 'metronom', {}, 'metronom takt clock tempo'],
 ].map(([kat, name, pd, typ, werte, wort]) => ({ kat, name, pd, typ, werte, wort }));
 
 const Patch = {
-  FORMAT: 'jarkaz-patch', VERSION: 2, MAX: 48,
+  FORMAT: 'jarkaz-patch', VERSION: 3, MAX: 48, SEKUNDEN: 40,
   leer(name = 'Ohne Titel') { return { format: Patch.FORMAT, version: Patch.VERSION, name, bausteine: [], kabel: [] }; },
   kopie(p) { return JSON.parse(JSON.stringify(p)); },
   finde(p, id) { return p.bausteine.find((b) => b.id === id); },
@@ -102,12 +119,14 @@ const Patch = {
     if (i.art === 'wahl') return TYPEN[typ].wahl[i.id][Math.round(w)];
     if (i.art === 'schalter') return w ? 'an' : 'aus';
     if (i.art === 'nummer') return w ? (typ === 'led' ? 'D' : typ === 'knob' ? 'VR' : 'S') + w : 'kein Pin';
+    if (i.einheit === 'mal') return Math.round(w) + ' mal';
     const a = Math.abs(w), z = a >= 100 ? 0 : a >= 10 ? 1 : 2;
     return w.toFixed(z).replace('.', ',') + (i.einheit ? ' ' + i.einheit : '');
   },
   neu(p, typ, x = 40, y = 40, werte = {}) {
     if (!TYPEN[typ]) throw new Error('Unbekannter Baustein: ' + typ);
     if (p.bausteine.length >= Patch.MAX) throw new Error(`Mehr als ${Patch.MAX} Bausteine passen nicht in einen Patch.`);
+    if (Patch.sekunden(p) + (TYPEN[typ].speicher || 0) > Patch.SEKUNDEN) throw new Error(`Für noch einen Effekt reicht der Klangspeicher nicht. Alle zusammen dürfen ${Patch.SEKUNDEN} Sekunden belegen.`);
     let n = 1; while (Patch.finde(p, typ + n)) n++;
     const b = { id: typ + n, typ, x, y, werte: {}, vr: {} };
     for (const w of TYPEN[typ].werte) b.werte[w.id] = werte[w.id] ?? w.start;
@@ -116,6 +135,8 @@ const Patch = {
     if (typ === 'lautstaerke') { b.taster = 0; b.led = 0; }
     p.bausteine.push(b); return b;
   },
+  // Wie viele Sekunden Klangspeicher belegen die Effekte?
+  sekunden(p) { return p.bausteine.reduce((s, b) => s + (TYPEN[b.typ].speicher || 0), 0); },
   entferne(p, id) { p.bausteine = p.bausteine.filter((b) => b.id !== id); p.kabel = p.kabel.filter((k) => k.von !== id && k.nach !== id); },
   // Führt vom Baustein `start` ein Weg vorwärts zu `ziel`?
   erreicht(p, start, ziel) {
@@ -178,6 +199,7 @@ const Patch = {
       if (b.typ === 'lautstaerke') { n.taster = nummer(b.taster, 16, b.id); n.led = nummer(b.led, 16, b.id); }
       p.bausteine.push(n);
     }
+    if (Patch.sekunden(p) > Patch.SEKUNDEN) throw new Error('Der Patch braucht mehr Klangspeicher, als vorhanden ist.');
     d.kabel.forEach((k, i) => { try { Patch.verbinde(p, k.von, k.nach, k.ein, k.aus); } catch (e) { throw new Error(`Kabel ${i + 1} (${k && k.von} nach ${k && k.nach}): ${e.message}`); } });
     return p;
   },
@@ -187,7 +209,7 @@ const Patch = {
     const aus = p.bausteine.filter((b) => b.typ === 'ausgang'); if (!p.bausteine.length) return 'Die Fläche ist leer. Ein leerer Patch hat nichts, das klingen könnte.';
     if (!aus.length) return 'Es fehlt ein Audioausgang. Ohne ihn erreicht kein Signal deine Lautsprecher.';
     const quelle = (id, da = new Set()) => {
-      if (da.has(id)) return 'x'; da.add(id); const b = Patch.finde(p, id), T = TYPEN[b.typ]; if (['oszillator', 'rauschen'].includes(b.typ)) return null; let grund = null, ok = false;
+      if (da.has(id)) return 'x'; da.add(id); const b = Patch.finde(p, id), T = TYPEN[b.typ]; if (['oszillator', 'rauschen', 'eingang'].includes(b.typ)) return null; let grund = null, ok = false;
       for (const e of T.ein.filter((x) => x.art === 'audio' && x.offen !== null)) { const k = p.kabel.find((q) => q.nach === id && q.ein === e.id); if (!k) { grund ??= `Am Eingang ${e.name} von ${Patch.titel(p, id)} steckt kein Kabel. Er liest deshalb in jedem Moment die Zahl 0, und 0 mal Pegel bleibt 0: Stille.`; continue; } const g = quelle(k.von, da); if (g === null) ok = true; else grund = g; }
       if (b.typ === 'ausgang' && !ok && !p.kabel.some((q) => q.nach === id && q.ein === 'audio')) { const k = p.kabel.find((q) => q.nach === id && q.ein === 'audio2'); if (k) return quelle(k.von, da); }
       if (!ok) return grund;
@@ -198,25 +220,26 @@ const Patch = {
     let g = null; for (const a of aus) { g = quelle(a.id); if (g === null) return null; } return g;
   },
   // Grenzen für Werte, die über ein Kabel kommen. Dieselben wie in patchmotor.hpp.
-  KLEMME: { 'oszillator.frequenz': [0.01, 20000], 'oszillator.hub': [0, 5], 'lautstaerke.pegel': [0, 1], 'mixer.pegel1': [0, 1], 'mixer.pegel2': [0, 1], 'mixer.pegel3': [0, 1], 'filter.grenzfrequenz': [20, 20000], 'filter.resonanz': [0, 0.95], 'filter.hub': [0, 5], 'lfo.tempo': [0.01, 40], 'lfo.tiefe': [0, 1], 'huellkurve.attack': [0.001, 60], 'huellkurve.decay': [0.001, 60], 'huellkurve.sustain': [0, 1], 'huellkurve.release': [0.001, 60], 'ladder.grenzfrequenz': [20, 20000], 'ladder.resonanz': [0, 1], 'metronom.tempo': [1, 2000], 'knob.curve': [-1, 1], 'skala.curve': [-1, 1] },
+  KLEMME: { 'oszillator.frequenz': [0.01, 20000], 'oszillator.hub': [0, 5], 'lautstaerke.pegel': [0, 1], 'mixer.pegel1': [0, 1], 'mixer.pegel2': [0, 1], 'mixer.pegel3': [0, 1], 'filter.grenzfrequenz': [20, 20000], 'filter.resonanz': [0, 0.95], 'filter.hub': [0, 5], 'lfo.tempo': [0.01, 40], 'lfo.tiefe': [0, 1], 'huellkurve.attack': [0.001, 60], 'huellkurve.decay': [0.001, 60], 'huellkurve.sustain': [0, 1], 'huellkurve.release': [0.001, 60], 'ladder.grenzfrequenz': [20, 20000], 'ladder.resonanz': [0, 1], 'metronom.tempo': [1, 2000], 'eingang.pegel': [0, 4], 'delay.zeit': [0.001, 2], 'delay.feedback': [0, 0.95], 'delay.ton': [20, 20000], 'delay.mix': [0, 1], 'microloop.laenge': [0.001, 1.5], 'microloop.anzahl': [1, 64], 'microloop.tonhoehe': [-24, 24], 'microloop.mix': [0, 1], 'granular.groesse': [0.001, 0.8], 'granular.dichte': [0.1, 200], 'granular.streuung': [0, 4], 'granular.tonhoehe': [-24, 24], 'granular.oktaven': [0, 1], 'granular.mix': [0, 1], 'hall.laenge': [0.1, 60], 'hall.ton': [20, 20000], 'hall.mix': [0, 1], 'knob.curve': [-1, 1], 'skala.curve': [-1, 1] },
   titel(p, id) { const b = Patch.finde(p, id); if (!b) return id; const n = p.bausteine.filter((x) => x.typ === b.typ).length; return TYPEN[b.typ].name + (n > 1 ? ' ' + id.replace(/^\D+/, '') : ''); },
 
   // Lesbarer C++-Code. Zeilen merken sich ihren Baustein, damit die Oberfläche sie hervorheben kann.
   alsCpp(p) {
-    const z = [], s = (text, id = null) => z.push({ text, id }), liste = Patch.reihenfolge(p).filter((b) => TYPEN[b.typ].klasse);
+    const fx = Patch.sekunden(p) > 0, ein = p.bausteine.some((b) => b.typ === 'eingang'), z = [], s = (text, id = null) => z.push({ text, id }), liste = Patch.reihenfolge(p).filter((b) => TYPEN[b.typ].klasse);
     const f = (v) => { let t = String(Math.fround(v) === v ? v : +v.toPrecision(7)); if (!/[.e]/.test(t)) t += '.f'; else t += 'f'; return t; };
-    const vonK = (k) => { const a = Patch.ausgang(Patch.finde(p, k.von).typ, k.aus); return a.nr ? `${k.von}.${a.code}` : k.von + '_aus'; }, eing = (b, e) => { const k = p.kabel.find((q) => q.nach === b.id && q.ein === e.id); return k ? vonK(k) : e.offen; };
+    const vonK = (k) => { const a = Patch.ausgang(Patch.finde(p, k.von).typ, k.aus); return a.nr ? `${k.von}.${a.code}` : k.von + '_aus'; }, eing = (b, e) => { const k = p.kabel.find((q) => q.nach === b.id && q.ein === e.id); return k ? vonK(k) : e.offen ?? eing(b, TYPEN[b.typ].ein[0]); };
     const wert = (b, i) => i.art === 'wahl' && b.typ !== 'oszillator' ? String(b.werte[i.id]) : i.art === 'wahl' ? 'jarkaz::' + ['SINUS', 'DREIECK', 'SAEGEZAHN'][b.werte[i.id]] : i.art === 'schalter' ? (b.werte[i.id] ? 'true' : 'false') : f(b.werte[i.id]);
-    s('// ' + p.name.replace(/[^\w äöüÄÖÜß.,-]/g, '') + ', geschrieben vom JARKAZ-Patch-Editor'); s('#pragma once'); s('#include <jarkaz/module.hpp>'); s(''); s('class MeinPatch {'); s('  public:'); s('    void Init(float abtastrate) {');
+    s('// ' + p.name.replace(/[^\w äöüÄÖÜß.,-]/g, '') + ', geschrieben vom JARKAZ-Patch-Editor'); s('#pragma once'); s('#include <jarkaz/module.hpp>'); s(''); s('class MeinPatch {'); s('  public:'); if (fx) { s('    // So viele Samples Klangspeicher brauchen die Effekte, bei 48 kHz'); s(`    static constexpr int kSpeicher = ${Patch.sekunden(p) * 48000};`); } else s('    static constexpr int kSpeicher = 0;'); s(''); s(`    void Init(float abtastrate, float*${fx ? ' speicher' : ''} = nullptr) {`); let ab = 0;
     for (const b of liste) {
       for (const i of TYPEN[b.typ].werte) if (i.index >= 0) s(`        ${b.id}.${i.feld} = ${wert(b, i)};`, b.id);
       if (b.typ === 'taster') s(`        ${b.id}.rastend = ${b.werte.rastend ? 'true' : 'false'};`, b.id);
+      const sek = TYPEN[b.typ].speicher; if (sek) { s(`        if (speicher) ${b.id}.SetSpeicher(speicher${ab ? ' + ' + ab : ''}, ${sek * 48000});`, b.id); ab += sek * 48000; }
       s(`        ${b.id}.Init(abtastrate);`, b.id);
     }
-    s('    }'); s(''); s('    // Berechnet genau ein Sample. Läuft 48000-mal pro Sekunde.'); s('    float Process() {'); let summe = [], rechts = [];
+    s('    }'); s(''); s('    // Berechnet genau ein Sample. Läuft 48000-mal pro Sekunde.'); s(ein ? '    // links und rechts kommen von den Eingangsbuchsen.' : '    // Dieser Patch benutzt die Eingangsbuchsen nicht.'); s(`    float Process(float${ein ? ' links' : ''} = 0.f, float${ein ? ' rechts' : ''} = 0.f) {`); let summe = [], rechts = [];
     for (const b of liste) {
       for (const e of TYPEN[b.typ].alleEin) if (e.param) { const k = p.kabel.find((q) => q.nach === b.id && q.ein === e.id), g = Patch.KLEMME[b.typ + '.' + e.id]; if (k) s(`        ${b.id}.${e.param.feld} = ${g ? `jarkaz::begrenze(${vonK(k)}, ${f(g[0])}, ${f(g[1])})` : vonK(k)};`, b.id); }
-      const T = TYPEN[b.typ], a = T.ein.map((e) => eing(b, e)).filter((x, n) => b.typ !== 'ausgang' || !n).join(', ');
+      const T = TYPEN[b.typ], a = T.ein.map((e) => eing(b, e)).filter((x, n) => b.typ !== 'ausgang' || !n).join(', ') || (b.typ === 'eingang' ? 'links, rechts' : '');
       if (b.typ === 'led') s(`        ${b.id}.Process(${a});`, b.id); else { const gebraucht = b.typ === 'ausgang' || p.kabel.some((k) => k.von === b.id && !k.aus); s(`        ${gebraucht ? `const float ${b.id}_aus = ` : ''}${b.id}.Process(${a});`, b.id); if (b.typ === 'ausgang') { summe.push(b.id + '_aus'); const k = p.kabel.find((q) => q.nach === b.id && q.ein === 'audio2'); rechts.push(k ? `${b.id}.Process(${vonK(k)})` : b.id + '_aus'); } }
     }
     s(`        rechts_ = ${rechts.length ? (rechts.length > 1 ? `jarkaz::begrenze(${rechts.join(' + ')}, -1.f, 1.f)` : rechts[0]) : '0.f'};`);

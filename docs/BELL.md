@@ -34,6 +34,8 @@ Nur die Bedienung, kein Code und keine Grafik von Bell.
 | Ladder Filter | gleich | Fotos. Eigenes Filter, klingt vermutlich anders |
 | Hüllkurve | ADSR | Fotos. Zeiten hier in Sekunden, dort in Millisekunden |
 | Multiply | Multiply | Fotos |
+| Audio In, Mono Delay | gleich | Name bei Daisy gesehen, Objekt nicht. Quelle, Ton und Mix sind meine Wahl |
+| Micro-Loop, Granular, Reverb | unbekannt | eigene Bausteine |
 | Number, Metronome | gleich | Name im Menü gesehen, Objekt nicht |
 | Scale, Noise, Sine, Triangle, Square | unbekannt | Namen sind meine Annahme |
 | Lautstärke, Mixer, LFO, Tiefpass | Lautstärke am ehesten Multiply, Mixer steht im Menü | eigene Bausteine |

@@ -66,6 +66,8 @@ Die Schaltrichtung von SW17 und SW18 ist nicht an Hardware bestätigt.
 
 Im Editor oben rechts **C++** öffnen, dann **Als mein_patch.hpp sichern**. Die Datei `mein_patch.hpp` nach `firmware/patch-seed3/src` legen, dann dort `make` und `make program-dfu`. Es liegt bereits ein Beispiel darin.
 
+Dateien, die vor dem 01.01.2027 gesichert wurden, passen nicht mehr zu `main.cpp`. Öffne den Patch im Editor und sichere die Datei neu. Patches mit Audioeingang benutzen die Eingangsbuchsen des Boards, der Pegel ist Line.
+
 ## Zurück zur Testfirmware
 
 ```bash

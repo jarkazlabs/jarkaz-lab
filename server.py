@@ -50,7 +50,7 @@ def uebersetze(auftrag):
             (o / 'mein_patch.hpp').write_text(quelle, 'utf-8')
             taster = [int(n) for n in auftrag.get('taster', []) if isinstance(n, int) and 1 <= n <= 16]
             druecke = ''.join(f'patch.Taster({n}, true); ' for n in taster)
-            (o / 'uebung.cpp').write_text('#include "mein_patch.hpp"\n#include "jarkaz_uebung.h"\nstatic MeinPatch patch;\nvoid start() { patch.Init(abtastrate); ' + druecke + '}\nfloat klang() { return patch.Process(); }\n', 'utf-8')
+            (o / 'uebung.cpp').write_text('#include "mein_patch.hpp"\n#include "jarkaz_uebung.h"\nstatic MeinPatch patch;\nstatic float speicher[MeinPatch::kSpeicher + 1];\nvoid start() { patch.Init(abtastrate, speicher); ' + druecke + '}\nfloat klang() { return patch.Process(); }\n', 'utf-8')
             quelle = 'void start() float klang('
             befehl.append(f'-I{o}')
         else:

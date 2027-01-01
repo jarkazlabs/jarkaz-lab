@@ -1,6 +1,6 @@
 # Testprotokoll
 
-29.12.2026. Alle Prüfungen liefen automatisch unter Ubuntu Linux, arm64. **Kein Mac, kein iPhone, kein Seed3, kein Bell-Konto.** „Im Browser gehört“ heißt hier: Das Signal wurde gemessen (Frequenz, Pegel, Stille). Ein Mensch hat noch nicht zugehört.
+Stand 01.01.2027. Alle Prüfungen liefen automatisch unter Ubuntu Linux, arm64. **Kein Mac, kein iPhone, kein Seed3, kein Bell-Konto.** „Im Browser gehört“ heißt hier: Das Signal wurde gemessen (Frequenz, Pegel, Stille). Ein Mensch hat noch nicht zugehört.
 
 ## Übersicht
 
@@ -32,14 +32,15 @@
 
 Archiv in einen leeren Ordner entpackt, dort `tests/alles_pruefen.sh`, beide Firmwares und das Plugin gebaut. Alles bestanden. `firmware/einrichten.sh` lief mit frischem Download von libDaisy durch. Dieser libDaisy-Stand wurde für den Bau aus dem Archiv wiederverwendet.
 
-## Klangkern, 48 Prüfungen, 0 Fehler
+## Klangkern, 99 Prüfungen, 0 Fehler
 
 - 44,1, 48, 96 und 192 kHz, Töne von 55 bis 440 Hz, Abweichung unter 0,05 %
 - Pegel bleibt bei extremen Einstellungen innerhalb von -1 bis +1
 - Aus bedeutet exakt 0
 - Keine Speicheranforderung im Audioweg
+- Effekte bei 44,1, 48 und 96 kHz: Echozeit auf ein Sample genau, Wiederholungen gleich, +12 Halbtöne verdoppeln die Frequenz, Einfrieren, keine Sprünge, Hall und Feedback bleiben begrenzt
 
-## Patchmodell, 84 Prüfungen, 0 Fehler
+## Patchmodell, 103 Prüfungen, 0 Fehler
 
 Frequenzen der Beispiele, defekte Dateien, verbotene Verbindungen, Rückkopplungen, Knob, Button, Ladder Filter, Stereo, Suche im Auswahlmenü. Das erzeugte C++ weicht höchstens 0,00001 vom Browser ab.
 
@@ -49,9 +50,9 @@ Jede Lösung läuft in der Simulation und mit dem echten Compiler. `uebungen/aus
 
 ## Bedienung im Browser
 
-`tests/test_browser.py` über `server.py`: 110 Prüfungen, 0 Fehler (Chromium 159.0.8154.112).
+`tests/test_browser.py` über `server.py`: 126 Prüfungen, 0 Fehler (Chromium 159.0.8154.112).
 
-Enthalten: Startseite klingt beim ersten Tastendruck, Auswahlmenü, Pin zuweisen, Knob und Button, alle 65 Lektionen lösbar, Lektion 1 mit Maus, Touch und Tastatur, Sichern und Neuladen, defekte Patches, schwebende Fenster, Tipp für jedes Bedienelement, Hilfemodus, jedes Projekt öffnet sich und klingt, Projektlinks, Projektdatei, iPhone-Größe hoch und quer (nachgestellt), Ersatzweg ohne AudioWorklet, Betrieb ohne lokalen Speicher, Sperre fremder Zugriffe auf den Compiler. Keine Fehler in der Konsole.
+Enthalten: Startseite klingt beim ersten Tastendruck, Auswahlmenü, Pin zuweisen, Effekte, eigene Audiodatei, Mikrofon (nachgestellt, kein echtes Gerät), Knob und Button, alle 71 Lektionen lösbar, Lektion 1 mit Maus, Touch und Tastatur, Sichern und Neuladen, defekte Patches, schwebende Fenster, Tipp für jedes Bedienelement, Hilfemodus, jedes Projekt öffnet sich und klingt, Projektlinks, Projektdatei, iPhone-Größe hoch und quer (nachgestellt), Ersatzweg ohne AudioWorklet, Betrieb ohne lokalen Speicher, Sperre fremder Zugriffe auf den Compiler. Keine Fehler in der Konsole.
 
 ## VCV Rack
 
@@ -75,8 +76,8 @@ Speichern und Laden wurde mit den Rack-Funktionen für den Modulzustand geprüft
 | Programm | Größe | SRAM |
 |---|---|---|
 | JarkazDrift01.bin | 104984 Byte | 21,36 % |
-| MeinPatch.bin, Drone | 102364 Byte | 20,83 % |
-| MeinPatch.bin, Bass mit Knobs und Button | 102484 Byte | 20,85 % |
+| MeinPatch.bin, Drone | 102380 Byte | 20,83 % |
+| MeinPatch.bin, Körnerwolke | 100980 Byte | 20,54 %, dazu 1,3 MB SDRAM |
 | Desktop-DevKit-UI-Template.bin | 115272 Byte | 23,45 % |
 
 ## Nicht geprüft

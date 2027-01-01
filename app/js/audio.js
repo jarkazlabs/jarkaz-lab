@@ -28,10 +28,11 @@ function kernHost(instanz, sr) {
       else if (m.t === 'neustart') k.drift_neustart();
       return null;
     },
-    rechne(ziel) {                       // ziel: Liste gleich langer Float32Arrays
-      const n = ziel[0].length;
+    rechne(ziel, ein) {                  // ziel und ein: Listen gleich langer Float32Arrays
+      const n = ziel[0].length, da = ein && ein.length;
       for (let ab = 0; ab < n; ab += 1024) {
         const c = Math.min(1024, n - ab);
+        for (let i = 0; i < 2; i++) { const e = new Float32Array(k.memory.buffer, k.ein_adresse(i), c); if (da) e.set((ein[i] || ein[0]).subarray(ab, ab + c)); else e.fill(0); }
         k.rechne(c);
         const p = new Float32Array(k.memory.buffer, k.puffer_adresse(), c), r = new Float32Array(k.memory.buffer, k.rechts_adresse(), c), a = new Float32Array(k.memory.buffer, k.abgriff_adresse(), c);
         ziel.forEach((z, i) => z.set(i === 1 ? r : p, ab));    // Kanal 1 links, Kanal 2 rechts
@@ -63,11 +64,11 @@ const TonMotor = (() => {
       registerProcessor('jarkaz-kern', class extends AudioWorkletProcessor {
         constructor(o) { super(); const i = new WebAssembly.Instance(new WebAssembly.Module(o.processorOptions.bytes), {});
           this.h = kernHost(i, sampleRate); this.port.onmessage = (e) => { const f = this.h.nachricht(e.data); if (f) this.port.postMessage({ t: 'fehler', text: f }); }; this.port.postMessage({ t: 'bereit' }); }
-        process(_, aus) { this.h.rechne(aus[0]); const b = this.h.bericht(); if (b) this.port.postMessage(b, [b.welle.buffer, b.werte.buffer]); return true; }
+        process(ein, aus) { this.h.rechne(aus[0], ein[0]); const b = this.h.bericht(); if (b) this.port.postMessage(b, [b.welle.buffer, b.werte.buffer]); return true; }
       });`;
     const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
     try { await ctx.audioWorklet.addModule(url); } finally { URL.revokeObjectURL(url); }
-    const n = new AudioWorkletNode(ctx, 'jarkaz-kern', { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { bytes: bytes() } });
+    const n = new AudioWorkletNode(ctx, 'jarkaz-kern', { numberOfInputs: 1, outputChannelCount: [2], processorOptions: { bytes: bytes() } });
     await new Promise((ok, fehler) => {
       const zeit = setTimeout(() => fehler(new Error('Worklet antwortet nicht')), 2500);
       n.onprocessorerror = () => fehler(new Error('Worklet-Fehler'));
@@ -77,8 +78,8 @@ const TonMotor = (() => {
   }
   async function perScript() {
     const { instance } = await WebAssembly.instantiate(bytes(), {});
-    const h = kernHost(instance, ctx.sampleRate), n = ctx.createScriptProcessor(1024, 0, 2);
-    n.onaudioprocess = (e) => { h.rechne([e.outputBuffer.getChannelData(0), e.outputBuffer.getChannelData(1)]); const b = h.bericht(); if (b) melden(b); };
+    const h = kernHost(instance, ctx.sampleRate), n = ctx.createScriptProcessor(1024, 2, 2);
+    n.onaudioprocess = (e) => { h.rechne([e.outputBuffer.getChannelData(0), e.outputBuffer.getChannelData(1)], [e.inputBuffer.getChannelData(0), e.inputBuffer.getChannelData(1)]); const b = h.bericht(); if (b) melden(b); };
     senden = (m) => h.nachricht(m); return n;
   }
   function allesSenden() {
@@ -94,6 +95,18 @@ const TonMotor = (() => {
     try { knoten = await perWorklet(); art = 'AudioWorklet'; } catch (grund) { knoten = await perScript(); art = 'ScriptProcessor'; console.info('AudioWorklet nicht nutzbar:', grund.message); }
     knoten.connect(gain); allesSenden();
   }
+  // Audioeingang: null, ein Puffer im Kreis oder ein Mikrofon. Läuft nur, solange der Ton an ist.
+  let eingang = null, steckt = null, einNr = 0;
+  async function steckeEin() {
+    const nr = ++einNr, e = eingang; if (steckt) { steckt(); steckt = null; } if (!e || !laeuft || !knoten) return;
+    if (e.art === 'puffer') { const k = e.kanaele(), b = ctx.createBuffer(k.length, k[0].length, e.sr), s = ctx.createBufferSource(); k.forEach((x, i) => b.getChannelData(i).set(x)); s.buffer = b; s.loop = true; s.connect(knoten); s.start(); steckt = () => { s.stop(); s.disconnect(); }; return; }
+    let strom = null; try {
+      if (!navigator.mediaDevices) throw Object.assign(new Error('unsicher'), { name: 'Unsicher' });
+      strom = await navigator.mediaDevices.getUserMedia({ audio: { ...(e.geraet ? { deviceId: { exact: e.geraet } } : {}), channelCount: { ideal: 2 }, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      const aus = () => strom.getTracks().forEach((t) => t.stop()); if (nr !== einNr || !laeuft) { aus(); return; }
+      const s = ctx.createMediaStreamSource(strom); s.connect(knoten); steckt = () => { s.disconnect(); aus(); }; melden({ t: 'eingang', ok: true });
+    } catch (f) { strom?.getTracks().forEach((t) => t.stop()); if (nr === einNr) { eingang = null; melden({ t: 'eingang', ok: false, grund: f.name }); } }
+  }
   const motor = {
     get laeuft() { return laeuft; }, get art() { return art; }, get abtastrate() { return ctx ? ctx.sampleRate : 48000; }, get lautstaerke() { return lautstaerke; },
     hoere(f) { hoerer.add(f); return () => hoerer.delete(f); },
@@ -102,17 +115,18 @@ const TonMotor = (() => {
       try {
         if (!startet) startet = aufbauen().catch((e) => { startet = null; ctx = null; throw e; });
         const p = ctx && ctx.resume(); await startet; if (p) await p; if (ctx.state !== 'running') await ctx.resume();
-        laeuft = true; post({ t: 'meister', v: lautstaerke }); melden({ t: 'zustand', laeuft }); return true;
+        laeuft = true; steckeEin(); post({ t: 'meister', v: lautstaerke }); melden({ t: 'zustand', laeuft }); return true;
       } catch (e) { melden({ t: 'fehler', text: 'Der Ton konnte nicht starten: ' + e.message }); return false; }
     },
     stopp() {                             // sofort, mit 20 ms Ausblenden gegen Knackser
       motor.stoppPuffer(); post({ t: 'meister', v: 0 });
-      if (laeuft) { laeuft = false; melden({ t: 'zustand', laeuft }); }
+      if (laeuft) { laeuft = false; setTimeout(() => { if (!laeuft) steckeEin(); }, 120); melden({ t: 'zustand', laeuft }); }
       clearTimeout(motor.ruhe); motor.ruhe = setTimeout(() => { if (!laeuft && ctx) ctx.suspend(); }, 400);
     },
     setLautstaerke(v) { lautstaerke = Math.min(1, Math.max(0, v)); if (laeuft) post({ t: 'meister', v: lautstaerke }); if (bufferQuelle) bufferQuelle.g.gain.setTargetAtTime(lautstaerke, ctx.currentTime, 0.01); },
     setPatch(m) { merker.patch = { t: 'patch', ...m }; post(merker.patch); },
     live(k, p, w) { if (merker.patch) merker.patch.knoten[k].werte[p] = w; post({ t: 'live', k, p, w }); },
+    setEingang(e) { if ((e && e.id) === (eingang && eingang.id)) return; eingang = e; steckeEin(); },
     setQuelle(q) { merker.quelle = q; post({ t: 'quelle', q }); },
     setAbgriff(k, a = 0) { merker.abgriff = k; merker.ausgang = a; post({ t: 'abgriff', k, a }); },
     drift(p, w) { merker.drift.set(p, w); post({ t: 'drift', p, w }); },

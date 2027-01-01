@@ -25,8 +25,24 @@ kern/include/jarkaz/drift01.hpp      ein Klangkern, C++11, ohne Speicheranforder
 ## Gegenüber deinem Prototyp
 
 - Eigene Boardzeichnung mit bedienbaren Teilen. Herstellerlogo und QR-Code sind durch Platzhalter ersetzt.
-- Die 21 Schritte sind überarbeitet und Teil von 65 Lektionen.
+- Die 21 Schritte sind überarbeitet und Teil von 71 Lektionen.
 - CV Out: Dein Prototyp zeigt D23 an CV Out 1 und D22 an CV Out 2. Das stimmt mit Platine Rev4 überein und bleibt so. Nur die Pinout-PDF widerspricht, siehe `quellen/QUELLEN.md`.
+
+## Effekte
+
+`kern/include/jarkaz/effekte.hpp`: Delay, Micro-Loop, Granular, Hall und Audioeingang. Ziel ist ein eigenes Effektgerät. Die Klänge orientieren sich an der Idee granularer Pedale, es ist kein Nachbau eines bestimmten Geräts.
+
+| Baustein | Klangspeicher |
+|---|---|
+| Delay | 2 s |
+| Micro-Loop | 3 s, zwei Hälften im Wechsel |
+| Granular | 4 s, bis zu 24 Körner zugleich |
+| Hall | 1 s, acht Verzögerungen |
+
+- Der Speicher kommt von außen über `SetSpeicher`. Auf dem Seed3 liegt er im SDRAM, siehe `firmware/patch-seed3/src/main.cpp`. Ein Patch darf höchstens 40 Sekunden belegen.
+- Baust du den Patch um, beginnt der Speicher leer. Regler verändern ihn nicht.
+- Datei und Mikrofon werden nur im Browser verarbeitet und nirgends hochgeladen.
+- Ob der Seed3 eine ganze Kette ohne Aussetzer rechnet, ist **nicht gemessen**.
 
 ## Neu bauen
 

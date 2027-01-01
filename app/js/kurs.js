@@ -16,7 +16,7 @@ const Kurs = (() => {
   function abschluss() { if (!offen || offen.pruefe) return; if (fertig.size === (offen.schritte || []).length && (!offen.quiz || quizOk)) K.geschafft(offen.id); }
   function vorbereiten(l) {
     Werk.ereignisse = []; merk = {}; fertig = new Set(); quizOk = false; hilfe = 0; K.volt = undefined;
-    if (l.ansicht === 'patch') { Werk.setQuelle('patch'); if (l.vor) Editor.oeffne(l.vor === 'leer' ? Patch.leer() : BEISPIELE[l.vor], { still: true, anpassen: (p) => { if (l.an) for (const b of p.bausteine) if (b.typ === 'lautstaerke') b.werte.an = 1; l.anpassen?.(p); } }); Editor.zeigeReiter(l.reiter === 'cpp' && l.id === 's6' ? 'cpp' : 'baustein'); }
+    if (l.ansicht === 'patch') { Werk.setQuelle('patch'); if (l.vor) Editor.oeffne(l.vor === 'leer' ? Patch.leer() : l.vor.bausteine ? l.vor : BEISPIELE[l.vor], { still: true, anpassen: (p) => { if (l.an) for (const b of p.bausteine) if (b.typ === 'lautstaerke') b.werte.an = 1; l.anpassen?.(p); } }); Editor.zeigeReiter(l.reiter === 'cpp' && l.id === 's6' ? 'cpp' : 'baustein'); }
     if (l.ansicht === 'drift' || l.drift) Werk.setQuelle('drift'); if (l.ansicht === 'code') CodeSicht.lade(LEKTIONEN_CPP.find((x) => x.id === l.id)); App.zeige(l.ansicht, true); if (l.ansicht === 'board') { Board.messe(); Board.setModus(l.modus || 'erklaeren'); Board.ziel(l.ziel); } else Board.ziel(null); Werk.ereignisse = [];
   }
   function zeichne() {

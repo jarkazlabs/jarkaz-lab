@@ -4,7 +4,9 @@
 
 class MeinPatch {
   public:
-    void Init(float abtastrate) {
+    static constexpr int kSpeicher = 0;
+
+    void Init(float abtastrate, float* = nullptr) {
         oszillator1.frequenz = 110.f;
         oszillator1.form = jarkaz::SAEGEZAHN;
         oszillator1.hub = 0.1f;
@@ -35,7 +37,8 @@ class MeinPatch {
     }
 
     // Berechnet genau ein Sample. Läuft 48000-mal pro Sekunde.
-    float Process() {
+    // Dieser Patch benutzt die Eingangsbuchsen nicht.
+    float Process(float = 0.f, float = 0.f) {
         const float oszillator1_aus = oszillator1.Process(0.f);
         const float oszillator2_aus = oszillator2.Process(0.f);
         const float oszillator3_aus = oszillator3.Process(0.f);

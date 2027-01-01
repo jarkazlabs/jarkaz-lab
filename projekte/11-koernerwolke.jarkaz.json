@@ -1,0 +1,176 @@
+{
+ "format": "jarkaz-patch",
+ "version": 3,
+ "name": "Körnerwolke",
+ "beschreibung": "Delay, Granular und Hall hintereinander. Drücke S1, dann friert der Moment ein.",
+ "von": "Jarkaz",
+ "datum": "2027-01-01",
+ "bausteine": [
+  {
+   "id": "eingang1",
+   "typ": "eingang",
+   "x": 40,
+   "y": 30,
+   "werte": {
+    "quelle": 0,
+    "pegel": 1
+   },
+   "vr": {}
+  },
+  {
+   "id": "delay1",
+   "typ": "delay",
+   "x": 285,
+   "y": 30,
+   "werte": {
+    "zeit": 0.45,
+    "feedback": 0.45,
+    "ton": 3000,
+    "mix": 0.35
+   },
+   "vr": {}
+  },
+  {
+   "id": "granular1",
+   "typ": "granular",
+   "x": 530,
+   "y": 30,
+   "werte": {
+    "groesse": 0.25,
+    "dichte": 18,
+    "streuung": 1.5,
+    "tonhoehe": 0,
+    "oktaven": 0.3,
+    "mix": 0.7
+   },
+   "vr": {}
+  },
+  {
+   "id": "hall1",
+   "typ": "hall",
+   "x": 775,
+   "y": 30,
+   "werte": {
+    "laenge": 9,
+    "ton": 4500,
+    "mix": 0.45
+   },
+   "vr": {}
+  },
+  {
+   "id": "ausgang1",
+   "typ": "ausgang",
+   "x": 1020,
+   "y": 30,
+   "werte": {},
+   "vr": {}
+  },
+  {
+   "id": "knob1",
+   "typ": "knob",
+   "x": 40,
+   "y": 390,
+   "werte": {
+    "min": 2,
+    "max": 50,
+    "curve": 0.3,
+    "stellung": 0.65,
+    "pin": 1
+   },
+   "vr": {}
+  },
+  {
+   "id": "knob2",
+   "typ": "knob",
+   "x": 285,
+   "y": 390,
+   "werte": {
+    "min": 0,
+    "max": 1,
+    "curve": 0,
+    "stellung": 0.3,
+    "pin": 2
+   },
+   "vr": {}
+  },
+  {
+   "id": "taster1",
+   "typ": "taster",
+   "x": 530,
+   "y": 390,
+   "werte": {
+    "nummer": 1,
+    "rastend": 1
+   },
+   "vr": {}
+  },
+  {
+   "id": "knob3",
+   "typ": "knob",
+   "x": 775,
+   "y": 390,
+   "werte": {
+    "min": 0,
+    "max": 1,
+    "curve": 0,
+    "stellung": 0.45,
+    "pin": 3
+   },
+   "vr": {}
+  }
+ ],
+ "kabel": [
+  {
+   "von": "eingang1",
+   "nach": "delay1",
+   "ein": "audio"
+  },
+  {
+   "von": "delay1",
+   "nach": "granular1",
+   "ein": "audio"
+  },
+  {
+   "von": "taster1",
+   "nach": "granular1",
+   "ein": "einfrieren"
+  },
+  {
+   "von": "knob1",
+   "nach": "granular1",
+   "ein": "dichte"
+  },
+  {
+   "von": "knob2",
+   "nach": "granular1",
+   "ein": "oktaven"
+  },
+  {
+   "von": "knob3",
+   "nach": "hall1",
+   "ein": "mix"
+  },
+  {
+   "von": "granular1",
+   "nach": "hall1",
+   "ein": "audio"
+  },
+  {
+   "von": "granular1",
+   "nach": "hall1",
+   "ein": "audio2",
+   "aus": "rechts"
+  },
+  {
+   "von": "hall1",
+   "nach": "ausgang1",
+   "ein": "audio"
+  },
+  {
+   "von": "hall1",
+   "nach": "ausgang1",
+   "ein": "audio2",
+   "aus": "rechts"
+  }
+ ]
+}

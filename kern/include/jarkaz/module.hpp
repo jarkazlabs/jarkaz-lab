@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include "bausteine.hpp"
+#include "effekte.hpp"
 
 namespace jarkaz {
 

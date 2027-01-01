@@ -1,0 +1,132 @@
+{
+ "format": "jarkaz-patch",
+ "version": 3,
+ "name": "Stolpernde Schleife",
+ "beschreibung": "Zerlegt das Schlagzeug in kurze, hin und her laufende Stücke. S1 hält eins davon fest.",
+ "von": "Jarkaz",
+ "datum": "2027-01-01",
+ "bausteine": [
+  {
+   "id": "eingang1",
+   "typ": "eingang",
+   "x": 40,
+   "y": 30,
+   "werte": {
+    "quelle": 2,
+    "pegel": 1
+   },
+   "vr": {}
+  },
+  {
+   "id": "microloop1",
+   "typ": "microloop",
+   "x": 285,
+   "y": 30,
+   "werte": {
+    "laenge": 0.125,
+    "anzahl": 4,
+    "tonhoehe": 0,
+    "richtung": 2,
+    "mix": 0.7
+   },
+   "vr": {}
+  },
+  {
+   "id": "hall1",
+   "typ": "hall",
+   "x": 530,
+   "y": 30,
+   "werte": {
+    "laenge": 2.5,
+    "ton": 5000,
+    "mix": 0.25
+   },
+   "vr": {}
+  },
+  {
+   "id": "ausgang1",
+   "typ": "ausgang",
+   "x": 775,
+   "y": 30,
+   "werte": {},
+   "vr": {}
+  },
+  {
+   "id": "knob1",
+   "typ": "knob",
+   "x": 40,
+   "y": 330,
+   "werte": {
+    "min": 0.03,
+    "max": 0.6,
+    "curve": 0.3,
+    "stellung": 0.47,
+    "pin": 1
+   },
+   "vr": {}
+  },
+  {
+   "id": "taster1",
+   "typ": "taster",
+   "x": 285,
+   "y": 330,
+   "werte": {
+    "nummer": 1,
+    "rastend": 0
+   },
+   "vr": {}
+  },
+  {
+   "id": "knob2",
+   "typ": "knob",
+   "x": 530,
+   "y": 330,
+   "werte": {
+    "min": -12,
+    "max": 12,
+    "curve": 0,
+    "stellung": 0.5,
+    "pin": 2
+   },
+   "vr": {}
+  }
+ ],
+ "kabel": [
+  {
+   "von": "eingang1",
+   "nach": "microloop1",
+   "ein": "audio"
+  },
+  {
+   "von": "taster1",
+   "nach": "microloop1",
+   "ein": "halten"
+  },
+  {
+   "von": "knob1",
+   "nach": "microloop1",
+   "ein": "laenge"
+  },
+  {
+   "von": "knob2",
+   "nach": "microloop1",
+   "ein": "tonhoehe"
+  },
+  {
+   "von": "microloop1",
+   "nach": "hall1",
+   "ein": "audio"
+  },
+  {
+   "von": "hall1",
+   "nach": "ausgang1",
+   "ein": "audio"
+  },
+  {
+   "von": "hall1",
+   "nach": "ausgang1",
+   "ein": "audio2",
+   "aus": "rechts"
+  }
+ ]
+}
